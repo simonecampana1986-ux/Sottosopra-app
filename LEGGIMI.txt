@@ -1,0 +1,95 @@
+SOTTOSOPRA – WEB APP DA PUBBLICARE SUL SITO
+Nota tecnica per chi gestisce sottosopracasatenovo.com
+
+COS'È
+Una pagina unica (HTML + CSS + JS, nessun framework, nessun database) con:
+home con video, serate della settimana, prenotazione, SottoSopra Card, menù, sezione Altro
+(contatti, social, WhatsApp, lavora con noi). Funziona da sola: basta caricare i file.
+
+1. DOVE METTERLA (una delle due)
+   a) Sottocartella:  sottosopracasatenovo.com/app/   -> caricare il contenuto della cartella "app"
+   b) Sottodominio:   app.sottosopracasatenovo.com     -> creare il sottodominio e caricare lì i file
+   Tutti i percorsi sono relativi: funziona in entrambi i casi senza modifiche.
+   Serve HTTPS (già attivo sul sito).
+   Se il sito è su WordPress: caricare la cartella via FTP/File Manager in /app,
+   NON incollare il codice dentro una pagina WordPress (il tema rompe la grafica).
+
+2. FILE
+   index.html            la web app
+   grazie.html           pagina di ringraziamento dopo la prenotazione (evento di conversione)
+   tracking.js           ID di Pixel Meta e Google Analytics 4 (da compilare)
+   hero.mp4 / hero.jpg   video della home (~10 MB) e immagine di anteprima
+   logo.png, *.jpg, cervellone.png   logo e locandine
+   manifest.json, icon-192.png, icon-512.png, apple-touch-icon.png
+                         icona e nome per "Aggiungi a schermata Home" su iPhone e Android
+
+3. TRACCIAMENTO
+   a) ID degli account: aprire tracking.js e inserire SS_PIXEL_ID (Meta) e SS_GA4_ID (Google
+      Analytics 4) DELL'ACCOUNT SOTTOSOPRA, non quelli dell'agenzia. tracking.js è caricato sia
+      da index.html sia da grazie.html. Finché gli ID sono vuoti non viene caricato nulla.
+   b) Eventi dell'app: ClickPrenota / ClickFidelity (Meta), click_prenota / click_fidelity (GA4).
+      Misurano i clic, NON le prenotazioni.
+   c) CONVERSIONE VERA = grazie.html (pagina di ringraziamento)
+      Su Pienissimo, per ogni modulo di prenotazione, impostare come pagina di reindirizzamento
+      dopo la prenotazione:
+        https://sottosopracasatenovo.com/app/grazie.html?serata=SERATA&fonte=FONTE
+      SERATA: martedi, mercoledi, giovedi, venerdi, sabato, domenica, evento, generica
+      FONTE:  app (moduli usati dall'app) oppure landing (moduli usati dalle landing)
+      Esempi:
+        modulo pnssm.pro/5cb3wyw (app, martedì)        -> grazie.html?serata=martedi&fonte=app
+        modulo pnssm.pro/1znpb1a (app, mercoledì)      -> grazie.html?serata=mercoledi&fonte=app
+        modulo pnssm.pro/oxpktdv (landing, mercoledì)  -> grazie.html?serata=mercoledi&fonte=landing
+        modulo pnssm.pro/1ipqw6i (generico)            -> grazie.html?serata=generica&fonte=app
+        modulo pnssm.pro/0gl2x72 (feste ed eventi)     -> grazie.html?serata=evento&fonte=landing
+      grazie.html invia:
+        Meta: evento standard "Schedule" + evento personalizzato "PrenotazioneSottoSopra"
+              (parametri serata e fonte)
+        GA4:  evento "prenotazione" (parametri serata e fonte) -> segnarlo come evento chiave
+      In Meta Ads usare "Schedule" come evento di ottimizzazione delle campagne prenotazioni.
+      I doppioni da ricarica della pagina vengono ignorati per 3 ore.
+      DA VERIFICARE con Pienissimo che il reindirizzamento dopo la prenotazione sia disponibile
+      e che avvenga solo a prenotazione completata.
+   d) I parametri della campagna (utm_*, fbclid, gclid) arrivati nell'app vengono aggiunti in
+      automatico ai link Pienissimo, alla landing del sabato e alla fidelity.
+   e) Mettere lo stesso Pixel anche sulle landing (arrosticini./cotoletta./sabato.sottosopra-
+      ristorante.com) e far puntare anche i loro moduli a grazie.html con fonte=landing.
+   f) Limite: grazie.html conta le prenotazioni inviate, non chi si presenta davvero.
+
+4. LINK DA USARE NEGLI ANNUNCI
+   Si può aprire l'app direttamente su una serata con ?serata=...
+     https://sottosopracasatenovo.com/app/?serata=martedi&utm_source=meta&utm_campaign=arrosticini
+   Valori: martedi, mercoledi, giovedi, venerdi, sabato, domenica.
+
+5. LINK GIÀ INSERITI (si cambiano in index.html, cercando l'indirizzo)
+   Prenotazione generica      https://pnssm.pro/1ipqw6i
+   Martedì arrosticini        https://pnssm.pro/5cb3wyw   (landing martedì usa lo stesso)
+   Mercoledì Cotoletta Day    https://pnssm.pro/1znpb1a   (landing mercoledì usa pnssm.pro/oxpktdv)
+   Giovedì Cervellone         https://pnssm.pro/vzi6r0g
+   Venerdì karaoke            https://pnssm.pro/a87adai
+   Sabato (landing)           https://sabato.sottosopra-ristorante.com/optin-page
+   Landing martedì (dettagli) https://arrosticini.sottosopra-ristorante.com/optin-page
+   Landing mercoledì          https://cotoletta.sottosopra-ristorante.com
+   Landing feste ed eventi    https://eventi.sottosopra-ristorante.com/optin-page
+   Richiesta feste            https://pnssm.pro/0gl2x72
+   Fidelity                   https://sottosopracasatenovo.com/fidelity
+   Menù                       https://forketqr.com/sottosopracasatenovo/menu-nuovo-cena
+   WhatsApp                   +39 334 200 5218
+   Telefono                   +39 331 259 1937
+   Candidature                reclutingsottosopra@gmail.com
+   Serate, orari e testi sono nell'oggetto EV all'inizio dello script.
+
+6. ASSISTENTE VIRTUALE
+   È in fondo a index.html (commento "ASSISTENTE VIRTUALE"). Gratuito: gira nel telefono del
+   cliente, non usa servizi esterni né intelligenza artificiale a pagamento.
+   Risponde solo con le informazioni scritte nel blocco "INFORMAZIONI DEL LOCALE" (serate, feste)
+   e nell'elenco delle domande. È propositivo: apre con la serata del giorno, chiude ogni risposta
+   con un passo successivo e guida le feste (tipo, numero di persone, formula, richiesta); su allergie, festività e domande che non conosce rimanda a WhatsApp.
+   Invia l'evento DomandaAssistente (Meta) / domanda_assistente (GA4).
+
+7. MIGLIORIE CONSIGLIATE (facoltative)
+   - "Lavora con noi": oggi apre l'app di posta del candidato con la mail già scritta.
+     Meglio inviarla direttamente (form del sito, Formspree o simili) con allegato CV.
+   - Video: preparare anche una versione più leggera (~4 MB) per chi è in 4G.
+   - Mettere un pulsante/banner "Scarica l'app" sul sito e un QR sui tavoli verso l'indirizzo scelto.
+   - Il video della home contiene riprese di una creator (con il suo nome Instagram):
+     serve il suo consenso scritto prima della pubblicazione.

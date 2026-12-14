@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prenotazione ricevuta – SottoSopra</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0809">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="tracking.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0c0809;--card:#1a1113;--line:#33201f;--ink:#f6eeec;--mut:#b9a6a3;--red:#e01414;--glow:#ff3b2f}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#3a0909,var(--bg) 70%);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+main{width:min(100%,460px);text-align:center}
+.logo{width:min(70%,240px);margin:0 auto 28px;display:block}
+.seal{width:96px;height:96px;margin:0 auto 20px;border-radius:50%;background:radial-gradient(circle,#ff5a4a,#7a0707);display:grid;place-items:center;box-shadow:0 0 44px rgba(255,59,47,.55)}
+.seal svg{width:48px;height:48px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(32px,9vw,44px);line-height:1.05;margin:0 0 10px}
+p{color:var(--mut);margin:0 0 8px}
+#serata{color:#ffd0ca;font-weight:600}
+.box{margin:26px 0;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left}
+.box b{display:block;font-size:17px;margin-bottom:4px}
+.box p{margin:0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;margin-top:12px;box-shadow:0 8px 24px -8px rgba(224,20,20,.7)}
+.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="SottoSopra food &amp; drink">
+  <div class="seal"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>Il tavolo è tuo.</h1>
+  <p id="serata">Prenotazione ricevuta.</p>
+  <p>Ti arriva la conferma su WhatsApp. Se cambia qualcosa, scrivici lì.</p>
+
+  <div class="box">
+    <b>Prima di venire, prendi la Card</b>
+    <p>Iscriviti gratis alla SottoSopra Card: anche questa sera vale punti.</p>
+    <a class="btn" href="https://pnssm.pro/z33t1ac">Iscriviti alla Card</a>
+  </div>
+
+  <a class="btn ghost" href="./">Torna all'app</a>
+</main>
+<script>
+{
+  const q=new URLSearchParams(location.search);
+  const NOMI={martedi:'Martedì · Arrosticini',mercoledi:'Mercoledì · Cotoletta Day',giovedi:'Giovedì · Cervellone',venerdi:'Venerdì · Kanta che ti passa',sabato:'Sabato',domenica:'Domenica · Game Night',evento:'Richiesta per la tua festa',generica:'Prenotazione'};
+  const serata=(q.get('serata')||'generica').toLowerCase();
+  const fonte=(q.get('fonte')||'non_indicata').toLowerCase();
+  if(serata==='evento'){document.querySelector('h1').textContent='Richiesta ricevuta!';document.getElementById('serata').textContent='Ti ricontattiamo per confermare data e formula della tua festa.'}
+  else if(NOMI[serata]&&serata!=='generica')document.getElementById('serata').textContent='Prenotazione ricevuta: '+NOMI[serata]+'.';
+
+  // Conversione: una sola volta per serata e fonte nelle ultime 3 ore (evita doppioni se la pagina viene ricaricata)
+  const key='ss_conv_'+serata+'_'+fonte;
+  let gia=false;
+  try{const t=+localStorage.getItem(key)||0;gia=Date.now()-t<3*3600e3;if(!gia)localStorage.setItem(key,String(Date.now()))}catch(e){}
+  if(!gia){
+    const eid='ss-'+serata+'-'+Date.now();
+    try{window.fbq&&fbq('track','Schedule',{content_name:serata,content_category:fonte},{eventID:eid})}catch(e){}
+    try{window.fbq&&fbq('trackCustom','PrenotazioneSottoSopra',{serata:serata,fonte:fonte},{eventID:eid+'-c'})}catch(e){}
+    try{window.gtag&&gtag('event','prenotazione',{serata:serata,fonte:fonte})}catch(e){}
+  }
+}
+</script>
+</body>
+</html>

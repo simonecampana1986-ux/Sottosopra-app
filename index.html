@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SottoSopra web app</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0c0809">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SottoSopra">
+<meta name="description" content="SottoSopra Casatenovo: serate a tema, menù, prenotazioni e SottoSopra Card.">
+<!-- Tracciamento: gli ID si inseriscono in tracking.js -->
+<script src="tracking.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0809;--card:#1a1113;--line:#33201f;--ink:#f6eeec;--mut:#b9a6a3;--red:#e01414;--deep:#5a0606;--glow:#ff3b2f;--gold:#f2c83a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0;font-weight:900}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.view{display:none;padding:0 max(16px,env(safe-area-inset-left)) 110px;max-width:640px;margin:0 auto}
+.view.on{display:block}
+.note{font-size:13px;color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 8px 24px -8px rgba(224,20,20,.7)}
+.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(12,8,9,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top img{height:34px;width:auto;display:block}
+.pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--deep);color:#ffd9d4}
+</style>
+<header class="top">
+  <a href="#home"><img src="logo.png" alt="SottoSopra food &amp; drink"></a>
+  <span class="pill" id="open">Stasera aperto</span>
+</header>
+
+<!-- HOME -->
+<style>
+.hero{margin:0 -16px;position:relative;height:min(64vh,540px);overflow:hidden;background:#000}
+.hero video{width:100%;height:100%;object-fit:cover;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,9,0) 75%,rgba(12,8,9,.9))}
+.hero .cap{position:absolute;left:16px;right:16px;bottom:18px}
+.hero .lg{width:min(60%,250px);display:block;margin-bottom:10px;filter:drop-shadow(0 2px 12px #000)}
+.hero h1{font-size:clamp(30px,8vw,46px);text-shadow:0 2px 20px #000}
+.hero p{margin:8px 0 0;color:#f0d6d2;max-width:32ch}
+.tonight{margin-top:-6px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;background:linear-gradient(160deg,#2a0b0b,#160d0e);border:1px solid #4a1814;border-radius:20px;padding:14px;position:relative;z-index:1}
+.tonight .pic{border-radius:12px;background:#2a0b0b center top/cover;aspect-ratio:3/4}
+.tonight small{color:var(--glow);font-weight:700}
+.tonight h2{font-size:26px;margin:4px 0}
+.tonight p{margin:0;color:var(--mut);font-size:15px}
+.tonight .btn{grid-column:1/-1}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 12px}
+.sec h2{font-size:26px}
+.sec a{color:var(--glow);font-weight:600;text-decoration:none;font-size:15px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.ev{flex:0 0 42%;max-width:190px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0}
+.ev .art{aspect-ratio:3/4;background:#2a0b0b center top/cover;position:relative}
+.ev .pr{position:absolute;right:8px;top:8px;background:var(--red);color:var(--gold);font-weight:700;font-size:14px;padding:3px 9px;border-radius:99px}
+.ev .t{padding:10px 12px 12px}
+.ev b{display:block;font-size:15px;line-height:1.25}
+.ev span{font-size:13px;color:var(--mut)}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quick a{min-height:84px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:14px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
+.quick a span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+</style>
+<main id="home" class="view on">
+  <div class="hero">
+    <video src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="shade"></div>
+  </div>
+  <section class="tonight" id="tonight"></section>
+  <div class="sec"><h2>La settimana</h2><a href="#serate">Tutte le serate</a></div>
+  <div class="rail" id="rail"></div>
+  <div class="sec"><h2>Scopri</h2></div>
+  <div class="quick">
+    <a href="#menu">Menù<span>Piatti e serate a tema</span></a>
+    <a href="#card">SottoSopra Card<span>Iscriviti alla fidelity</span></a>
+    <a href="#altro">Orari e contatti<span>Casatenovo (LC)</span></a>
+    <a href="https://eventi.sottosopra-ristorante.com/optin-page">Feste e gruppi<span>Da 10 persone, da 35 €</span></a>
+  </div>
+</main>
+
+<!-- SERATE -->
+<style>
+.ph{padding:24px 0 8px}
+.ph h1{font-size:clamp(32px,8vw,44px)}
+.ph p{color:var(--mut);margin:8px 0 0}
+.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.day .pic{border:0;padding:0;border-radius:12px;aspect-ratio:3/4;background:#2a0b0b center top/cover;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:22px;color:var(--glow)}
+.day small{color:var(--glow);font-weight:700}
+.day h3{font-size:22px;margin:2px 0}
+.day p{margin:4px 0 10px;color:var(--mut);font-size:15px}
+.mini{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border-radius:12px;border:1px solid var(--red);background:transparent;color:#ffd0ca;font-weight:600}
+.closed{opacity:.5}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.modal img{max-height:78vh;max-width:100%;border-radius:12px}
+.modal .row{display:flex;gap:10px;margin-top:12px;width:min(100%,420px)}
+.modal .btn{flex:1}
+.modal .wrap{display:grid;justify-items:center}
+</style>
+<main id="serate" class="view">
+  <div class="ph"><h1>Ogni sera, un motivo</h1><p>Il programma fisso della settimana. Tocca una locandina per vederla intera.</p></div>
+  <div id="week"></div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Locandina"><div class="wrap"><img id="mimg" alt=""><div class="row"><button class="btn ghost" id="mclose">Chiudi</button><a class="btn" id="mbook" href="#prenota">Prenota</a></div></div></div>
+
+<!-- MENU -->
+<style>
+.mhead{margin:20px 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mhead h2{font-size:24px}
+.mhead span{color:var(--glow);font-weight:600;font-size:14px}
+.dish{padding:14px 0;border-bottom:1px solid var(--line)}
+.dish b{font-size:18px}
+.dish p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.big{margin-top:24px;padding:20px;border-radius:18px;background:linear-gradient(160deg,#2a0b0b,#160d0e);border:1px solid #4a1814}
+.big h2{font-size:26px;margin-bottom:6px}
+.big p{margin:0 0 14px;color:var(--mut)}
+</style>
+<main id="menu" class="view">
+  <div class="ph"><h1>Il menù</h1><p>I piatti delle serate a tema e il menù completo.</p></div>
+  <div class="mhead"><h2>Martedì · Arrosticini</h2><span>29,90 €</span></div>
+  <div class="dish"><b>Arrosticini all you can eat</b><p>Si parte con bruschette miste e patatine fritte, poi arrosticini senza limiti: al 2° e 3° giro solo arrosticini, dal 4° giro in poi arrosticini e patatine. Coperto incluso, bevande e salse escluse. Promo dalle 19:30, cucina aperta fino alle 22:30. Tutto il tavolo aderisce, non valido per menù senza glutine.</p></div>
+  <div class="mhead"><h2>Mercoledì · Cotoletta Day</h2><span>15 € a persona</span></div>
+  <p class="note" style="margin:0">Maxi Cotoletta, patatine e una bevanda a testa, coperto incluso (pane e salse a parte), dalle 19:30. Minimo 2 persone, solo 40 coperti.</p>
+  <div class="dish"><b>Cotoletta classica</b><p>Con sale Maldon e patatine</p></div>
+  <div class="dish"><b>Cotoletta rucola</b><p>Con rucola, grana e pomodorini</p></div>
+  <div class="dish"><b>Cotoletta provola e speck</b><p>Con provola e speck</p></div>
+  <p class="note">Il Cotoletta Day è su prenotazione obbligatoria.</p>
+  <div class="big"><h2>Menù completo</h2><p>Burger, carne alla griglia, piatti vegetariani, menù kids, dolci e drink, con prezzi e allergeni. Coperto 2,50 € a persona (incluso il martedì, il mercoledì, il giovedì e nei menù festa).</p><a class="btn" href="https://forketqr.com/sottosopracasatenovo/menu-nuovo-cena">Apri il menù</a></div>
+</main>
+
+<!-- PRENOTA -->
+<style>
+.dates{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.dates button{flex:none;width:76px;min-height:84px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:8px 4px;font-size:13px;color:var(--mut)}
+.dates button b{font-family:Fraunces,serif;font-size:26px;color:var(--ink)}
+.dates button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.dates button[aria-pressed=true] b{color:#fff}
+.chosen{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;margin:18px 0;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.chosen .pic{border-radius:12px;aspect-ratio:3/4;background:#2a0b0b center top/cover;display:grid;place-items:center;font-family:Fraunces,serif;font-size:26px;font-weight:900;color:var(--glow)}
+.chosen small{color:var(--glow);font-weight:700}
+.chosen h2{font-size:24px;margin:4px 0}
+.chosen p{margin:0;color:var(--mut);font-size:15px}
+.inc{grid-column:1/-1;margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.inc li::marker{color:var(--glow)}
+.more{grid-column:1/-1;color:#ffd0ca;font-weight:600;min-height:44px;display:flex;align-items:center}
+.steps{margin:22px 0 0;padding:16px;border:1px dashed #6a2a24;border-radius:16px;font-size:15px}
+.steps b{color:var(--glow)}
+.steps ol{margin:8px 0 0;padding-left:20px;color:var(--mut)}
+</style>
+<main id="prenota" class="view">
+  <div class="ph"><h1>Prenota il tuo tavolo</h1><p>Scegli la serata, poi confermi in pochi secondi.</p></div>
+  <div class="dates" id="dates"></div>
+  <div class="chosen" id="chosen"></div>
+  <a class="btn" id="go" href="https://pnssm.pro/1ipqw6i">Prenota la serata</a>
+  <p class="note">La prenotazione si conclude su Pienissimo, con conferma su WhatsApp.</p>
+  <a class="btn ghost" href="https://pnssm.pro/1ipqw6i" style="margin-top:12px">Prenota un altro giorno</a>
+  <a class="btn ghost" href="https://eventi.sottosopra-ristorante.com/optin-page" style="margin-top:12px">Feste, compleanni e gruppi</a>
+  <div class="steps"><b>Dietro le quinte (lo vedete solo voi)</b><ol><li>Ogni pubblicità porta alla sua serata nell'app, con il nome della campagna nel link.</li><li>Il bottone apre il modulo Pienissimo portandosi dietro la campagna.</li><li>Pienissimo registra la prenotazione e la comunica a Meta e Google, così sapete quale campagna ha portato quanti coperti.</li></ol></div>
+</main>
+
+<!-- CARD -->
+<style>
+.fcard{margin-top:12px;aspect-ratio:1.6;border-radius:22px;padding:20px;position:relative;overflow:hidden;background:linear-gradient(135deg,#7a0707,#1a0405 70%);border:1px solid #8a1a14;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px -20px rgba(224,20,20,.6)}
+.fcard::after{content:"";position:absolute;left:-10%;right:-10%;top:55%;height:2px;background:#ffd2c4;box-shadow:0 0 24px 6px #ff3b2f;opacity:.8}
+.fcard img{width:48%;position:relative;z-index:1}
+.fcard b{position:relative;z-index:1;font-family:Fraunces,serif;font-size:26px}
+.perks{display:grid;gap:10px;margin:20px 0}
+.perks div{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.perks span{display:block;color:var(--mut);font-size:14px}
+</style>
+<main id="card" class="view">
+  <div class="ph"><h1>SottoSopra Card</h1><p>La VIP Card dell'Hellfire Club: ogni cena vale punti e i punti diventano premi.</p></div>
+  <div class="fcard"><img src="logo.png" alt=""><b>Card</b></div>
+  <div class="perks">
+    <div><b>Gratis e virtuale</b><span>Ti iscrivi in un minuto e ricevi subito 5 punti di benvenuto</span></div>
+    <div><b>1 punto ogni 10 € spesi</b><span>Mostra la card prima di pagare</span></div>
+    <div><b>Premi</b><span>15 punti braccialetto · 20 punti T-shirt · 30 punti 15 € · 40 punti 20 € · 60 punti 25 € · 70 punti 30 €</span></div>
+    <div><b>Saldo via email</b><span>Ti arriva a ogni aggiornamento dei punti</span></div>
+  </div>
+  <a class="btn" href="https://pnssm.pro/z33t1ac">Iscriviti gratis</a>
+  <a class="btn ghost" href="https://sottosopracasatenovo.com/fidelity#regolamento" style="margin-top:12px">Regolamento</a>
+  <p class="note">Gestita da Pienissimo, come le prenotazioni.</p>
+</main>
+
+<!-- ALTRO -->
+<style>
+.list{margin-top:8px;border-top:1px solid var(--line)}
+.list a{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}
+.list a svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--glow);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.list a span{flex:1}
+.list a small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.list a::after{content:"›";font-size:26px;color:var(--mut)}
+.h2s{font-size:24px;margin:28px 0 6px}
+.hrs div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hrs div.td{color:var(--glow);font-weight:700}
+</style>
+<main id="altro" class="view">
+  <div class="ph"><h1>Altro</h1><p>Contatti, orari, social e lavoro.</p></div>
+  <div class="list">
+    <a href="https://wa.me/393342005218"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg><span>WhatsApp<small>+39 334 200 5218</small></span></a>
+    <a href="tel:+393312591937"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Chiama<small>+39 331 259 1937</small></span></a>
+    <a href="https://maps.google.com/?q=SottoSopra+Casatenovo"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Dove siamo<small>Piazza della Repubblica, Casatenovo (LC)</small></span></a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Piazza+della+Repubblica+Casatenovo"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span>Parcheggio<small>Piazza della Repubblica, davanti al locale · in alternativa Istituto Fumagalli</small></span></a>
+    <a href="https://forketqr.com/sottosopracasatenovo/menu-nuovo-cena"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 8h3"/></svg><span>Menù e allergeni<small>Il menù completo</small></span></a>
+    <a href="#lavora"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Lavora con noi<small>Mandaci la tua candidatura</small></span></a>
+    <a href="https://www.instagram.com/sottosopra_casatenovo/"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><span>Instagram<small>@sottosopra_casatenovo</small></span></a>
+    <a href="https://www.tiktok.com/@sottosopra_casatenovo"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 4.5"/></svg><span>TikTok<small>@sottosopra_casatenovo</small></span></a>
+    <a href="https://www.facebook.com/people/Sottosopra/61558933828715/"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg><span>Facebook<small>Sottosopra</small></span></a>
+  </div>
+  <h2 class="h2s">Orari</h2>
+  <p class="note" style="margin:0">Orario invernale</p>
+  <div class="hrs" id="hrs"></div>
+</main>
+
+<!-- LAVORA -->
+<style>
+.jf{display:grid;gap:18px;margin-top:8px}
+.jf label,.jf fieldset{display:grid;gap:6px;font-weight:600;font-size:15px;border:0;padding:0;margin:0}
+.jf legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.jf input[type=text],.jf input[type=tel],.jf input[type=email],.jf select,.jf textarea{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;font:16px "Work Sans",sans-serif}
+.jf textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;cursor:pointer}
+.chips label:has(input:checked){border-color:var(--red);background:#2a0b0b;color:#fff}
+.chips input{accent-color:var(--red);width:18px;height:18px}
+.ok-row{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-weight:400!important;font-size:14px!important;color:var(--mut)}
+.ok-row input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
+.ok-row a{color:#ffd0ca}
+.jerr{color:#ff8a80;font-size:14px;margin:0}
+.jdone{display:none;text-align:center;padding:30px 0}
+.jdone h2{font-size:30px;margin-bottom:8px}
+.jdone p{color:var(--mut)}
+</style>
+<main id="lavora" class="view">
+  <div class="ph"><h1>Lavora con noi</h1><p>Cerchiamo persone che amano la cucina, la gente e le serate piene. Bastano due minuti.</p><p class="note" style="margin-top:10px">Valutiamo solo candidature da Casatenovo e dai comuni vicini, o da chi può raggiungerci facilmente: si finisce tardi la sera.</p></div>
+  <form class="jf" id="jf" novalidate>
+    <label>Nome e cognome<input type="text" id="j-nome" autocomplete="name"></label>
+    <label>Telefono<input type="tel" id="j-tel" autocomplete="tel"></label>
+    <label>Email<input type="email" id="j-mail" autocomplete="email"></label>
+    <label>Comune di residenza<input type="text" id="j-com" autocomplete="address-level2" placeholder="Es. Casatenovo, Monticello, Lomagna…"></label>
+    <div class="row2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <label>Hai la patente?<select id="j-pat"><option value="">Scegli</option><option>Sì</option><option>No</option></select></label>
+      <label>Sei automunito?<select id="j-auto"><option value="">Scegli</option><option>Sì</option><option>No</option></select></label>
+    </div>
+    <fieldset><legend>Per quale ruolo?</legend><div class="chips" id="j-ruolo">
+      <label><input type="checkbox" value="Sala"> Sala</label><label><input type="checkbox" value="Cucina"> Cucina</label><label><input type="checkbox" value="Bar"> Bar</label><label><input type="checkbox" value="Animazione e serate"> Animazione e serate</label><label><input type="checkbox" value="Lavapiatti"> Lavapiatti</label></div></fieldset>
+    <fieldset><legend>In quali sere sei disponibile?</legend><div class="chips" id="j-giorni">
+      <label><input type="checkbox" value="Mar"> Mar</label><label><input type="checkbox" value="Mer"> Mer</label><label><input type="checkbox" value="Gio"> Gio</label><label><input type="checkbox" value="Ven"> Ven</label><label><input type="checkbox" value="Sab"> Sab</label><label><input type="checkbox" value="Dom"> Dom</label></div></fieldset>
+    <label>Esperienza nel ruolo<select id="j-esp"><option>Nessuna, voglio imparare</option><option>Meno di 1 anno</option><option>Da 1 a 3 anni</option><option>Più di 3 anni</option></select></label>
+    <label>Tipo di impegno<select id="j-tipo"><option>Extra / chiamata</option><option>Part-time</option><option>Full-time</option></select></label>
+    <label>Sei maggiorenne?<select id="j-magg"><option>Sì</option><option>No</option></select></label>
+    <label>Raccontaci di te<textarea id="j-bio" placeholder="Dove hai lavorato, cosa ti piace fare, perché il SottoSopra"></textarea></label>
+    <label>Link al CV o al profilo (facoltativo)<input type="text" id="j-cv" placeholder="Link a Drive, LinkedIn, Instagram…"></label>
+    <label class="ok-row"><input type="checkbox" id="j-priv"> <span>Acconsento al trattamento dei dati per la selezione del personale, come da <a href="https://sottosopracasatenovo.com/privacy/">informativa privacy</a>.</span></label>
+    <p class="jerr" id="j-err" hidden></p>
+    <button class="btn" type="submit">Invia candidatura</button>
+  </form>
+  <div class="jdone" id="jdone"><h2>Grazie!</h2><p>Si apre la tua app di posta con la candidatura già scritta: premi Invia. Ti ricontattiamo noi.</p><p class="note" id="j-mailto"></p><button class="btn ghost" id="j-copy">Copia il testo della candidatura</button></div>
+</main>
+
+<!-- TAB BAR -->
+<style>
+nav.tb{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(16,10,11,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+nav.tb a{display:grid;justify-items:center;gap:2px;min-height:52px;align-content:center;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600}
+nav.tb a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tb a[aria-current=page]{color:#fff}
+nav.tb a[aria-current=page] svg{stroke:var(--glow)}
+nav.tb a.mid{color:#fff}
+nav.tb a.mid span{width:52px;height:52px;margin-top:-22px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 20px rgba(224,20,20,.6)}
+nav.tb a.mid svg{stroke:#fff}
+</style>
+<nav class="tb" aria-label="Sezioni">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#serate"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Serate</a>
+  <a href="#prenota" class="mid"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Prenota</a>
+  <a href="#card"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Card</a>
+  <a href="#altro"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Altro</a>
+</nav>
+
+<script>
+{
+const BOOK='https://pnssm.pro/1ipqw6i';
+const JOBMAIL='reclutingsottosopra@gmail.com';
+const DN=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+const MN=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const EV={
+ 0:{t:'Game Night',q:'E se il tavolo accanto diventasse il tuo avversario? Cena in compagnia, giochi tra tavoli, sfide e premi.',img:'gamenight.jpg',h:'19:00 – 00:00'},
+ 1:null,
+ 2:{t:'Arrosticini all you can eat',q:'Quelli che hanno conquistato la Brianza. Solo il martedì.',inc:['Si parte con bruschette miste e patatine fritte','Poi arrosticini senza limiti: 2° e 3° giro solo arrosticini, dal 4° giro arrosticini e patatine','29,90 € a persona, coperto incluso; bevande e salse escluse','Promo dalle 19:30, cucina aperta fino alle 22:30; tutto il tavolo aderisce','Non valido per menù senza glutine'],land:'https://arrosticini.sottosopra-ristorante.com/optin-page',img:'arrosticini.jpg',p:'29,90 €',link:'https://pnssm.pro/5cb3wyw',h:'19:00 – 00:00'},
+ 3:{t:'Cotoletta Day',q:'La Maxi Cotoletta: classica, rucola o provola e speck. Solo 40 coperti, prenotazione obbligatoria.',inc:['Promo dalle 19:30','Maxi Cotoletta a scelta tra tre versioni','Porzione abbondante di patatine','Una bibita, birra media o acqua a testa','Coperto incluso; pane e salse a parte','Minimo 2 persone'],land:'https://cotoletta.sottosopra-ristorante.com',p:'15 € a persona',img:'cotoletta.jpg',link:'https://pnssm.pro/1znpb1a',h:'19:00 – 00:00'},
+ 4:{t:'Cervellone',q:'Quanto ne sa davvero il tuo tavolo? Si cena e alle 21:30 parte il quiz a squadre.',inc:['Partecipare al quiz non costa nulla in più','Coperto compreso','Solo dopocena, senza cenare: prima consumazione 10 € a persona'],img:'cervellone.png',link:'https://pnssm.pro/vzi6r0g',bg:'radial-gradient(circle at 50% 40%,#7a0f0f,#1a0405)',fit:'contain',h:'19:00 – 00:00'},
+ 5:{t:'Kanta che ti passa',q:'Cena e poi, dalle 22, karaoke di gruppo, quiz musicali e premi.',inc:['Da 6 persone in su: caparra a garanzia della prenotazione, detratta dal conto finale','In caso di mancata presentazione la caparra viene trattenuta per intero'],img:'karaoke.jpg',link:'https://pnssm.pro/a87adai',h:'19:00 – 03:00'},
+ 6:{t:'Sabato a sorpresa',link:'https://sabato.sottosopra-ristorante.com/optin-page',q:'Cena cantata, DJ set o altro: il sabato cambia ogni settimana.',inc:['Da 6 persone in su: caparra a garanzia della prenotazione, detratta dal conto finale','In caso di mancata presentazione la caparra viene trattenuta per intero'],h:'19:00 – 03:00'}
+};
+const $=s=>document.querySelector(s);
+const pic=e=>!e.img?'':e.bg?`background:url(${e.img}) center/88% no-repeat,${e.bg}`:`background-image:url(${e.img});background-position:center top;background-size:cover`;
+const today=new Date();today.setHours(0,0,0,0);
+const ev=d=>EV[d.getDay()];
+const fmt=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
+const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate()+1);return d};
+
+$('#open').textContent=ev(today)?'Stasera aperto':'Oggi chiuso';
+const nx=(()=>{let d=new Date(today);while(!ev(d))d.setDate(d.getDate()+1);return d})();
+const ne=ev(nx);
+$('#tonight').innerHTML=`<div class="pic" style="${pic(ne)}"></div><div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p></div><button class="btn" data-book="${+nx}">Prenota il tuo tavolo</button>`;
+
+$('#rail').innerHTML=[2,3,4,5,6,0].map(i=>{const e=EV[i];return `<button class="ev" data-poster="${i}"><div class="art" style="${pic(e)}">${e.p?`<span class="pr">${e.p}</span>`:''}</div><div class="t"><b>${e.t}</b><span>${DN[i]}</span></div></button>`}).join('');
+
+$('#week').innerHTML=[2,3,4,5,6,0,1].map(i=>{
+  const e=EV[i];
+  if(!e)return `<div class="day closed"><div class="pic">Lun</div><div><small>Lunedì</small><h3>Chiuso</h3><p>Ci vediamo martedì.</p></div></div>`;
+  const d=nextOf(i);
+  return `<div class="day"><button class="pic" style="${pic(e)}" data-poster="${i}" aria-label="Locandina ${e.t}">${e.img?'':DN[i].slice(0,3)}</button><div><small>${DN[i]} · ${e.h}</small><h3>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h3><p>${e.q}</p><button class="mini" data-book="${+d}">Prenota ${d.getDate()} ${MN[d.getMonth()]}</button>${e.land?` <a class="mini" style="border-color:var(--line);text-decoration:none" href="${e.land}">Dettagli</a>`:''}</div></div>`;
+}).join('');
+
+$('#hrs').innerHTML=[2,3,4,5,6,0,1].map(i=>`<div class="${i===today.getDay()?'td':''}"><span>${DN[i]}</span><span>${EV[i]?EV[i].h:'Chiuso'}</span></div>`).join('');
+
+const days=[];{let d=new Date(today);while(days.length<14){if(ev(d))days.push(new Date(d));d.setDate(d.getDate()+1)}}
+let sel=+days[0];
+const drawBk=()=>{
+  $('#dates').innerHTML=days.map(d=>`<button type="button" aria-pressed="${+d===sel}" data-d="${+d}">${DN[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${MN[d.getMonth()]}</button>`).join('');
+  const d=new Date(sel),e=ev(d);
+  $('#chosen').innerHTML=`<div class="pic" style="${pic(e)}">${e.img?'':DN[d.getDay()].slice(0,3)}</div><div><small>${fmt(d)}</small><h2>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h2><p>${e.q}</p></div>${e.inc?`<ul class="inc">${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.land?`<a class="more" href="${e.land}">Tutti i dettagli dell'offerta</a>`:''}`;
+  $('#go').textContent=`Prenota ${fmt(d)}`;$('#go').href=e.link||BOOK;
+};
+drawBk();
+
+let mday=null;
+const openPoster=i=>{const e=EV[i];if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
+$('#mclose').onclick=()=>$('#modal').classList.remove('on');
+$('#mbook').onclick=x=>{x.preventDefault();$('#modal').classList.remove('on');sel=+nextOf(mday);drawBk();location.hash='prenota'};
+
+let jtext='';
+const vals=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>i.value).join(', ');
+$('#jf').addEventListener('submit',x=>{
+  x.preventDefault();
+  const v=id=>$(id).value.trim();
+  const miss=[];
+  if(!v('#j-nome'))miss.push('nome');
+  if(!v('#j-tel'))miss.push('telefono');
+  if(!v('#j-com'))miss.push('comune');
+  if(!v('#j-pat'))miss.push('patente');
+  if(!v('#j-auto'))miss.push('automunito');
+  if(!vals('j-ruolo'))miss.push('ruolo');
+  if(!$('#j-priv').checked)miss.push('consenso privacy');
+  if(miss.length){$('#j-err').textContent='Manca: '+miss.join(', ')+'.';$('#j-err').hidden=false;return}
+  $('#j-err').hidden=true;
+  jtext=`Candidatura dall'app SottoSopra\n\nNome: ${v('#j-nome')}\nTelefono: ${v('#j-tel')}\nEmail: ${v('#j-mail')}\nComune: ${v('#j-com')}\nPatente: ${v('#j-pat')}\nAutomunito: ${v('#j-auto')}\nRuolo: ${vals('j-ruolo')}\nSere disponibili: ${vals('j-giorni')||'-'}\nEsperienza: ${v('#j-esp')}\nImpegno: ${v('#j-tipo')}\nMaggiorenne: ${v('#j-magg')}\nCV/profilo: ${v('#j-cv')||'-'}\n\nDi me:\n${v('#j-bio')||'-'}`;
+  $('#jf').style.display='none';$('#jdone').style.display='block';
+  if(JOBMAIL){$('#j-mailto').textContent='Indirizzo: '+JOBMAIL;location.href=`mailto:${JOBMAIL}?subject=${encodeURIComponent('Candidatura - '+v('#j-nome')+' - '+vals('j-ruolo')+' - '+v('#j-com'))}&body=${encodeURIComponent(jtext)}`}
+  else $('#j-mailto').textContent='Prototipo: indirizzo email recruiting da inserire.';
+});
+$('#j-copy').onclick=()=>{try{navigator.clipboard.writeText(jtext).then(()=>{$('#j-copy').textContent='Copiato'},()=>{})}catch(e){}};
+
+// Passa i parametri della campagna (utm_*, fbclid, gclid) ai link di prenotazione e fidelity
+const QP=(()=>{try{const q=new URLSearchParams(location.search),o=new URLSearchParams();for(const [k,v] of q)if(/^(utm_|fbclid|gclid)/.test(k))o.set(k,v);try{if([...o].length)sessionStorage.setItem('ss_qp',o.toString());return o.toString()||sessionStorage.getItem('ss_qp')||''}catch(e){return o.toString()}}catch(e){return ''}})();
+const withQP=u=>{if(!QP||!/^https?:/.test(u))return u;return u+(u.includes('?')?'&':'?')+QP};
+document.addEventListener('click',x=>{const a=x.target.closest('a[href^="http"]');if(!a)return;const h=a.getAttribute('href');
+  if(/pnssm\.pro|optin-page|\/fidelity/.test(h)){a.href=withQP(h);
+    const kind=/fidelity/.test(h)?'fidelity':'prenotazione';
+    try{window.fbq&&fbq('trackCustom',kind==='fidelity'?'ClickFidelity':'ClickPrenota',{link:h})}catch(e){}
+    try{window.gtag&&gtag('event',kind==='fidelity'?'click_fidelity':'click_prenota',{link_url:h})}catch(e){}}},true);
+// Apertura diretta di una serata: ?serata=martedi (utile negli annunci)
+{const g=new URLSearchParams(location.search).get('serata');const m={domenica:0,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6};if(g&&g in m){sel=+nextOf(m[g]);drawBk();if(!location.hash)location.hash='prenota'}}
+
+const views=['home','serate','prenota','menu','card','altro','lavora'];
+const route=()=>{
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  views.forEach(n=>$('#'+n).classList.toggle('on',n===v));
+  document.querySelectorAll('nav.tb a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',route);route();
+
+document.addEventListener('click',x=>{
+  const t=x.target.closest('[data-book],[data-d],[data-poster]');if(!t)return;
+  if(t.dataset.book){sel=+t.dataset.book;drawBk();location.hash='prenota'}
+  else if(t.dataset.d){sel=+t.dataset.d;drawBk()}
+  else if(t.dataset.poster){openPoster(+t.dataset.poster)}
+});
+}
+</script>
+<!-- ASSISTENTE VIRTUALE (gratuito, risposte dalle informazioni del locale, nessun servizio esterno) -->
+<style>
+#cb-open{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:12;width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(224,20,20,.55)}
+#cb-open svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cb-tip{position:fixed;right:84px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:12;max-width:min(240px,calc(100vw - 110px));padding:10px 14px;border-radius:14px 14px 4px 14px;background:#fff;color:#1a0d0e;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;cursor:pointer;border:0;text-align:left}
+#cb-tip.on{display:block}
+#cb{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;background:var(--bg)}
+#cb.on{display:flex}
+@media(min-width:700px){#cb{inset:auto 20px 96px auto;width:390px;height:min(680px,84vh);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
+.cb-h{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;border-bottom:1px solid var(--line);background:#140c0d}
+.cb-h .av{width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle,#ff5a4a,#7a0707);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;color:#fff}
+.cb-h b{display:block;font-size:16px}
+.cb-h small{color:var(--mut);font-size:13px}
+.cb-h button{margin-left:auto;flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:28px;line-height:1}
+#cb-log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line}
+.m.b{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.b strong{color:#fff}
+.m.u{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:4px}
+.m.typing{color:var(--mut);font-style:italic}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.acts a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.acts a.sec{background:transparent;border:1px solid var(--red);color:#ffd0ca}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;border-top:1px solid var(--line);scrollbar-width:none}
+.sugg button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.sugg button:first-child{border-color:var(--red);color:#ffd0ca}
+.cb-in{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cb-in input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:16px "Work Sans",sans-serif}
+.cb-in button{width:48px;height:48px;border-radius:12px;border:0;background:var(--red);color:#fff;font-size:20px}
+.cb-note{font-size:12px;color:var(--mut);text-align:center;padding:0 14px 6px}
+</style>
+<button id="cb-tip" type="button"></button>
+<button id="cb-open" aria-label="Fai una domanda"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></button>
+<section id="cb" role="dialog" aria-modal="true" aria-label="Assistente SottoSopra">
+  <div class="cb-h"><div class="av">S</div><div><b>Assistente SottoSopra</b><small>Ti aiuto a scegliere, prenotare e organizzare</small></div><button id="cb-x" aria-label="Chiudi">×</button></div>
+  <div id="cb-log" aria-live="polite"></div>
+  <div class="sugg" id="cb-sugg"></div>
+  <form class="cb-in" id="cb-f"><input id="cb-q" autocomplete="off" placeholder="Scrivi come parleresti a noi…" aria-label="Domanda"><button aria-label="Invia">➤</button></form>
+  <div class="cb-note">Risposte automatiche. Non lasciare qui dati personali.</div>
+</section>
+<script>
+{
+/* =====================================================================
+   INFORMAZIONI DEL LOCALE — si modificano qui.
+   Un valore null significa "non lo sappiamo con certezza": l'assistente
+   non inventa e passa la domanda allo staff su WhatsApp.
+   ===================================================================== */
+const L={
+  wa:'https://wa.me/393342005218', waTxt:'+39 334 200 5218', tel:'+39 331 259 1937', mail:'info@sottosopra.it',
+  maps:'https://maps.google.com/?q=SottoSopra+Casatenovo', indirizzo:'Piazza della Repubblica 1, Casatenovo (LC)',
+  menu:'https://forketqr.com/sottosopracasatenovo/menu-nuovo-cena',
+  menuCervellone:'https://forketqr.com/sottosopracasatenovo/menu-cervellone',
+  cardIscrizione:'https://pnssm.pro/z33t1ac', card:'https://sottosopracasatenovo.com/fidelity',
+  pren:'https://pnssm.pro/1ipqw6i',
+  feste:'https://eventi.sottosopra-ristorante.com/optin-page', festeRich:'https://pnssm.pro/0gl2x72',
+  ig:'https://www.instagram.com/sottosopra_casatenovo/',
+  parkPiazza:'https://www.google.com/maps/search/?api=1&query=Piazza+della+Repubblica+Casatenovo',
+  parkFumagalli:'https://www.google.com/maps/search/?api=1&query=Istituto+Graziella+Fumagalli+Via+della+Misericordia+4+Casatenovo'
+};
+const DAYS={ // 0 = domenica
+ 0:{n:'domenica',t:'Game Night',h:'19:00–00:00',link:'https://pnssm.pro/1ipqw6i',
+    d:'Cena in compagnia e poi giochi tra tavoli, sfide e premi: la domenica cambia gioco.',start:null},
+ 1:null,
+ 2:{n:'martedì',t:'Arrosticini all you can eat',h:'19:00–00:00',link:'https://pnssm.pro/5cb3wyw',land:'https://arrosticini.sottosopra-ristorante.com/optin-page',
+    d:'29,90 € a persona, coperto incluso.\nSi parte con bruschette miste e patatine fritte, poi arrosticini senza limiti: al 2° e 3° giro solo arrosticini, dal 4° giro in poi arrosticini e patatine.\nBevande e salse escluse. Tutto il tavolo aderisce all\'offerta e l\'offerta non vale per menù senza glutine.',
+    start:'La promo parte alle 19:30 e la cucina chiude alle 22:30.',coperto:'Sì, il martedì il coperto è incluso nei 29,90 €.',bevande:'Le bevande non sono comprese nei 29,90 €: le scegli dal menù.'},
+ 3:{n:'mercoledì',t:'Cotoletta Day',h:'19:00–00:00',link:'https://pnssm.pro/1znpb1a',land:'https://cotoletta.sottosopra-ristorante.com',
+    d:'15 € a persona (minimo 2): Maxi Cotoletta a scelta tra classica con sale Maldon, rucola grana e pomodorini, oppure provola e speck, con una porzione abbondante di patatine e una bevanda a testa (bibita, birra media o acqua). Coperto incluso; pane e salse a parte. Solo 40 coperti, prenotazione obbligatoria.',
+    start:'La promo parte alle 19:30.',coperto:'Sì, il mercoledì il coperto è compreso nei 15 €. Eventuale pane e salse sono a parte.',bevande:'Una bevanda a testa è compresa: bibita, birra media o acqua.'},
+ 4:{n:'giovedì',t:'Il Cervellone',h:'19:00–00:00',link:'https://pnssm.pro/vzi6r0g',
+    d:'Il quiz a squadre: si cena e poi si gioca tavolo contro tavolo. Quanto ne sa davvero il tuo tavolo? C\'è anche un menù dedicato alla serata. Partecipare al quiz non costa nulla in più e il coperto è compreso.\nSe volete venire solo per il dopocena, senza cenare, è prevista una prima consumazione da 10 € a persona.',
+    start:'Il quiz parte alle 21:30: venite a cena prima, così siete pronti.',coperto:'Sì, il giovedì il coperto è compreso e partecipare al Cervellone non costa nulla in più. Se venite solo per il dopocena, senza cenare, c\'è una prima consumazione da 10 € a persona.',dopo:'Certo! Il giovedì potete venire anche solo per il Cervellone, senza cenare: è prevista una prima consumazione da 10 € a persona. Il quiz parte alle 21:30.'},
+ 5:{n:'venerdì',t:'Kanta che ti passa',h:'19:00–03:00',link:'https://pnssm.pro/a87adai',
+    d:'Cena e poi karaoke di gruppo, quiz musicali e premi, con le canzoni da cantare a squarciagola.',
+    start:'Il karaoke parte alle 22: la cena è prima.',caparra:1},
+ 6:{n:'sabato',t:'Il sabato sera',h:'19:00–03:00',link:'https://sabato.sottosopra-ristorante.com/optin-page',
+    d:'Cena e poi il locale diventa un palco: cena cantata, DJ set e sorprese, la proposta cambia ogni settimana. Il programma aggiornato è nella pagina del sabato.',
+    start:null,caparra:1}
+};
+const INFO={
+  copertoCarta:'2,50 € a persona',
+  parcheggio:'Puoi lasciare l\'auto nel parcheggio grande di Piazza della Repubblica, proprio davanti al locale. In alternativa c\'è il parcheggio dell\'Istituto Professionale Graziella Fumagalli (via della Misericordia): salendo le scale sei subito al SottoSopra.',
+   animali:null, pagamenti:null, accessibilita:null, dehors:null, seggiolone:null, buoniRegalo:null,
+  caparraTesto:'chiediamo una caparra a garanzia della prenotazione, che viene detratta dal conto finale. In caso di mancata presentazione la caparra viene trattenuta per intero.',
+  kids:'Per i bambini fino a 10 anni c\'è il menù kids: Mini Delizie del Sottosopra (nuggets, patatine e bibita) a 10 € e Menu Mini Esploratori (cotoletta di pollo, patatine e bibita) a 11 €.',
+  veg:'Per chi è vegetariano: Punto di Equilibrio (tomino alla griglia, verdure grigliate, rösti e pane croccante) a 14 € e il Rifugio Segreto, burger vegetariano con zucchine grigliate e maionese alla menta, da 12 €. Nelle feste c\'è sempre l\'opzione vegetariana.',
+  burger:'I burger, i nostri "Mostri da Mordere": Il Custode del SottoSopra, L\'Eroe di Hawkins (doppio Scottona), Hawkins Inferno 2.0 (piccante), D&D, Dottor Brenner, Fumo del Varco, Will Burger e Il Ricordo di Hawkins (pollo impanato). I prezzi vanno da 12 a 21,50 € e alcuni sono serviti solo con il pane: le patatine Really Crunch si aggiungono a 3 €.',
+  carne:'Dalla "Zona Rossa": Linea di Frattura (diaframma da 300 g, cottura al sangue consigliata) 23 €, Ribs del Vuoto (costine glassate BBQ) 22 €, Spilli di Hawkins (spiedini di agnello) 18 €, Zona Bianca (petto di pollo con rucola, grana e pomodorini) 17 €.',
+  dolci:'I dolci: Il dado di Eddie (gelato alla crema con cuore al caffè) 5,50 €, tortino al pistacchio 6 € e Cuore Instabile (tortino caldo al cioccolato con panna) 6 €.',
+  drink:'Al bar trovi cocktail della casa (10–13 €), drink classici da 8 € (Spritz da 7 €), una carta di gin premium, cocktail analcolici da 8 €, birre alla spina e artigianali e una selezione di vini e bollicine.',
+  glutine:'Ci sono il pane per celiaci (+2 €) e una birra senza glutine (Vetra), ma per la celiachia preferiamo che sia lo staff a guidarti nella scelta: in cucina si organizzano meglio se lo sanno prima.'
+};
+const CARD='La SottoSopra VIP Card (l\'Hellfire Club) è gratuita e virtuale: ti iscrivi in un minuto e ricevi subito 5 punti di benvenuto. Guadagni 1 punto ogni 10 € spesi, mostrando la card prima di pagare.\nPremi: 15 punti = braccialetto (5 €), 20 = T-shirt (10 €), 30 = 15 €, 40 = 20 €, 60 = 25 €, 70 = 30 €. Il saldo ti arriva via email.';
+const FESTE={
+ tipi:'compleanni, lauree, addii al celibato e al nubilato, feste tra amici e cene di gruppo', min:10,
+ cocktail:'Spritz, Americano, Negroni, Gin Tonic, Vodka Lemon, Rum Cola, Moscow Mule',
+ base:'MENU FESTA – 35 € a persona (da 10 persone)\n• tagliere da condividere: alette di pollo, patatine Twister, crocchette di patate, olive ascolane, nuggets, anelli di cipolla\n• hamburger con patatine a scelta: Il Custode del Sottosopra, Will Burger, Il Ricordo di Hawkins o Protocollo Natura (vegetariano)\n• 1 consumazione: birra alla spina, bibita o cocktail base\n• coperto e intrattenimento inclusi\n• dolce escluso: dolci del locale o la vostra torta (taglio torta 2,50 € a persona)',
+ premium:'MENU FESTA PREMIUM – 45 € a persona (da 10 persone)\n• tagliere (1 ogni 2 persone): alette di pollo, patatine Twister, crocchette di patate, olive ascolane, nuggets, anelli di cipolla\n• secondo con contorno: ribs, tagliata di controfiletto, diaframma o tagliata di pollo; vegetariano: Punto di Equilibrio\n• 2 consumazioni: birra alla spina, bibita, calice di vino o cocktail base\n• brindisi con Prosecco in più: 1 bottiglia da 10 a 11 persone, 2 da 12 a 17, 3 da 18 a 23, 4 da 24 a 29 e così via\n• taglio della vostra torta offerto da noi\n• coperto e intrattenimento inclusi'
+};
+/* ===================================================================== */
+
+const A=(label,href,sec)=>({label,href,sec});
+const WA=A('Scrivi allo staff su WhatsApp',L.wa,1);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const today=()=>new Date().getDay();
+const nextOpen=from=>{let i=from??today(),k=0;while(!DAYS[i]&&k<7){i=(i+1)%7;k++}return i};
+const hoursTxt='martedì, mercoledì, giovedì e domenica 19:00–00:00; venerdì e sabato 19:00–03:00; lunedì chiuso';
+
+/* ---------- memoria della conversazione ---------- */
+const ctx={day:null,people:null,kids:false,topic:null,event:null,turns:0};
+const DAYW={domenica:0,lunedi:1,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6};
+const NUMW={due:2,tre:3,quattro:4,cinque:5,sei:6,sette:7,otto:8,nove:9,dieci:10,undici:11,dodici:12,quindici:15,venti:20,trenta:30,quaranta:40,cinquanta:50};
+const readCtx=n=>{
+  let d=null;
+  for(const w in DAYW)if(n.includes(w))d=DAYW[w];
+  if(/\b(stasera|oggi|questa sera)\b/.test(n))d=today();
+  if(/\bdomani\b/.test(n))d=(today()+1)%7;
+  if(d!==null)ctx.day=d;
+  ctx.fresh=d!==null;
+  const m=n.match(/\b(siamo|saremo|saranno|per|in|tavolo da|tavolo per)\s+(in\s+)?(\d{1,3}|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|quindici|venti|trenta|quaranta|cinquanta)\b/)||n.match(/\b(\d{1,3}|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|quindici|venti|trenta|quaranta|cinquanta)\s+(persone|pers|amici|ospiti|invitati|adulti|coperti|ragazzi)\b/);
+  if(m){const v=m[3]||m[1];const num=parseInt(v,10)||NUMW[v];if(num&&num<200)ctx.people=num}
+  if(/\b(bambin|bimb|figli|piccol|neonat|passeggino)/.test(n))ctx.kids=true;
+  return d;
+};
+
+/* ---------- risposte di base ---------- */
+const OPEN=['Certo!','Volentieri!','Ottima domanda!','Ti dico subito.','Eccomi!'];
+const dayBlock=(i,full)=>{const e=DAYS[i];if(!e)return'Il lunedì siamo chiusi: si riparte martedì con gli arrosticini all you can eat.';
+  let t=`${cap(e.n)} è ${e.t}. ${e.d}`;if(e.start)t+=`\n${e.start}`;if(full)t+=`\nSiamo aperti ${e.h}.`;
+  if(e.caparra&&(ctx.people||0)>=6)t+=`\nVisto che siete in ${ctx.people}: il ${e.n} per i gruppi da 6 persone in su ${INFO.caparraTesto}`;
+  else if(e.caparra)t+=`\nSe siete 6 o più ${INFO.caparraTesto}`;
+  if((ctx.people||0)>=10)t+=`\nCon ${ctx.people} persone potete anche scegliere uno dei nostri menù festa.`;
+  return t};
+const bookQ=i=>{const e=DAYS[i];return e?`Vuoi che ti apra la prenotazione per ${i===today()?'stasera':e.n}?`:'Vuoi prenotare per martedì?'};
+const bookOf=i=>{const e=DAYS[i]||DAYS[2];const lbl=i===today()&&DAYS[i]?'stasera':e.n;return{label:'Prenota '+lbl,link:e.link,n:lbl}};
+const unknown=what=>({body:`${cap(what)} preferisco non tirare a indovinare: ti risponde lo staff su WhatsApp, di solito in pochi minuti.`,a:[A('Chiedi su WhatsApp',L.wa)],q:'Intanto posso aiutarti a scegliere la serata o a prenotare?',chips:['Cosa c\'è stasera?','Prenota un tavolo','Organizzo una festa']});
+
+/* ---------- argomenti ---------- */
+const T=[];
+const topic=(id,w,k,f,o={})=>T.push({id,w,k,f,...o});
+
+topic('allergie',6,['allerg','celiac','intoller','lattosio','anafilass','nichel','frutta secca','arachid'],()=>({body:'Per allergie, intolleranze e celiachia vogliamo essere sicuri al 100%: scrivi allo staff su WhatsApp prima di venire, così la cucina si organizza. '+INFO.glutine.replace(/, ma per la celiachia.*$/,'.')+' Gli allergeni sono indicati nel menù.',a:[A('Scrivi allo staff',L.wa),A('Apri il menù',L.menu,1)],q:'Intanto, per quale sera stai pensando di venire?',chips:['Stasera','Venerdì','Sabato','Organizzo una festa']}));
+topic('festivi',5,['natale','capodanno','vigilia','santo stefano','festiv','ferragosto','pasqua','epifania','san silvestro','ferie','chiusura per','vacanz','san valentino'],()=>({body:'Per aperture, serate speciali e menù dei giorni di festa lo staff ti dà le informazioni aggiornate su WhatsApp.',a:[A('Chiedi su WhatsApp',L.wa)],q:'State organizzando anche una cena di gruppo per le feste? Posso mostrarti le nostre formule.',yes:'feste',chips:['Sì, una cena di gruppo','Le serate della settimana']}));
+topic('caparra',5,['caparra','acconto','anticipo','deposito','garanzia','no show','disdett','cancell','non ci presentiamo','non veniamo','disdire','annull'],()=>({body:`Per le prenotazioni da 6 persone in su il venerdì e il sabato, e per le feste, ${INFO.caparraTesto}\nPer importo, pagamento e disdette ti risponde lo staff su WhatsApp.`,a:[WA],q:'Quanti sarete e per quale sera?',chips:['Venerdì','Sabato','Organizzo una festa']}));
+topic('coperto',5,['coperto','servizio'],()=>{
+  if(ctx.topic==='feste')return{body:`Nei menù festa il coperto è incluso, insieme all\'intrattenimento della serata. Se invece mangiate alla carta, il coperto è di ${INFO.copertoCarta} (l\'intrattenimento è comunque incluso).`,q:'Vuoi che ti aiuti a scegliere tra Menu Festa e Premium?',yes:'feste-formule',chips:['Sì, aiutami','Torta alla festa?']};
+  const i=ctx.day;const e=i!=null?DAYS[i]:null;
+  if(e&&e.coperto)return{body:e.coperto,q:bookQ(i),book:bookOf(i),a:[A(bookOf(i).label,e.link)],chips:['Sì, prenota','Le bevande sono comprese?']};
+  if(e&&e.copertoIgnoto)return{body:`Per il ${e.n} ti conferma lo staff su WhatsApp se il coperto è compreso nei 15 €: preferisco non darti un\'informazione sbagliata. Nelle altre serate il coperto è di ${INFO.copertoCarta}.`,a:[WA],q:bookQ(i),book:bookOf(i),chips:['Sì, prenota','Cosa comprende?']};
+  if(INFO.copertoCarta)return{body:`${e?`Il ${e.n} il`:'Il'} coperto è di ${INFO.copertoCarta}. È invece incluso il martedì negli arrosticini all you can eat (29,90 €), il mercoledì nel Cotoletta Day (15 €), il giovedì del Cervellone e sempre nei menù festa.`,q:e?bookQ(i):'Per quale sera stai pensando di venire?',book:e?bookOf(i):null,a:e?[A(bookOf(i).label,e.link)]:null,chips:e?['Sì, prenota','Cosa comprende la serata?']:['Stasera','Venerdì','Sabato']};
+  return{body:`Il coperto è incluso il martedì, il mercoledì e il giovedì e sempre nei menù festa.${e?` Per il ${e.n} alla carta`:' Per le altre serate alla carta'} ti conferma lo staff su WhatsApp: preferisco non darti un numero sbagliato.`,a:[WA],q:e?bookQ(i):'Per quale sera stai pensando di venire?',book:e?bookOf(i):null,chips:e?['Sì, prenota','Cosa comprende la serata?']:['Stasera','Venerdì','Sabato']}});
+topic('bevande',3,['bevand','da bere','bibit','acqua compresa','drink compres','bere compres'],()=>{
+  if(ctx.topic==='feste')return T.find(x=>x.id==='feste-bevande').f();
+  const i=ctx.day;const e=i!=null?DAYS[i]:null;
+  if(e&&e.bevande)return{body:e.bevande,q:bookQ(i),book:bookOf(i),a:[A(bookOf(i).label,e.link)],chips:['Sì, prenota','Il coperto è compreso?']};
+  return{body:INFO.drink,a:[A('Apri il menù',L.menu,1)],q:'Ti serve altro per scegliere la serata?',chips:['Cosa c\'è stasera?','Prenota un tavolo']}});
+topic('incluso',4,['cosa comprende','cosa include','cosa e compreso','cosa e incluso','compreso','incluso','compresa','inclusa'],()=>{
+  if(ctx.topic==='feste')return{body:FESTE.base+'\n\n'+FESTE.premium,q:'Quale delle due fa più per voi?',chips:['Menu Festa 35 €','Premium 45 €','Devo ancora decidere'],setFlow:3};
+  const i=ctx.day??nextOpen();return{body:dayBlock(i),q:bookQ(i),book:bookOf(i),a:[A(bookOf(i).label,(DAYS[i]||DAYS[2]).link)],chips:['Sì, prenota','Il coperto è compreso?','Siamo un gruppo']}});
+topic('inizio',4,['a che ora inizia','a che ora parte','a che ora comincia','inizia','comincia','orario della promo','a che ora e il quiz','a che ora il karaoke'],()=>{
+  const i=ctx.day??today();const e=DAYS[i];if(!e)return{body:'Il lunedì siamo chiusi.',q:'Ti dico cosa c\'è martedì?',yes:'day:2',chips:['Sì','Le serate della settimana']};
+  return{body:`${cap(e.n)} apriamo alle ${e.h.slice(0,5)}. ${e.start||'La serata si sviluppa dopo cena.'}`,q:bookQ(i),book:bookOf(i),a:[A(bookOf(i).label,e.link)],chips:['Sì, prenota','Cosa comprende?']}});
+topic('dopocena',5,['dopocena','dopo cena','senza cenare','solo per il quiz','solo il quiz','solo per bere','solo da bere','senza mangiare','solo per giocare','dopo le 21','dopo le 22'],()=>{const i=ctx.day;const e=i!=null?DAYS[i]:null;
+  if(e&&e.dopo)return{body:e.dopo,q:'Vi tengo un posto per giovedì?',book:bookOf(4),a:[A('Prenota giovedì',DAYS[4].link)],chips:['Sì, prenota','E se ceniamo?']};
+  if(ctx.day===null||i===4)return{body:DAYS[4].dopo,q:'Vi tengo un posto per giovedì?',book:bookOf(4),a:[A('Prenota giovedì',DAYS[4].link)],chips:['Sì, prenota','Le altre serate']};
+  return{body:`Il SottoSopra è perfetto anche per il dopocena: al bar trovi cocktail, gin premium e birre. Per le condizioni del dopocena il ${e?e.n:'giorno che scegli'} ti risponde lo staff su WhatsApp. Il giovedì, per il Cervellone, la prima consumazione è di 10 € a persona.`,a:[WA],q:e?bookQ(i):'Per quale sera?',book:e?bookOf(i):null,chips:['Sì, prenota','Giovedì Cervellone']}});
+topic('carta',7,['alla carta','dal menu','menu normale','ordinare dal menu','scegliere dal menu','senza menu festa','senza formula','ognuno sceglie','ognuno ordina','ognuno prende','carta'],()=>{const festa=ctx.topic==='feste'||flow||(ctx.people||0)>=6;
+  if(!festa&&ctx.topic!=='feste')return{body:`Certo! Tutte le sere si può mangiare alla carta, scegliendo dal menù. Il coperto è di ${INFO.copertoCarta} (incluso il martedì, il mercoledì e il giovedì).`,q:'Vuoi che ti mandi il link del menù?',yes:'menu-link',chips:['Sì, mandamelo','Prenota un tavolo']};
+  ctx.topic='feste';
+  return{body:`Sì, certo! Per la vostra festa potete anche mangiare alla carta: ognuno sceglie quello che vuole dal menù. L\'intrattenimento della serata è sempre incluso, il coperto è di ${INFO.copertoCarta} e, se portate la torta, il servizio taglio torta è di 2,50 € a persona.\nPer le feste ${INFO.caparraTesto}`,a:[A('Apri il menù',L.menu,1),A('Richiedi disponibilità',L.festeRich)],q:'Preferite la formula alla carta o vi interessa dare un\'occhiata ai menù festa da 35 € e 45 €, dove è già tutto compreso?',yes:'feste-formule',chips:['Alla carta va benissimo','Fammi vedere i menù festa','Torta alla festa?']}},{brk:1});
+topic('carta-ok',14,['alla carta va benissimo','va bene alla carta','prendiamo alla carta','facciamo alla carta','meglio alla carta'],()=>{flow=null;ctx.topic='feste';return{body:'Perfetto, alla carta allora! Il passo successivo è verificare la disponibilità della data: compila la richiesta e ti ricontattiamo noi, oppure scrivi allo staff su WhatsApp.',a:[A('Richiedi disponibilità',L.festeRich),WA],q:'Vuoi intanto il link del menù, così i tuoi ospiti possono già curiosare?',yes:'menu-link',chips:['Sì, mandamelo','Torta alla festa?','No, a posto così']}});
+topic('torta',4,['torta','taglio','candelin'],()=>({body:'La torta potete portarla voi!\n• Menu Festa Premium (45 €): taglio torta offerto da noi.\n• Menu Festa (35 €) e cene alla carta: servizio taglio torta 2,50 € a persona.\nIn alternativa ci sono i nostri dolci.',a:[A('Tutti i dettagli delle feste',L.feste,1)],q:'Per quante persone è la festa?',chips:['Meno di 10','Da 10 a 20','Da 20 a 30','Più di 30'],setFlow:2,topic:'feste'}));
+topic('feste-bevande',2,['prosecco','brindisi','spumante','consumazion'],()=>({body:`Nei menù festa:\n• Menu Festa (35 €): 1 consumazione tra birra alla spina, bibita o cocktail base.\n• Premium (45 €): 2 consumazioni tra birra, bibita, calice di vino o cocktail base, più il brindisi con Prosecco (1 bottiglia da 10 a 11 persone, 2 da 12 a 17, 3 da 18 a 23, 4 da 24 a 29 e così via).\nCocktail base: ${FESTE.cocktail}.`,q:'Vuoi che ti aiuti a scegliere la formula giusta?',yes:'feste',chips:['Sì, aiutami','Torta alla festa?'],topic:'feste'}));
+topic('feste-link',7,['link','landing','pagina','mandami','inviami','volantino','brochure','pdf','locandina'],()=>({body:'Ecco la pagina con tutte le informazioni su feste ed eventi, formule e menù.',a:[A('Apri la pagina delle feste',L.feste),A('Richiedi disponibilità',L.festeRich,1)],q:'Vuoi che ti aiuti anche a scegliere la formula giusta?',yes:'feste',chips:['Sì, aiutami','Torta alla festa?'],topic:'feste'}),{needFeste:1});
+topic('feste-formule',4,['premium','menu festa','formula','formule','pacchett','fammi vedere'],()=>({body:FESTE.base+'\n\n'+FESTE.premium+`\n\nPer le feste ${INFO.caparraTesto}`,a:[A('Richiedi disponibilità',L.festeRich),A('Tutti i dettagli',L.feste,1)],q:'Quale delle due fa più per voi?',chips:['Menu Festa 35 €','Premium 45 €','Devo ancora decidere'],setFlow:3,topic:'feste'}));
+topic('feste',3,['compleann','festa','feste','laurea','addio','celibato','nubilato','divorzio','anniversar','aziendal','evento privato','festeggi','organizz','cena di gruppo','gruppo','gruppi','team building','battesim','comunione','cresima'],()=>startFeste());
+topic('kids',4,['bambin','bimb','figli','kids','piccol','menu bambini','seggiolon','passeggino'],()=>({body:INFO.kids+(INFO.seggiolone?' '+INFO.seggiolone:''),a:[A('Apri il menù',L.menu,1)],q:'Per quale sera vorreste venire con i bambini?',chips:['Stasera','Domenica','Sabato']}));
+topic('veg',4,['vegetarian','vegan','senza carne','verdure'],()=>({body:INFO.veg+(/vegan/.test(ctx.last||'')?'\nPer un menù vegano chiedi allo staff: ti dicono cosa si può preparare.':''),a:[A('Apri il menù',L.menu,1)],q:'Vuoi che ti tenga un tavolo?',yes:'prenota',chips:['Sì, prenota','Cosa c\'è stasera?']}));
+topic('glutine',4,['glutine','gluten','senza glutine'],()=>({body:INFO.glutine,a:[A('Scrivi allo staff',L.wa)],q:'Per quale sera stai pensando di venire?',chips:['Stasera','Venerdì','Sabato']}));
+topic('burger',3,['burger','hamburger','panino','panini'],()=>({body:INFO.burger,q:'Ti mando il link del menù per vederli tutti con ingredienti e prezzi?',yes:'menu-link',chips:['Sì, mandamelo','La carne','Prenota un tavolo']}));
+topic('carne',3,['carne','costine','ribs','tagliata','diaframma','agnello','pollo','grigliat','steak'],()=>({body:INFO.carne+' E il martedì ci sono gli arrosticini all you can eat.',q:'Ti mando il link del menù completo?',yes:'menu-link',chips:['Sì, mandamelo','I burger','Prenota un tavolo']}));
+topic('dolci',3,['dolc','dessert','tiramisu','gelato','tortino'],()=>({body:INFO.dolci,q:'Stai organizzando un compleanno? Per la torta ho tutte le info.',yes:'feste',chips:['Sì, una festa','No, solo una cena']}));
+topic('drink',3,['cocktail','spritz','gin','birra','birre','vino','vini','analcolic','amaro','aperitiv','caffe'],()=>({body:INFO.drink,a:[A('Apri il menù',L.menu,1)],q:'Vieni per cena o per il dopocena? Così ti consiglio la serata giusta.',chips:['Per cena','Per il dopocena','Cosa c\'è stasera?']}));
+topic('menu',3,['menu','mangi','piatt','cucin','antipast','primi','pizza','cosa avete','fame','specialita','cibo','cosa si cena','cosa offrite','cosa fate da'],()=>({body:pick([
+  'Qui si viene per due cose: burger e carne. I burger sono i nostri "Mostri da Mordere", dal doppio Scottona de L\'Eroe di Hawkins all\'Hawkins Inferno per chi ama il piccante. Poi c\'è la "Zona Rossa": diaframma da 300 g, costine glassate BBQ e spiedini di agnello.\nPer chi non mangia carne ci sono gli "Equilibri Instabili", per i più piccoli il menù kids e, per chiudere in bellezza, i dolci del laboratorio.',
+  'Al SottoSopra si mangia soprattutto burger e carne alla griglia, fatti come si deve: Scottona, bacon croccante, salse della casa e patatine Really Crunch. Dalla griglia arrivano diaframma, ribs glassate BBQ e spiedini di agnello.\nE il martedì gli arrosticini all you can eat, il mercoledì la Maxi Cotoletta.'
+ ]),q:'Vuoi che ti mandi il link del menù completo, con prezzi e allergeni?',yes:'menu-link',chips:['Sì, mandamelo','Raccontami i burger','La carne','Opzioni vegetariane']}));
+topic('menu-link',0,[],()=>({body:pick(['Eccolo, fresco di cucina!','Ecco qui, buona lettura (e buon appetito)!','Tieni, ma attenzione: mette fame.']),a:[A('Apri il menù completo',L.menu)],q:(()=>{const i=nextOpen();return i===today()?'Ti ho fatto venire voglia? Ti tengo un tavolo per stasera?':`Ti ho fatto venire voglia? Ti tengo un tavolo per ${DAYS[i].n}?`})(),book:bookOf(nextOpen()),chips:['Sì, prenota','Cosa c\'è stasera?','Organizzo una festa']}));
+topic('prezzi',3,['prezz','costo','quanto costa','quanto si spende','euro','economico','caro'],()=>ctx.fresh&&DAYS[ctx.day]&&[2,3].includes(ctx.day)?({body:DAYS[ctx.day].d,q:bookQ(ctx.day),book:bookOf(ctx.day),a:[A(bookOf(ctx.day).label,DAYS[ctx.day].link)],chips:['Sì, prenota','Il coperto è compreso?']}):({body:'I prezzi fissi:\n• martedì arrosticini all you can eat: 29,90 € a persona, coperto incluso\n• mercoledì Cotoletta Day: 15 € a persona (min. 2), bevanda e coperto inclusi\n• feste da 10 persone: Menu Festa 35 €, Premium 45 €\nAlla carta (coperto 2,50 € a persona): burger da 12 a 21,50 €, carne alla griglia da 17 a 23 €, dolci da 5,50 €.',a:[A('Apri il menù',L.menu,1)],q:'Stai pensando a una cena normale o a una festa?',chips:['Una cena','Organizzo una festa']}));
+topic('settimana',3,['settimana','serate','programma','calendario','eventi','cosa organizzate','che serate'],()=>({body:'La settimana al SottoSopra:\n• martedì: arrosticini all you can eat\n• mercoledì: Cotoletta Day\n• giovedì: Il Cervellone, quiz a squadre\n• venerdì: Kanta che ti passa, karaoke e quiz musicali\n• sabato: il sabato sera, cena e palco\n• domenica: Game Night\n• lunedì: chiuso',q:'Quale ti incuriosisce di più?',chips:['Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica']}));
+topic('orari',3,['orari','orario','aperti','apertura','chiudete','fino a che','a che ora chiud','a che ora apr'],()=>{const i=ctx.day;const e=i!=null?DAYS[i]:null;
+  if(i!=null)return{body:e?`Il ${e.n} siamo aperti ${e.h}.${e.start?' '+e.start:''}`:'Il lunedì siamo chiusi.',q:e?bookQ(i):'Ti dico cosa c\'è martedì?',book:e?bookOf(i):null,yes:e?null:'day:2',chips:e?['Sì, prenota','Cosa c\'è quella sera?']:['Sì','Le serate della settimana']};
+  return{body:`Orario invernale: ${hoursTxt}.`,q:'Vuoi sapere cosa c\'è stasera?',yes:'day:'+today(),chips:['Sì','Le serate della settimana']}});
+topic('prenota',3,['prenot','tavolo','posto','riserv','venire','veniamo','vorrei venire'],()=>{
+  if((ctx.people||0)>=10&&ctx.topic!=='serata')return{body:`Con ${ctx.people} persone conviene uno dei nostri menù festa: tutto organizzato e intrattenimento compreso.`,q:'Vuoi vedere le due formule?',yes:'feste-formule',chips:['Sì, fammi vedere','No, prenoto alla carta']};
+  const i=ctx.day??nextOpen();const e=DAYS[i]||DAYS[nextOpen(i)];const b=bookOf(DAYS[i]?i:nextOpen(i));
+  let body=`${i===today()?'Stasera':cap(e.n)} c'è ${e.t}. Prenoti in pochi secondi e la conferma arriva su WhatsApp.`;
+  if(e.caparra&&(ctx.people||0)>=6)body+=`\nVisto che siete in ${ctx.people}, ${INFO.caparraTesto}`;
+  return{body,a:[A(b.label,b.link),A('Scegli un altro giorno','#prenota',1)],q:'Ti apro la prenotazione?',book:b,chips:['Sì, prenota','Un altro giorno','Organizzo una festa']}});
+topic('card',3,['card','fidelity','punti','tessera','fedelta','hellfire','vip','premi','maglietta','t shirt','braccialetto'],()=>({body:CARD,a:[A('Iscriviti gratis',L.cardIscrizione),A('Regolamento',L.card,1)],q:'Vuoi che intanto ti apra la prenotazione per la prossima serata?',yes:'prenota',chips:['Sì, prenota','Cosa c\'è stasera?']}));
+topic('dove',3,['dove','indirizzo','come arrivo','arrivare','posizione','mappa'],()=>({body:`Siamo in ${L.indirizzo}, in Brianza. Per parcheggiare c\'è il parcheggio grande della piazza, proprio davanti al locale.`,a:[A('Apri in Maps',L.maps)],q:'Vuoi che ti tenga un tavolo?',yes:'prenota',chips:['Sì, prenota','Altri parcheggi?']}));
+topic('parcheggio',8,['parchegg','parcheggiare',' auto ','macchina','posteggi'],()=>({body:INFO.parcheggio,a:[A('Parcheggio Piazza della Repubblica',L.parkPiazza),A('Parcheggio Istituto Fumagalli',L.parkFumagalli,1)],q:'Vuoi che intanto ti tenga un tavolo?',yes:'prenota',chips:['Sì, prenota','Cosa c\'è stasera?']}));
+topic('animali',8,['cane','cani','animal','gatto'],()=>INFO.animali?{body:INFO.animali,q:'Per quale sera vorresti venire?',chips:['Stasera','Sabato','Domenica']}:unknown('sugli animali'));
+topic('pagamenti',8,['pagare','pagamento','carta di credito','bancomat','satispay','contanti',' pos ','ticket','buoni pasto'],()=>INFO.pagamenti?{body:INFO.pagamenti,q:'Posso aiutarti con altro?',chips:DEF}:unknown('sui metodi di pagamento'));
+topic('accessibile',8,['disabil','carrozzin','sedia a rotelle','barriere','accessib','gradini'],()=>INFO.accessibilita?{body:INFO.accessibilita,q:'Posso aiutarti a prenotare?',yes:'prenota',chips:['Sì, prenota']}:unknown('sull\'accessibilità del locale'));
+topic('dehors',8,['fuori','esterno','dehors','giardino','terrazza','all aperto','aperto fuori'],()=>INFO.dehors?{body:INFO.dehors,q:'Vuoi che ti tenga un tavolo?',yes:'prenota',chips:['Sì, prenota']}:unknown('sui tavoli all\'aperto in questo periodo'));
+topic('regalo',8,['buono regalo','gift','regalare','voucher'],()=>INFO.buoniRegalo?{body:INFO.buoniRegalo,q:'Posso aiutarti con altro?',chips:DEF}:unknown('sui buoni regalo'));
+topic('lavora',4,['lavor','candid','assum','curriculum','camerier','personale','cuoco','barista','stage'],()=>({body:'Cerchiamo persone che amano la cucina, la gente e le serate piene! Valutiamo candidature da Casatenovo e dintorni, il modulo richiede due minuti.',a:[A('Lavora con noi','#lavora')],q:'Ti porto al modulo?',yes:'#lavora',chips:['Sì, apri il modulo','No, grazie']}));
+topic('contatti',3,['telefono','chiamare','numero','contatt','whatsapp','email','mail','parlare con','operatore','persona vera','umano'],()=>({body:`Telefono: ${L.tel}\nWhatsApp: ${L.waTxt}\nEmail: ${L.mail}\nLo staff ti risponde volentieri.`,a:[A('Scrivi su WhatsApp',L.wa)],q:'Intanto posso aiutarti io: cerchi info su una serata o su una festa?',chips:['Una serata','Organizzo una festa']}));
+topic('social',3,['instagram','social','tiktok','facebook','foto'],()=>({body:'Ci trovi su Instagram e TikTok come @sottosopra_casatenovo e su Facebook come Sottosopra: lì escono foto e serate speciali.',a:[A('Instagram',L.ig,1)],q:'Vuoi sapere cosa c\'è questa settimana?',yes:'settimana',chips:['Sì','Cosa c\'è stasera?']}));
+topic('concept',3,['chi siete','che locale','stranger','tema','atmosfera','com e il locale','tipo di locale','discoteca','ballare'],()=>({body:'Il SottoSopra è prima di tutto un ristorante, poi intrattenimento: si viene per mangiare bene e si resta per divertirsi. L\'atmosfera è ispirata al mondo anni \'80 e al "Sottosopra", con serate diverse ogni sera: quiz, karaoke, giochi e sorprese.',q:'Vuoi che ti racconti le serate della settimana?',yes:'settimana',chips:['Sì','Cosa c\'è stasera?']}));
+topic('stasera',2,['stasera','oggi','questa sera','cosa c e','cosa fate','che serata','domani'],()=>{const i=ctx.day??today();const e=DAYS[i];
+  if(!e)return{body:dayBlock(i),q:'Ti apro la prenotazione per martedì?',book:bookOf(2),a:[A('Prenota martedì',DAYS[2].link)],chips:['Sì, prenota','Le serate della settimana']};
+  return{body:dayBlock(i,1),q:bookQ(i),book:bookOf(i),a:[A(bookOf(i).label,e.link)],chips:['Sì, prenota','Cosa comprende?','Siamo un gruppo']}});
+topic('giorno',2,['lunedi','martedi','mercoledi','giovedi','venerdi','sabato','domenica','arrosticin','ayce','all you can eat','bruschett','giro','giri','cotolett','maxi','cervellone','quiz','karaoke','kanta','cantare','game night','giochi','dj','cena cantata'],()=>{
+  const i=ctx.day;const e=DAYS[i];
+  if(!e)return{body:dayBlock(i),q:'Ti apro la prenotazione per martedì?',book:bookOf(2),a:[A('Prenota martedì',DAYS[2].link)],chips:['Sì, prenota','Le serate della settimana']};
+  const a=[A(bookOf(i).label,e.link)];if(e.land)a.push(A('Tutti i dettagli',e.land,1));if(i===4)a.push(A('Menù del Cervellone',L.menuCervellone,1));
+  return{body:dayBlock(i,1),a,q:bookQ(i),book:bookOf(i),chips:['Sì, prenota','Il coperto è compreso?','Siamo un gruppo']}},{setsDay:1});
+topic('ciao',1,['ciao','buongiorno','buonasera','salve','hey','ehi'],()=>({body:'Ciao, benvenuto al SottoSopra!',q:'Come posso aiutarti? Posso dirti cosa c\'è stasera, aiutarti a prenotare o a organizzare una festa.',chips:DEF}));
+topic('grazie',1,['grazie','gentilissim','perfetto grazie','ok grazie'],()=>({body:pick(['Figurati, è un piacere!','Di niente, è il mio lavoro (e mi diverto pure)!','Figurati! Qui al SottoSopra siamo fatti così.']),q:'Posso aiutarti in qualche altro modo?',chips:['Cosa c\'è stasera?','Organizzo una festa','SottoSopra Card','No, a posto così']}));
+
+/* mappature semplici per le parole del giorno */
+const DAYKEY={arrosticin:2,ayce:2,'all you can eat':2,bruschett:2,giro:2,giri:2,cotolett:3,maxi:3,cervellone:4,quiz:4,karaoke:5,kanta:5,cantare:5,'game night':0,giochi:0,dj:6,'cena cantata':6};
+
+/* ---------- percorso feste ---------- */
+let flow=null;
+function startFeste(){ctx.topic='feste';flow={s:1};
+  const tipi=[['compleann','un compleanno'],['laurea','una laurea'],['celibato','un addio al celibato'],['nubilato','un addio al nubilato'],['aziendal','una cena aziendale'],['anniversar','un anniversario'],['divorzio','una festa di divorzio'],['battesim','un battesimo'],['comunione','una comunione'],['cresima','una cresima']];
+  const tp=tipi.find(t=>(ctx.last||'').includes(t[0]));
+  if(tp&&!(ctx.people&&ctx.people>=FESTE.min)){ctx.event=tp[1];flow={s:2};
+    if(ctx.people)return festeStep(String(ctx.people),String(ctx.people));
+    const art=tp[1].replace(/^un addio/,'un addio');return{body:pick([`Che bello, ${art}! Al SottoSopra la festa la organizziamo noi, intrattenimento compreso.`,`${cap(art)} al SottoSopra? Ottima scelta, al divertimento pensiamo noi.`]),q:'Più o meno quanti sarete?',chips:['Meno di 10','Da 10 a 20','Da 20 a 30','Più di 30']}}
+  if(ctx.people&&ctx.people>=FESTE.min){flow={s:3};return{body:`Che bello, festeggiamo! Per ${ctx.people} persone abbiamo due formule, intrattenimento compreso:\n\n${FESTE.base}\n\n${FESTE.premium}\n\nPer le feste ${INFO.caparraTesto}`,q:'Quale delle due fa più per voi?',chips:['Menu Festa 35 €','Premium 45 €','Devo ancora decidere']}}
+  return{body:pick([`Che bello, festeggiamo! Al SottoSopra organizziamo ${FESTE.tipi}.`,`Una festa? Sei nel posto giusto: al SottoSopra organizziamo ${FESTE.tipi}, e al divertimento pensiamo noi.`]),q:'Cosa state organizzando?',chips:['Compleanno','Laurea','Addio al celibato/nubilato','Cena aziendale','Altro']}}
+function festeStep(txt,n){
+  if(flow.s===1){ctx.event=txt;flow.s=2;
+    if(ctx.people)return festeStep(String(ctx.people),norm(String(ctx.people)));
+    return{body:`Perfetto, ${/altro/.test(n)?'una festa':txt.toLowerCase()}!`,q:'Più o meno quanti sarete?',chips:['Meno di 10','Da 10 a 20','Da 20 a 30','Più di 30']}}
+  if(flow.s===2){const num=ctx.people||parseInt((n.match(/\d+/)||[])[0]||'0',10)||(/meno di 10/.test(n)?5:0);
+    if(num)ctx.people=num>=10&&/da 10 a 20/.test(n)?15:num;
+    if(/meno di 10/.test(n)||(num>0&&num<FESTE.min)){flow=null;
+      return{body:`I menù festa partono da ${FESTE.min} persone, ma festeggiare si può comunque! Per gruppi più piccoli si prenota alla carta: ognuno sceglie dal menù, l\'intrattenimento della serata è sempre incluso, il coperto è di ${INFO.copertoCarta} e, se portate la torta, il taglio è di 2,50 € a persona.${(DAYS[ctx.day]||{}).caparra&&(ctx.people||0)>=6?`\nIl ${DAYS[ctx.day].n}, da 6 persone in su, ${INFO.caparraTesto}`:''}`,a:[A('Prenota un tavolo',L.pren),A('Apri il menù',L.menu,1)],q:'Per quale sera vorreste prenotare?',chips:['Venerdì','Sabato','Domenica','Un altro giorno']}}
+    flow.s=3;const big=/20|30|piu/.test(n)||num>=20;
+    return{body:`Per i gruppi abbiamo due formule, intrattenimento compreso:\n\n${FESTE.base}\n\n${FESTE.premium}\n\nPer le feste ${INFO.caparraTesto}\n\n${big?'Con un gruppo numeroso molti scelgono il Premium: brindisi e taglio torta sono già compresi.':'Se volete il brindisi e portate la vostra torta, il Premium vi toglie ogni pensiero.'}`,q:'Quale delle due fa più per voi?',chips:['Menu Festa 35 €','Premium 45 €','Devo ancora decidere']}}
+  if(flow.s===3){const f=/premium|45/.test(n)?'Premium':/35|festa/.test(n)?'Menu Festa':null;flow=null;
+    return{body:`${f?'Ottima scelta il '+f+'! ':'Nessun problema, potete decidere anche dopo. '}Il passo successivo è verificare la disponibilità della data: i weekend vanno via in fretta, meglio muoversi in anticipo. Compila la richiesta e ti ricontattiamo noi, oppure scrivici su WhatsApp.`,a:[A('Richiedi disponibilità',L.festeRich),A('Tutti i dettagli delle feste',L.feste,1),WA],q:'Prima di inviare la richiesta, vuoi sapere qualcosa sulla torta o sulle bevande?',chips:['Torta alla festa?','Bevande della festa','No, a posto così']}}
+}
+
+/* ---------- motore ---------- */
+const DEF=['Cosa c\'è stasera?','Organizzo una festa','Prenota un tavolo','Le serate della settimana','SottoSopra Card','Orari'];
+let lastYes=null,lastBook=null;
+const YES=/^(si|ok|okay|certo|va bene|perfetto|dai|volentieri|yes|esatto|sicuro|si grazie|si dai|sì)\b/;
+const NO=/^(no|nessuno|niente|non ora|a posto|tutto ok|tutto a posto)\b/;
+const score=(n,tp)=>{let s=0;for(const k of tp.k){if(n.includes(k))s+=(k.length>5?2:1)*tp.w}return s};
+function route(q){
+  const raw=q.trim(),n=norm(raw),nn=' '+n+' ';ctx.last=n;ctx.turns++;
+  const words=n.split(' ').length;
+  // risposte sì / no
+  if(YES.test(n)&&words<=5){
+    if(lastBook&&!/festa|feste/.test(n)){const b=lastBook;lastBook=null;lastYes=null;
+      return{body:pick([`Perfetto! Tocca il bottone qui sotto per completare la prenotazione (${b.n}): pochi secondi e ti arriva la conferma su WhatsApp.`,`Grande! Il tavolo è a un tocco di distanza: premi qui sotto, completi in pochi secondi e la conferma ti arriva su WhatsApp (${b.n}).`]),a:[A(b.label,b.link)],q:'Hai già la SottoSopra Card? Con questa cena accumuli punti.',chips:['Come funziona la Card?','Ce l\'ho già']}}
+    if(lastYes){const y=lastYes;lastYes=null;
+      if(y==='#lavora'){location.hash='lavora';document.querySelector('#cb').classList.remove('on');return{body:'Ti ho aperto il modulo.',q:'Posso aiutarti in qualche altro modo?',chips:DEF}}
+      if(y.startsWith('day:')){ctx.day=+y.slice(4);return T.find(x=>x.id==='giorno').f()}
+      return T.find(x=>x.id===y).f()}
+  }
+  if(NO.test(n)&&words<=5&&!flow){lastYes=null;lastBook=null;
+    return{body:pick(['Nessun problema!','Va benissimo, nessuna fretta!','Ok, ricevuto!']),q:'Posso aiutarti in qualche altro modo? Per esempio con le serate della settimana o con una festa?',chips:['Le serate della settimana','Organizzo una festa','No, grazie: a presto!']}}
+  if(/ce l ho gia|ce lho gia|gia iscritt|ho gia la card/.test(n))return{body:'Perfetto, allora ricordati di mostrarla prima di pagare: così i punti si caricano.',q:'Posso aiutarti in qualche altro modo?',chips:DEF};
+  if(/a presto|ciao ciao|buona serata|arrivederci/.test(n))return{body:'A presto, ti aspettiamo al SottoSopra!',q:'Se ti viene in mente altro, scrivimi pure: posso aiutarti in qualche altro modo?',chips:DEF};
+  const d=readCtx(nn);
+  for(const k in DAYKEY)if(nn.includes(k)&&d===null){ctx.day=DAYKEY[k];ctx.fresh=true}
+  // punteggi
+  let hits=T.map(tp=>({tp,s:(tp.needFeste&&!(flow||ctx.topic==='feste'||/fest|event|compleann|laurea|grupp/.test(n)))?0:score(nn,tp)})).filter(h=>h.s>0).sort((a,b)=>b.s-a.s);
+  // dentro il percorso feste, una risposta breve prosegue il percorso
+  if(flow){
+    const looksAnswer=words<=4||/\d|meno di|piu di|compleann|laurea|addio|celibato|nubilato|aziendal|altro|premium|35|45|decid|menu festa/.test(n);
+    const other=hits.length&&!['feste','feste-formule'].includes(hits[0].tp.id);
+    if(!other&&looksAnswer)return festeStep(raw,n);
+    if(other&&looksAnswer&&hits[0].s<8&&!['allergie','caparra','torta','coperto','feste-bevande','feste-link','festivi','carta','carta-ok','kids','veg','glutine','dopocena'].includes(hits[0].tp.id))return festeStep(raw,n);
+    if(!other&&!looksAnswer&&!hits.length){flow=null}
+    else if(other&&!(hits[0].tp.keep||['torta','feste-bevande','feste-link','coperto','caparra','carta'].includes(hits[0].tp.id)))flow=null;
+  }
+  if(!hits.length){
+    if(ctx.people&&words<=4)return{body:`Perfetto, ${ctx.people} persone.`+((ctx.people>=10)?' Con un gruppo così vi consiglio uno dei nostri menù festa.':''),q:ctx.people>=10?'Vuoi vedere le due formule?':'Per quale sera?',yes:ctx.people>=10?'feste-formule':null,chips:ctx.people>=10?['Sì, fammi vedere','No, prenoto alla carta']:['Stasera','Venerdì','Sabato','Domenica']};
+    if(d!==null)return T.find(x=>x.id==='giorno').f();
+    return{body:pick(['Mmh, questa mi è sfuggita e non voglio risponderti a caso.','Non sono sicuro di aver capito bene, e piuttosto che inventare preferisco chiederti.']),a:[A('Chiedi allo staff su WhatsApp',L.wa,1)],q:'Mi dici in altre parole cosa ti serve? Posso aiutarti con serate, prenotazioni, menù, feste o la Card.',chips:DEF}}
+  // fino a due argomenti nella stessa domanda
+  const main=hits[0].tp;
+  const SUP={coperto:['incluso','bevande','prenota','giorno','stasera','prezzi','carta'],'carta-ok':['carta','menu','feste'],bevande:['incluso','drink','giorno','stasera'],incluso:['giorno','stasera','bevande'],'feste-formule':['feste','menu','prezzi'],feste:['prenota','feste-formule','carta'],carta:['menu','feste','feste-formule','prenota','coperto','torta'],torta:['feste','dolci'],'feste-bevande':['feste','drink','bevande'],'feste-link':['feste'],prezzi:['giorno','menu'],dopocena:['giorno','stasera','prenota','drink','inizio','coperto'],orari:['giorno','stasera','inizio'],inizio:['giorno','stasera','orari'],prenota:['giorno','stasera'],kids:['menu','prenota'],veg:['menu'],glutine:['allergie'],allergie:['glutine','giorno','stasera','prenota'],caparra:['prenota','giorno'],festivi:['orari','giorno','stasera','inizio','prenota','dove'],parcheggio:['prenota','dove'],animali:['prenota','giorno','stasera'],pagamenti:['prenota'],accessibile:['prenota'],dehors:['prenota','giorno','stasera'],regalo:['prenota','card']};
+  const sup=SUP[main.id]||[];
+  const second=hits.find(h=>h.tp.id!==main.id&&h.s>=4&&!sup.includes(h.tp.id)&&!['ciao','grazie','giorno','stasera'].includes(h.tp.id)&&!(SUP[h.tp.id]||[]).includes(main.id));
+  if(main.id!=='feste'&&ctx.topic==='feste'&&!['torta','feste-bevande','feste-formule','feste-link','coperto','incluso','bevande','caparra'].includes(main.id))ctx.topic=null;
+  if(['giorno','stasera','prenota'].includes(main.id))ctx.topic='serata';
+  const r=main.f();if(main.id==='feste'||r.topic==='feste')ctx.topic='feste';
+  if(r.setFlow)flow={s:r.setFlow};
+  if(second){const r2=second.tp.f();r.body+='\n\n'+r2.body;if(r2.a)r.a=(r.a||[]).concat(r2.a.filter(x=>!(r.a||[]).some(y=>y.label===x.label)))}
+  if(raw.length>25&&Math.random()<.5&&!/^(Che bello|Ciao|Perfetto|Figurati|Sì|Certo|Un|Una|Mmh|Non|Grande|Ottima|Nessun|Va )/.test(r.body))r.body=pick(OPEN)+' '+r.body;
+  return r}
+
+/* ---------- interfaccia ---------- */
+const $c=s=>document.querySelector(s);
+const log=$c('#cb-log');
+const scroll=()=>{log.scrollTop=log.scrollHeight};
+const add=(t,who)=>{const d=document.createElement('div');d.className='m '+who;d.textContent=t;log.appendChild(d);scroll();return d};
+const addActs=a=>{if(!a||!a.length)return;const w=document.createElement('div');w.className='acts';
+  a.forEach(x=>{const el=document.createElement('a');el.textContent=x.label;el.href=x.href;if(x.sec)el.className='sec';
+    if(x.href.startsWith('#'))el.addEventListener('click',()=>$c('#cb').classList.remove('on'));
+    el.addEventListener('click',()=>{try{window.fbq&&fbq('trackCustom','ClickAssistente',{azione:x.label})}catch(e){}try{window.gtag&&gtag('event','click_assistente',{azione:x.label})}catch(e){}});
+    w.appendChild(el)});log.appendChild(w);scroll()};
+const setSugg=q=>{const box=$c('#cb-sugg');box.innerHTML='';(q&&q.length?q:DEF).forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>ask(s);box.appendChild(b)})};
+const reply=r=>{
+  let t=r.body;const qq=r.q||'Posso aiutarti in qualche altro modo?';t+='\n\n'+qq;
+  lastYes=r.yes||null;lastBook=r.book||null;
+  const ty=add('sta scrivendo…','b typing');setTimeout(()=>{ty.remove();add(t,'b');addActs(r.a);setSugg(r.chips)},Math.min(900,350+t.length*1.5))};
+const ask=q=>{if(!q.trim())return;add(q,'u');reply(route(q));
+  try{window.fbq&&fbq('trackCustom','DomandaAssistente')}catch(e){}try{window.gtag&&gtag('event','domanda_assistente')}catch(e){}};
+const greet=()=>{ctx.day=null;lastBook=null;lastYes=null;
+  return{body:'Ciao, benvenuto al SottoSopra! Sono l\'assistente virtuale del locale.',q:'In cosa posso aiutarti?',chips:['Cosa c\'è stasera?','Prenota un tavolo','Organizzo una festa','Il menù','SottoSopra Card','Orari e dove siamo']}};
+let started=false;
+const open=()=>{$c('#cb').classList.add('on');$c('#cb-tip').classList.remove('on');if(!started){started=true;reply(greet())}};
+$c('#cb-open').onclick=open;$c('#cb-tip').onclick=open;
+$c('#cb-x').onclick=()=>$c('#cb').classList.remove('on');
+$c('#cb-f').addEventListener('submit',x=>{x.preventDefault();const q=$c('#cb-q').value;$c('#cb-q').value='';ask(q)});
+document.addEventListener('keydown',x=>{if(x.key==='Escape')$c('#cb').classList.remove('on')});
+try{if(!sessionStorage.getItem('ss_tip')){setTimeout(()=>{if(started)return;const e=DAYS[today()];$c('#cb-tip').textContent=e?`Stasera c'è ${e.t}. Ti tengo un tavolo?`:'Organizzi una festa? Ti aiuto io!';$c('#cb-tip').classList.add('on');sessionStorage.setItem('ss_tip','1');setTimeout(()=>$c('#cb-tip').classList.remove('on'),9000)},6000)}}catch(e){}
+setSugg(DEF);
+}
+</script>
+
+</body>
+</html>
