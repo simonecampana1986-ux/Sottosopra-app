@@ -296,12 +296,12 @@ const JOBMAIL='reclutingsottosopra@gmail.com';
 const DN=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
 const MN=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
 const EV={
- 0:{t:'Game Night',q:'E se il tavolo accanto diventasse il tuo avversario? Cena in compagnia, giochi tra tavoli, sfide e premi.',img:'gamenight.jpg',h:'19:00 – 00:00'},
+ 0:{t:'Coming soon',q:'La domenica sta per cambiare: da gennaio arriva l\'apericena, dalle 18:00. Dettagli a breve. Intanto si cena alla carta.',h:'19:00 – 00:00'},
  1:null,
  2:{t:'Arrosticini all you can eat',q:'Quelli che hanno conquistato la Brianza. Solo il martedì.',inc:['Si parte con bruschette miste e patatine fritte','Poi arrosticini senza limiti: 2° e 3° giro solo arrosticini, dal 4° giro arrosticini e patatine','29,90 € a persona, coperto incluso; bevande e salse escluse','Promo dalle 19:30, cucina aperta fino alle 22:30; tutto il tavolo aderisce','Non valido per menù senza glutine'],land:'https://arrosticini.sottosopra-ristorante.com/optin-page',img:'arrosticini.jpg',p:'29,90 €',link:'https://pnssm.pro/5cb3wyw',h:'19:00 – 00:00'},
  3:{t:'Cotoletta Day',q:'La Maxi Cotoletta: classica, rucola o provola e speck. Solo 40 coperti, prenotazione obbligatoria.',inc:['Promo dalle 19:30','Maxi Cotoletta a scelta tra tre versioni','Porzione abbondante di patatine','Una bibita, birra media o acqua a testa','Coperto incluso; pane e salse a parte','Minimo 2 persone'],land:'https://cotoletta.sottosopra-ristorante.com',p:'15 € a persona',img:'cotoletta.jpg',link:'https://pnssm.pro/1znpb1a',h:'19:00 – 00:00'},
  4:{t:'Cervellone',q:'Quanto ne sa davvero il tuo tavolo? Si cena e alle 21:30 parte il quiz a squadre.',inc:['Partecipare al quiz non costa nulla in più','Coperto compreso','Solo dopocena, senza cenare: prima consumazione 10 € a persona'],img:'cervellone.png',link:'https://pnssm.pro/vzi6r0g',bg:'radial-gradient(circle at 50% 40%,#7a0f0f,#1a0405)',fit:'contain',h:'19:00 – 00:00'},
- 5:{t:'Kanta che ti passa',q:'Cena e poi, dalle 22, karaoke di gruppo, quiz musicali e premi.',inc:['Da 5 persone in su: caparra a garanzia della prenotazione, detratta dal conto finale','In caso di mancata presentazione la caparra viene trattenuta per intero'],img:'karaoke.jpg',link:'https://pnssm.pro/a87adai',h:'19:00 – 03:00'},
+ 5:{t:'Kanta che ti passa',q:'Cena e poi, dalle 22, karaoke di gruppo e gare di canto: il tuo telefono diventa il microfono e chi vince ha un premio.',inc:['Da 5 persone in su: caparra a garanzia della prenotazione, detratta dal conto finale','In caso di mancata presentazione la caparra viene trattenuta per intero'],img:'karaoke.jpg',link:'https://pnssm.pro/a87adai',h:'19:00 – 03:00'},
  6:{t:'Sabato a sorpresa',link:'https://sabato.sottosopra-ristorante.com/optin-page',q:'Cena cantata, DJ set o altro: il sabato cambia ogni settimana.',inc:['Da 5 persone in su: caparra a garanzia della prenotazione, detratta dal conto finale','In caso di mancata presentazione la caparra viene trattenuta per intero'],h:'19:00 – 03:00'}
 };
 const $=s=>document.querySelector(s);
@@ -452,8 +452,8 @@ const L={
   parkFumagalli:'https://www.google.com/maps/search/?api=1&query=Istituto+Graziella+Fumagalli+Via+della+Misericordia+4+Casatenovo'
 };
 const DAYS={ // 0 = domenica
- 0:{n:'domenica',t:'Game Night',h:'19:00–00:00',link:'https://pnssm.pro/1ipqw6i',
-    d:'Cena in compagnia e poi giochi tra tavoli, sfide e premi: la domenica cambia gioco.',start:null},
+ 0:{n:'domenica',t:'Coming soon',cs:1,h:'19:00–00:00',link:'https://pnssm.pro/1ipqw6i',
+    d:'La domenica sta per cambiare: da gennaio arriva l\'apericena, dalle 18:00. Prezzo e dettagli in arrivo a breve sui nostri social. Intanto la domenica ti aspettiamo per cena con il menù alla carta.',start:null},
  1:null,
  2:{n:'martedì',t:'Arrosticini all you can eat',h:'19:00–00:00',link:'https://pnssm.pro/5cb3wyw',land:'https://arrosticini.sottosopra-ristorante.com/optin-page',
     d:'29,90 € a persona, coperto incluso.\nSi parte con bruschette miste e patatine fritte, poi arrosticini senza limiti: al 2° e 3° giro solo arrosticini, dal 4° giro in poi arrosticini e patatine.\nBevande e salse escluse. Tutto il tavolo aderisce all\'offerta e l\'offerta non vale per menù senza glutine.',
@@ -462,14 +462,14 @@ const DAYS={ // 0 = domenica
     d:'15 € a persona (minimo 2): Maxi Cotoletta a scelta tra classica con sale Maldon, rucola grana e pomodorini, oppure provola e speck, con una porzione abbondante di patatine e una bevanda a testa (bibita, birra media o acqua). Coperto incluso; pane e salse a parte. Solo 40 coperti, prenotazione obbligatoria.',
     start:'La promo parte alle 19:30.',coperto:'Sì, il mercoledì il coperto è compreso nei 15 €. Eventuale pane e salse sono a parte.',bevande:'Una bevanda a testa è compresa: bibita, birra media o acqua.'},
  4:{n:'giovedì',t:'Il Cervellone',h:'19:00–00:00',link:'https://pnssm.pro/vzi6r0g',
-    d:'Il quiz a squadre: si cena e poi si gioca tavolo contro tavolo. Quanto ne sa davvero il tuo tavolo? C\'è anche un menù dedicato alla serata. Partecipare al quiz non costa nulla in più e il coperto è compreso.\nSe volete venire solo per il dopocena, senza cenare, è prevista una prima consumazione da 10 € a persona.',
+    d:'Il quiz a squadre: si gioca a squadre da minimo 2 persone, formate come volete. Quanto ne sa davvero la tua squadra?\nPer cena: menù Cervellone a 20 € a persona tutto compreso (Gustoso Incrocio ogni 2 persone con alette, anelli di cipolla, mozzarelline, nuggets, olive ascolane, crocchette e patatine; un hamburger a scelta tra Il Custode del SottoSopra, Il Ricordo di Hawkins e Will Burger; una bibita o una birra), salse 0,20 € l\'una. Oppure si mangia alla carta.\nPartecipare al quiz non costa nulla in più e il coperto è compreso. Chi viene solo per giocare, senza cenare: consumazione da 10 € a persona.',
     start:'Il quiz parte alle 21:30: venite a cena prima, così siete pronti.',coperto:'Sì, il giovedì il coperto è compreso e partecipare al Cervellone non costa nulla in più. Se venite solo per il dopocena, senza cenare, c\'è una prima consumazione da 10 € a persona.',dopo:'Certo! Il giovedì potete venire anche solo per il Cervellone, senza cenare: è prevista una prima consumazione da 10 € a persona. Il quiz parte alle 21:30.'},
  5:{n:'venerdì',t:'Kanta che ti passa',h:'19:00–03:00',link:'https://pnssm.pro/a87adai',
-    d:'Cena e poi karaoke di gruppo, quiz musicali e premi, con le canzoni da cantare a squarciagola.',
-    start:'Il karaoke parte alle 22: la cena è prima.',caparra:1},
+    d:'Cena e poi karaoke di gruppo e gare di canto: il tuo telefono diventa il microfono e chi vince porta a casa un premio. Le canzoni più belle da cantare a squarciagola.',
+    start:'Il karaoke parte alle 22: la cena è prima.',caparra:1,dopo:'Sì, il venerdì puoi venire anche solo per il dopocena: dalle 22 c\'è il karaoke. Se vuoi un tavolo c\'è una consumazione obbligatoria da 10 € a persona; in piedi paghi solo quello che ordini, a prezzo di listino.'},
  6:{n:'sabato',t:'Il sabato sera',h:'19:00–03:00',link:'https://sabato.sottosopra-ristorante.com/optin-page',
     d:'Cena e poi il locale diventa un palco: cena cantata, DJ set e sorprese, la proposta cambia ogni settimana. Il programma aggiornato è nella pagina del sabato.',
-    start:null,caparra:1}
+    start:null,caparra:1,dopo:'Sì, il sabato puoi venire anche solo per il dopocena. Se vuoi un tavolo c\'è una consumazione obbligatoria da 10 € a persona; in piedi paghi solo quello che ordini, a prezzo di listino.'}
 };
 /* Sabati in programma: aggiungere qui i nuovi eventi (data AAAA-MM-GG). Quelli passati spariscono da soli. */
 const SABATI=[
@@ -550,7 +550,7 @@ const readCtx=n=>{
 /* ---------- risposte di base ---------- */
 const OPEN=['Certo!','Volentieri!','Ottima domanda!','Ti dico subito.','Eccomi!'];
 const dayBlock=(i,full)=>{const e=DAYS[i];if(!e)return'Il lunedì siamo chiusi: si riparte martedì con gli arrosticini all you can eat.';
-  let t=`${cap(e.n)} è ${e.t}. ${e.d}`;if(e.start)t+=`\n${e.start}`;if(full)t+=`\nSiamo aperti ${e.h}.`;
+  let t=e.cs?`${cap(e.n)}: ${e.d}`:`${cap(e.n)} è ${e.t}. ${e.d}`;if(e.start)t+=`\n${e.start}`;if(full)t+=`\nSiamo aperti ${e.h}.`;
   if(e.caparra&&(ctx.people||0)>=5)t+=`\nVisto che siete in ${ctx.people}: il ${e.n} per i gruppi da 5 persone in su ${INFO.caparraTesto}`;
   else if(e.caparra)t+=`\nSe siete 5 o più ${INFO.caparraTesto}`;
   if((ctx.people||0)>=10)t+=`\nCon ${ctx.people} persone potete anche scegliere uno dei nostri menù festa.`;
@@ -584,8 +584,9 @@ topic('incluso',4,['cosa comprende','cosa include','cosa e compreso','cosa e inc
 topic('inizio',4,['a che ora inizia','a che ora parte','a che ora comincia','inizia','comincia','orario della promo','a che ora e il quiz','a che ora il karaoke'],()=>{
   const i=ctx.day??today();const e=DAYS[i];if(!e)return{body:'Il lunedì siamo chiusi.',q:'Ti dico cosa c\'è martedì?',yes:'day:2',chips:['Sì','Le serate della settimana']};
   return{body:`${cap(e.n)} apriamo alle ${e.h.slice(0,5)}. ${e.start||'La serata si sviluppa dopo cena.'}`,q:bookQ(i),book:bookOf(i),a:[A(bookOf(i).label,e.link)],chips:['Sì, prenota','Cosa comprende?']}});
+topic('cervellone-menu',6,['menu cervellone','menu del cervellone','menu del giovedi','gustoso incrocio'],()=>{ctx.day=4;return{body:'Il menù Cervellone costa 20 € a persona, tutto compreso: Gustoso Incrocio ogni 2 persone (alette di pollo speziate, anelli di cipolla, mozzarelline panate, nuggets, olive ascolane, crocchette e patatine), un hamburger a scelta tra Il Custode del SottoSopra, Il Ricordo di Hawkins e Will Burger, e una bibita o una birra. Salse 0,20 € l\'una. Se preferisci, il giovedì puoi anche mangiare alla carta.',a:[A('Menù Cervellone',L.menuCervellone,1)],q:'Vi tengo un posto per giovedì?',book:bookOf(4),chips:['Sì, prenota','Come funziona il quiz?']}});
 topic('dopocena',5,['dopocena','dopo cena','senza cenare','solo per il quiz','solo il quiz','solo per bere','solo da bere','senza mangiare','solo per giocare','dopo le 21','dopo le 22'],()=>{const i=ctx.day;const e=i!=null?DAYS[i]:null;
-  if(e&&e.dopo)return{body:e.dopo,q:'Vi tengo un posto per giovedì?',book:bookOf(4),a:[A('Prenota giovedì',DAYS[4].link)],chips:['Sì, prenota','E se ceniamo?']};
+  if(e&&e.dopo)return{body:e.dopo,q:bookQ(i),book:bookOf(i),a:[A(bookOf(i).label,e.link)],chips:['Sì, prenota','E se ceniamo?']};
   if(ctx.day===null||i===4)return{body:DAYS[4].dopo,q:'Vi tengo un posto per giovedì?',book:bookOf(4),a:[A('Prenota giovedì',DAYS[4].link)],chips:['Sì, prenota','Le altre serate']};
   return{body:`Il SottoSopra è perfetto anche per il dopocena: al bar trovi cocktail, gin premium e birre. Per le condizioni del dopocena il ${e?e.n:'giorno che scegli'} ti risponde lo staff su WhatsApp. Il giovedì, per il Cervellone, la prima consumazione è di 10 € a persona.`,a:[WA],q:e?bookQ(i):'Per quale sera?',book:e?bookOf(i):null,chips:['Sì, prenota','Giovedì Cervellone']}});
 topic('carta',7,['alla carta','dal menu','menu normale','ordinare dal menu','scegliere dal menu','senza menu festa','senza formula','ognuno sceglie','ognuno ordina','ognuno prende','carta'],()=>{const festa=ctx.topic==='feste'||flow||(ctx.people||0)>=6;
@@ -611,14 +612,14 @@ topic('menu',3,['menu','mangi','piatt','cucin','antipast','primi','pizza','cosa 
  ]),q:'Vuoi che ti mandi il link del menù completo, con prezzi e allergeni?',yes:'menu-link',chips:['Sì, mandamelo','Raccontami i burger','La carne','Opzioni vegetariane']}));
 topic('menu-link',0,[],()=>({body:pick(['Eccolo, fresco di cucina!','Ecco qui, buona lettura (e buon appetito)!','Tieni, ma attenzione: mette fame.']),a:[A('Apri il menù completo',L.menu)],q:(()=>{const i=nextOpen();return i===today()?'Ti ho fatto venire voglia? Ti tengo un tavolo per stasera?':`Ti ho fatto venire voglia? Ti tengo un tavolo per ${DAYS[i].n}?`})(),book:bookOf(nextOpen()),chips:['Sì, prenota','Cosa c\'è stasera?','Organizzo una festa']}));
 topic('prezzi',3,['prezz','costo','quanto costa','quanto si spende','euro','economico','caro'],()=>ctx.fresh&&DAYS[ctx.day]&&[2,3].includes(ctx.day)?({body:DAYS[ctx.day].d,q:bookQ(ctx.day),book:bookOf(ctx.day),a:[A(bookOf(ctx.day).label,DAYS[ctx.day].link)],chips:['Sì, prenota','Il coperto è compreso?']}):({body:'I prezzi fissi:\n• martedì arrosticini all you can eat: 29,90 € a persona, coperto incluso\n• mercoledì Cotoletta Day: 15 € a persona (min. 2), bevanda e coperto inclusi\n• feste da 10 persone: Menu Festa 35 €, Premium 45 €\nAlla carta (coperto 2,50 € a persona): burger da 12 a 21,50 €, carne alla griglia da 17 a 23 €, dolci da 5,50 €.',a:[A('Apri il menù',L.menu,1)],q:'Stai pensando a una cena normale o a una festa?',chips:['Una cena','Organizzo una festa']}));
-topic('settimana',3,['settimana','serate','programma','calendario','eventi','cosa organizzate','che serate'],()=>({body:'La settimana al SottoSopra:\n• martedì: arrosticini all you can eat\n• mercoledì: Cotoletta Day\n• giovedì: Il Cervellone, quiz a squadre\n• venerdì: Kanta che ti passa, karaoke e quiz musicali\n• sabato: il sabato sera, cena e palco\n• domenica: Game Night\n• lunedì: chiuso',q:'Quale ti incuriosisce di più?',chips:['Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica']}));
+topic('settimana',3,['settimana','serate','programma','calendario','eventi','cosa organizzate','che serate'],()=>({body:'La settimana al SottoSopra:\n• martedì: arrosticini all you can eat\n• mercoledì: Cotoletta Day\n• giovedì: Il Cervellone, quiz a squadre\n• venerdì: Kanta che ti passa, karaoke e gare di canto\n• sabato: il sabato sera, cena e palco\n• domenica: novità in arrivo, da gennaio apericena dalle 18:00\n• lunedì: chiuso',q:'Quale ti incuriosisce di più?',chips:['Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica']}));
 topic('orari',3,['orari','orario','aperti','apertura','chiudete','fino a che','a che ora chiud','a che ora apr'],()=>{const i=ctx.day;const e=i!=null?DAYS[i]:null;
   if(i!=null)return{body:e?`Il ${e.n} siamo aperti ${e.h}.${e.start?' '+e.start:''}`:'Il lunedì siamo chiusi.',q:e?bookQ(i):'Ti dico cosa c\'è martedì?',book:e?bookOf(i):null,yes:e?null:'day:2',chips:e?['Sì, prenota','Cosa c\'è quella sera?']:['Sì','Le serate della settimana']};
   return{body:`Orario invernale: ${hoursTxt}.`,q:'Vuoi sapere cosa c\'è stasera?',yes:'day:'+today(),chips:['Sì','Le serate della settimana']}});
 topic('prenota',3,['prenot','tavolo','posto','riserv','venire','veniamo','vorrei venire'],()=>{
   if((ctx.people||0)>=10&&ctx.topic!=='serata')return{body:`Con ${ctx.people} persone conviene uno dei nostri menù festa: tutto organizzato e intrattenimento compreso.`,q:'Vuoi vedere le due formule?',yes:'feste-formule',chips:['Sì, fammi vedere','No, prenoto alla carta']};
   const i=ctx.day??nextOpen();const e=DAYS[i]||DAYS[nextOpen(i)];const b=bookOf(DAYS[i]?i:nextOpen(i));
-  let body=`${i===today()?'Stasera':cap(e.n)} c'è ${e.t}. Prenoti in pochi secondi e la conferma arriva su WhatsApp.`;
+  let body=`${e.cs?(i===today()?'Stasera':cap(e.n))+' si cena alla carta':(i===today()?'Stasera':cap(e.n))+' c\'è '+e.t}. Prenoti in pochi secondi e la conferma arriva su WhatsApp.`;
   if(e.caparra&&(ctx.people||0)>=5)body+=`\nVisto che siete in ${ctx.people}, ${INFO.caparraTesto}`;
   return{body,a:[A(b.label,b.link),A('Scegli un altro giorno','#prenota',1)],q:'Ti apro la prenotazione?',book:b,chips:['Sì, prenota','Un altro giorno','Organizzo una festa']}});
 topic('card',3,['card','fidelity','punti','tessera','fedelta','hellfire','vip','premi','maglietta','t shirt','braccialetto'],()=>({body:CARD,a:[A('Iscriviti gratis',L.cardIscrizione),A('Regolamento',L.card,1)],q:'Vuoi che intanto ti apra la prenotazione per la prossima serata?',yes:'prenota',chips:['Sì, prenota','Cosa c\'è stasera?']}));
@@ -646,6 +647,7 @@ topic('giorno',2,['lunedi','martedi','mercoledi','giovedi','venerdi','sabato','d
   const a=[A(bookOf(i).label,e.link)];if(e.land)a.push(A('Tutti i dettagli',e.land,1));if(i===4)a.push(A('Menù del Cervellone',L.menuCervellone,1));
   return{body:dayBlock(i,1),a,q:bookQ(i),book:bookOf(i),chips:['Sì, prenota','Il coperto è compreso?','Siamo un gruppo']}},{setsDay:1});
 topic('sabati',10,['eventi in programma','prossimi sabati','sabati in programma','programma del sabato','un altro sabato','quali sabati'],()=>/un altro sabato/.test(ctx.last||'')?{body:'Certo!',q:'Quale sabato?',chips:['Eventi in programma',...satChips()]}:satList());
+topic('gamenight',6,['game night','giochi da tavolo','apericena','aperitivo della domenica'],()=>{ctx.day=0;return{body:DAYS[0].d,a:[A('Seguici su Instagram',L.ig,1)],q:'Vuoi intanto prenotare per un\'altra serata della settimana?',chips:['Le serate della settimana','Prenota un tavolo']}});
 topic('ciao',1,['ciao','buongiorno','buonasera','salve','hey','ehi'],()=>({body:'Ciao, benvenuto al SottoSopra!',q:'Come posso aiutarti? Posso dirti cosa c\'è stasera, aiutarti a prenotare o a organizzare una festa.',chips:DEF}));
 topic('grazie',1,['grazie','gentilissim','perfetto grazie','ok grazie'],()=>({body:pick(['Figurati, è un piacere!','Di niente, è il mio lavoro (e mi diverto pure)!','Figurati! Qui al SottoSopra siamo fatti così.']),q:'Posso aiutarti in qualche altro modo?',chips:['Cosa c\'è stasera?','Organizzo una festa','SottoSopra Card','No, a posto così']}));
 
@@ -755,7 +757,7 @@ $c('#cb-open').onclick=open;$c('#cb-tip').onclick=open;
 $c('#cb-x').onclick=()=>$c('#cb').classList.remove('on');
 $c('#cb-f').addEventListener('submit',x=>{x.preventDefault();const q=$c('#cb-q').value;$c('#cb-q').value='';ask(q)});
 document.addEventListener('keydown',x=>{if(x.key==='Escape')$c('#cb').classList.remove('on')});
-try{if(!sessionStorage.getItem('ss_tip')){setTimeout(()=>{if(started)return;const e=DAYS[today()];$c('#cb-tip').textContent=e?`Stasera c'è ${e.t}. Ti tengo un tavolo?`:'Organizzi una festa? Ti aiuto io!';$c('#cb-tip').classList.add('on');sessionStorage.setItem('ss_tip','1');setTimeout(()=>$c('#cb-tip').classList.remove('on'),9000)},6000)}}catch(e){}
+try{if(!sessionStorage.getItem('ss_tip')){setTimeout(()=>{if(started)return;const e=DAYS[today()];$c('#cb-tip').textContent=e&&!e.cs?`Stasera c'è ${e.t}. Ti tengo un tavolo?`:'Organizzi una festa? Ti aiuto io!';$c('#cb-tip').classList.add('on');sessionStorage.setItem('ss_tip','1');setTimeout(()=>$c('#cb-tip').classList.remove('on'),9000)},6000)}}catch(e){}
 setSugg(DEF);
 }
 </script>
