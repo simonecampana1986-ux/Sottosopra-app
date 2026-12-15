@@ -47,7 +47,7 @@ p{color:var(--mut);margin:0 0 8px}
 <script>
 {
   const q=new URLSearchParams(location.search);
-  const NOMI={martedi:'Martedì · Arrosticini',mercoledi:'Mercoledì · Cotoletta Day',giovedi:'Giovedì · Cervellone',venerdi:'Venerdì · Kanta che ti passa',sabato:'Sabato',domenica:'Domenica · Game Night',evento:'Richiesta per la tua festa',generica:'Prenotazione'};
+  const NOMI={martedi:'Martedì · Arrosticini',mercoledi:'Mercoledì · Cotoletta Day',giovedi:'Giovedì · Cervellone',venerdi:'Venerdì · Kanta che ti passa',sabato:'Sabato',domenica:'Domenica',evento:'Richiesta per la tua festa',generica:'Prenotazione'};
   const serata=(q.get('serata')||'generica').toLowerCase();
   const fonte=(q.get('fonte')||'non_indicata').toLowerCase();
   if(serata==='evento'){document.querySelector('h1').textContent='Richiesta ricevuta!';document.getElementById('serata').textContent='Ti ricontattiamo per confermare data e formula della tua festa.'}
@@ -55,14 +55,17 @@ p{color:var(--mut);margin:0 0 8px}
 
   // Conversione: una sola volta per serata e fonte nelle ultime 3 ore (evita doppioni se la pagina viene ricaricata)
   const key='ss_conv_'+serata+'_'+fonte;
-  let gia=false;
-  try{const t=+localStorage.getItem(key)||0;gia=Date.now()-t<3*3600e3;if(!gia)localStorage.setItem(key,String(Date.now()))}catch(e){}
-  if(!gia){
+  // Parte solo dopo il consenso ai cookie (subito se già dato, altrimenti quando preme "Accetta")
+  const invia=()=>{
+    let gia=false;
+    try{const t=+localStorage.getItem(key)||0;gia=Date.now()-t<3*3600e3;if(!gia)localStorage.setItem(key,String(Date.now()))}catch(e){}
+    if(gia)return;
     const eid='ss-'+serata+'-'+Date.now();
     try{window.fbq&&fbq('track','Schedule',{content_name:serata,content_category:fonte},{eventID:eid})}catch(e){}
     try{window.fbq&&fbq('trackCustom','PrenotazioneSottoSopra',{serata:serata,fonte:fonte},{eventID:eid+'-c'})}catch(e){}
     try{window.gtag&&gtag('event','prenotazione',{serata:serata,fonte:fonte})}catch(e){}
-  }
+  };
+  if(window.ssDopoConsenso)ssDopoConsenso(invia);
 }
 </script>
 </body>

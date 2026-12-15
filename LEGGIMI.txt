@@ -54,6 +54,8 @@ home con video, serate della settimana, prenotazione, SottoSopra Card, menù, se
    e) Mettere lo stesso Pixel anche sulle landing (arrosticini./cotoletta./sabato.sottosopra-
       ristorante.com) e far puntare anche i loro moduli a grazie.html con fonte=landing.
    f) Limite: grazie.html conta le prenotazioni inviate, non chi si presenta davvero.
+   g) CONSENSO COOKIE: Pixel e Analytics partono solo se il cliente preme "Accetta" sul banner.
+      La scelta dura 6 mesi e si cambia da Altro > Preferenze cookie. Chi rifiuta non viene contato.
 
 4. LINK DA USARE NEGLI ANNUNCI
    Si può aprire l'app direttamente su una serata con ?serata=...
