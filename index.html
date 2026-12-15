@@ -539,6 +539,7 @@ const readCtx=n=>{
   const md=n.match(/\b(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/)||n.match(/\b(\d{1,2})\s*[\/\-]\s*(\d{1,2})\b/);
   const dayOnly=d!==null;
   if(md){const g=+md[1];const m=isNaN(+md[2])?MESI.indexOf(md[2]):(+md[2])-1;if(m>=0&&m<12&&g>0&&g<32){const now=new Date();now.setHours(0,0,0,0);let dt=new Date(now.getFullYear(),m,g);if(dt<now)dt=new Date(now.getFullYear()+1,m,g);ctx.date=iso(dt);d=dt.getDay()}}
+  else if(/\b(il|del|per il|al)\s+(\d{1,2})\b(?!\s*(persone|pers|euro|minuti|ore|anni))/.test(n)&&!/\bsabato\s+\d/.test(n)){const g=+n.match(/\b(il|del|per il|al)\s+(\d{1,2})\b/)[2];if(g>0&&g<32){const now=new Date();now.setHours(0,0,0,0);let dt=new Date(now.getFullYear(),now.getMonth(),g);if(dt<now)dt=new Date(now.getFullYear(),now.getMonth()+1,g);ctx.date=iso(dt);d=dt.getDay()}}
   else if(/\bsabato\s+(\d{1,2})\b/.test(n)){const g=+n.match(/\bsabato\s+(\d{1,2})\b/)[1];const s=nextSats(10).find(x=>x.getDate()===g);if(s){ctx.date=iso(s);d=6}}
   if(dayOnly&&!md&&!/\bsabato\s+\d/.test(n))ctx.date=null;
   if(d!==null)ctx.day=d;
