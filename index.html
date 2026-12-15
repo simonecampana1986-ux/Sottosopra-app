@@ -566,7 +566,14 @@ const T=[];
 const topic=(id,w,k,f,o={})=>T.push({id,w,k,f,...o});
 
 topic('allergie',6,['allerg','celiac','intoller','anafilass','nichel','frutta secca','arachid'],()=>({body:'Per allergie, intolleranze e celiachia vogliamo fare le cose per bene: scrivilo nel campo note quando prenoti e, se è un\'allergia importante, avvisa anche lo staff su WhatsApp, così la cucina si organizza. '+(/celiac|glutine/.test(ctx.last||'')?INFO.glutine:'')+' Gli allergeni sono indicati nel menù.',a:[A('Scrivi allo staff',L.wa),A('Apri il menù',L.menu,1)],q:'Intanto, per quale sera stai pensando di venire?',chips:['Stasera','Venerdì','Sabato','Organizzo una festa']}));
-topic('festivi',5,['natale','capodanno','vigilia','santo stefano','festiv','ferragosto','pasqua','epifania','san silvestro','ferie','chiusura per','vacanz','san valentino'],()=>({body:'Per aperture, serate speciali e menù dei giorni di festa lo staff ti dà le informazioni aggiornate su WhatsApp.',a:[A('Chiedi su WhatsApp',L.wa)],q:'State organizzando anche una cena di gruppo per le feste? Posso mostrarti le nostre formule.',yes:'feste',chips:['Sì, una cena di gruppo','Le serate della settimana']}));
+topic('festivi',5,['natale','capodanno','vigilia','santo stefano','festiv','ferragosto','pasqua','epifania','befana','san silvestro','ferie','chiusura per','vacanz','san valentino','feste di natale','durante le feste','per le feste','sotto le feste','periodo delle feste','31 dicembre','fine anno','ultimo dell anno'],()=>{const n=ctx.last||'';const parts=[];
+  if(/natale|vigilia|feste|festiv/.test(n))parts.push('La vigilia e il giorno di Natale (24 e 25 dicembre) siamo chiusi. A Santo Stefano, sabato 26 dicembre, siamo aperti, con la serata di Stefano Campisi, Dinner Show & DJ Set.');
+  else if(/santo stefano/.test(n))parts.push('A Santo Stefano, sabato 26 dicembre, siamo aperti, con la serata di Stefano Campisi, Dinner Show & DJ Set.');
+  if(/capodanno|san silvestro|31 dicembre|fine anno|ultimo dell anno|festiv|durante le feste|per le feste|sotto le feste|periodo delle feste/.test(n))parts.push('Per Capodanno il cenone di quest\'anno è sold out. Puoi però venire a brindare a mezzanotte con noi: ingresso libero con consumazione obbligatoria, niente tavoli, si sta tutti insieme a ballare e festeggiare.');
+  if(/epifania|befana|ferie|vacanz|gennaio|festiv|durante le feste|per le feste|sotto le feste|periodo delle feste/.test(n))parts.push('Dal 1° al 14 gennaio siamo chiusi per ferie: si riparte venerdì 15 gennaio.');
+  if(!parts.length)return{body:'Per aperture e serate speciali di quel giorno lo staff ti dà le informazioni aggiornate su WhatsApp.',a:[A('Chiedi su WhatsApp',L.wa)],q:'Intanto vuoi sapere cosa c\'è nei prossimi giorni?',chips:['Le serate della settimana','Eventi in programma']};
+  const ss=/natale|vigilia|santo stefano|feste|festiv/.test(n);
+  return{body:parts.join('\n'),a:ss?[A('Prenota sabato 26 dicembre','https://pnssm.pro/fwkhu76')]:null,q:ss?'Vuoi che ti tenga un tavolo per Santo Stefano?':'Posso aiutarti con un\'altra data?',book:ss?{label:'Prenota sabato 26 dicembre',link:'https://pnssm.pro/fwkhu76',n:'sabato 26 dicembre'}:null,chips:ss?['Sì, prenota','Capodanno?','Le serate della settimana']:['Le serate della settimana','Eventi in programma']}});
 topic('caparra',5,['caparra','acconto','anticipo','deposito','garanzia','no show','disdett','cancell','non ci presentiamo','non veniamo','disdire','annull'],()=>({body:`Per le prenotazioni da 5 persone in su il venerdì e il sabato, e per le feste, ${INFO.caparraTesto}\nPer importo, pagamento e disdette ti risponde lo staff su WhatsApp.`,a:[WA],q:'Quanti sarete e per quale sera?',chips:['Venerdì','Sabato','Organizzo una festa']}));
 topic('coperto',5,['coperto','servizio'],()=>{
   if(ctx.topic==='feste')return{body:`Nei menù festa il coperto è incluso, insieme all\'intrattenimento della serata. Se invece mangiate alla carta, il coperto è di ${INFO.copertoCarta} (l\'intrattenimento è comunque incluso).`,q:'Vuoi che ti aiuti a scegliere tra Menu Festa e Premium?',yes:'feste-formule',chips:['Sì, aiutami','Torta alla festa?']};
@@ -750,7 +757,7 @@ function route(q){
   const r=main.f();if(main.id==='feste'||r.topic==='feste')ctx.topic='feste';
   if(r.setFlow)flow={s:r.setFlow};
   if(second){const r2=second.tp.f();r.body+='\n\n'+r2.body;if(r2.a)r.a=(r.a||[]).concat(r2.a.filter(x=>!(r.a||[]).some(y=>y.label===x.label)))}
-  if(raw.length>25&&Math.random()<.5&&!/\bNon /.test(r.body)&&!/^(Che bello|Ciao|Perfetto|Figurati|Sì|Certo|Un|Una|Mmh|Non|Grande|Ottima|Nessun|Va )/.test(r.body))r.body=pick(OPEN)+' '+r.body;
+  if(raw.length>25&&Math.random()<.5&&!/\bNon |chius/.test(r.body)&&!/^(Che bello|Ciao|Perfetto|Figurati|Sì|Certo|Un|Una|Mmh|Non|Grande|Ottima|Nessun|Va )/.test(r.body))r.body=pick(OPEN)+' '+r.body;
   return r}
 
 /* ---------- interfaccia ---------- */
