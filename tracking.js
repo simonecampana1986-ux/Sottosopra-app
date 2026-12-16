@@ -3,7 +3,7 @@
    Lasciati vuoti, non viene caricato nulla.
    Pixel e Analytics partono SOLO se il cliente accetta il banner dei cookie.
    La scelta resta salvata sul telefono per 6 mesi; si cambia da Altro > Preferenze cookie. */
-var SS_PIXEL_ID = '';              // es. '123456789012345'  (Meta Events Manager)
+var SS_PIXEL_ID = '1977134266183853';              // es. '123456789012345'  (Meta Events Manager)
 var SS_GA4_ID   = 'G-ZPN3C9S4RJ';  // Google Analytics 4 (proprietà SottoSopra)
 var SS_PRIVACY  = 'https://sottosopracasatenovo.com/privacy/';
 
