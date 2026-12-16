@@ -200,7 +200,8 @@ body.noscroll{overflow:hidden}
 </style>
 <main id="feste" class="view">
   <div class="ph"><h1>Feste e compleanni</h1><p>Da 10 persone: cena, intrattenimento della serata e la vostra festa nel Sottosopra. Al resto pensiamo noi.</p></div>
-  <button type="button" class="fv" id="fvid"><i>▶</i><span>Guarda com'è una festa al SottoSopra<small>Ti spieghiamo tutto in 40 secondi</small></span></button>
+  <button type="button" class="fv" id="fvid" data-fv="festa"><i>▶</i><span>Guarda com'è una festa al SottoSopra<small>Cena, poi si fa festa tutti insieme</small></span></button>
+  <button type="button" class="fv" id="fvid2" data-fv="info" style="background:var(--card);box-shadow:none;border-color:var(--line)"><i>▶</i><span>Come funziona<small>Ti spieghiamo tutto in 40 secondi</small></span></button>
   <div class="fm">
     <div><h3>Menu Festa <span>35 € a persona</span></h3><p>Da 10 persone</p><ul>
       <li>Tagliere da condividere: alette di pollo, patatine Twister, crocchette, olive ascolane, nuggets, anelli di cipolla</li>
@@ -403,11 +404,11 @@ let mday=null;
 let vmode=null;
 const FLINK='https://pnssm.pro/0gl2x72';
 const playIn=(src,po)=>{const v=$('#vplay');v.poster=po||'';$('#valt').href=src;if(v.getAttribute('src')!==src){v.src=src;v.load()}$('#vmodal').classList.add('on');document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{v.muted=false;const p=v.play();p&&p.catch(()=>{v.muted=true;const q=v.play();q&&q.catch(()=>{})})}catch(_){}};
-const openFeste=()=>{vmode='feste';$('#vtit').textContent='Com\'è una festa al SottoSopra';$('#vbook').textContent='Richiedi la tua festa';$('#vbook').setAttribute('href',FLINK);playIn('feste.mp4','feste-poster.jpg');try{window.gtag&&gtag('event','video_serata',{serata:'feste'})}catch(_){}};
+const openFeste=k=>{vmode='feste';const info=k==='info';$('#vtit').textContent=info?'Feste: come funziona':'Com\'è una festa al SottoSopra';$('#vbook').textContent='Richiedi la tua festa';$('#vbook').setAttribute('href',FLINK);playIn(info?'feste.mp4':'festa.mp4',info?'feste-poster.jpg':'festa-poster.jpg');try{window.gtag&&gtag('event','video_serata',{serata:info?'feste_info':'feste'})}catch(_){}};
 const openVid=i=>{const e=EV[i],v=$('#vplay');if(!e||!e.vid)return;vmode=null;$('#vbook').setAttribute('href','#prenota');mday=i;$('#vtit').textContent=e.vt;$('#vbook').textContent='Prenota il '+DN[i].toLowerCase();v.poster=e.vpo||'';$('#valt').href=e.vid;if(v.getAttribute('src')!==e.vid){v.src=e.vid;v.load()}$('#vmodal').classList.add('on');document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{v.muted=false;const p=v.play();p&&p.catch(()=>{v.muted=true;const q=v.play();q&&q.catch(()=>{})})}catch(_){}try{window.gtag&&gtag('event','video_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
 const closeVid=()=>{$('#vplay').pause();$('#vmodal').classList.remove('on');document.body.classList.remove('noscroll')};
 $('#vclose').onclick=closeVid;$('#vx').onclick=closeVid;$('#vmodal').addEventListener('click',x=>{if(x.target.id==='vmodal')closeVid()});$('#vplay').addEventListener('webkitendfullscreen',()=>{try{$('#vplay').pause()}catch(_){}});window.addEventListener('hashchange',()=>{if($('#vmodal').classList.contains('on'))closeVid()});document.addEventListener('keydown',x=>{if(x.key==='Escape'&&$('#vmodal').classList.contains('on'))closeVid()});
-$('#fvid').onclick=openFeste;
+$('#fvid').onclick=()=>openFeste('festa');$('#fvid2').onclick=()=>openFeste('info');
 $('#vbook').onclick=x=>{if(vmode==='feste'){closeVid();return}x.preventDefault();closeVid();sel=+nextOf(mday);drawBk();location.hash='prenota'};
 const openPoster=i=>{const e=EV[i];if(e&&e.vid)return openVid(i);if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
 $('#mclose').onclick=()=>$('#modal').classList.remove('on');
