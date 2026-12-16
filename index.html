@@ -87,7 +87,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <a href="#menu">Menù<span>Piatti e serate a tema</span></a>
     <a href="#card">SottoSopra Card<span>Iscriviti alla fidelity</span></a>
     <a href="#altro">Orari e contatti<span>Casatenovo (LC)</span></a>
-    <a href="https://eventi.sottosopra-ristorante.com/optin-page">Feste e gruppi<span>Da 10 persone, da 35 €</span></a>
+    <a href="#feste">Feste e gruppi<span>Da 10 persone, da 35 €</span></a>
   </div>
   <footer class="legal">Sottosopra srl · P.IVA 13120850964<br>Sede legale: Viale Valassina 64, 20851 Lissone (MB)<br>Locale: Piazza della Repubblica, 23880 Casatenovo (LC)<br><a href="https://www.sottosopracasatenovo.com/privacy/">Privacy e cookie policy</a> · <a href="#" onclick="event.preventDefault();window.ssPreferenzeCookie&&ssPreferenzeCookie()">Preferenze cookie</a></footer>
 </main>
@@ -180,8 +180,53 @@ body.noscroll{overflow:hidden}
   <a class="btn" id="go" href="https://pnssm.pro/1ipqw6i">Prenota la serata</a>
   <p class="note">La prenotazione si conclude su Pienissimo, con conferma su WhatsApp.</p>
   <a class="btn ghost" href="https://pnssm.pro/1ipqw6i" style="margin-top:12px">Prenota un altro giorno</a>
-  <a class="btn ghost" href="https://eventi.sottosopra-ristorante.com/optin-page" style="margin-top:12px">Feste, compleanni e gruppi</a>
-  <div class="steps"><b>Dietro le quinte (lo vedete solo voi)</b><ol><li>Ogni pubblicità porta alla sua serata nell'app, con il nome della campagna nel link.</li><li>Il bottone apre il modulo Pienissimo portandosi dietro la campagna.</li><li>Pienissimo registra la prenotazione e la comunica a Meta e Google, così sapete quale campagna ha portato quanti coperti.</li></ol></div>
+  <a class="btn ghost" href="#feste" style="margin-top:12px">Feste, compleanni e gruppi</a>
+</main>
+
+<!-- FESTE -->
+<style>
+.fv{display:flex;align-items:center;gap:14px;width:100%;margin:6px 0 4px;padding:12px;border-radius:18px;border:1px solid rgba(255,80,60,.45);background:linear-gradient(135deg,rgba(224,20,20,.22),rgba(26,4,5,.6));color:#fff;text-align:left;cursor:pointer;font:600 16px "Work Sans",sans-serif;box-shadow:0 0 24px rgba(224,20,20,.2)}
+.fv i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--red);font-style:normal;font-size:16px}
+.fv small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.fm{display:grid;gap:14px;margin:18px 0}
+.fm div{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.fm h3{margin:0;font-size:22px}
+.fm h3 span{color:var(--gold);font-size:18px}
+.fm p{margin:2px 0 8px;color:var(--mut);font-size:14px}
+.fm ul,.fk{margin:0;padding-left:20px;font-size:15px;line-height:1.5}
+.fm li,.fk li{margin:3px 0}
+.fk{color:var(--mut)}
+.fk b{color:var(--ink)}
+</style>
+<main id="feste" class="view">
+  <div class="ph"><h1>Feste e compleanni</h1><p>Da 10 persone: cena, intrattenimento della serata e la vostra festa nel Sottosopra. Al resto pensiamo noi.</p></div>
+  <div id="fvid"></div>
+  <div class="fm">
+    <div><h3>Menu Festa <span>35 € a persona</span></h3><p>Da 10 persone</p><ul>
+      <li>Tagliere da condividere: alette di pollo, patatine Twister, crocchette, olive ascolane, nuggets, anelli di cipolla</li>
+      <li>Hamburger con patatine a scelta, anche vegetariano</li>
+      <li>1 consumazione: birra alla spina, bibita o cocktail base</li>
+      <li>Coperto e intrattenimento inclusi</li>
+      <li>Dolce escluso: i nostri dolci o la vostra torta (taglio 2,50 € a persona)</li></ul></div>
+    <div><h3>Menu Festa Premium <span>45 € a persona</span></h3><p>Da 10 persone</p><ul>
+      <li>Tagliere (1 ogni 2 persone) con alette, patatine Twister, crocchette, olive ascolane, nuggets, anelli di cipolla</li>
+      <li>Secondo con contorno: ribs, tagliata di controfiletto, diaframma o tagliata di pollo; anche vegetariano</li>
+      <li>2 consumazioni: birra alla spina, bibita, calice di vino o cocktail base</li>
+      <li>Brindisi con Prosecco: 1 bottiglia da 10 a 11 persone, 2 da 12 a 17, 3 da 18 a 23, e così via</li>
+      <li>Taglio della vostra torta offerto da noi</li>
+      <li>Coperto e intrattenimento inclusi</li></ul></div>
+  </div>
+  <h2 class="h2s">Da sapere</h2>
+  <ul class="fk">
+    <li><b>Preferite la carta?</b> Si può anche cenare alla carta, ognuno sceglie dal menù.</li>
+    <li><b>Caparra</b> a garanzia della prenotazione: ve la spiega lo staff quando vi richiama.</li>
+    <li><b>Numero definitivo</b> degli invitati almeno 3 giorni prima.</li>
+    <li><b>Torta:</b> potete portarla voi. Per il momento della torta una canzone speciale e una dedica sui nostri monitor.</li>
+    <li><b>Decorazioni</b> sul tavolo o a terra con i pesi: niente scotch sulle pareti, coriandoli vietati.</li>
+  </ul>
+  <a class="btn" href="https://pnssm.pro/0gl2x72" style="margin-top:22px">Richiedi la tua festa</a>
+  <a class="btn ghost" href="https://wa.me/393342005218" style="margin-top:10px">Hai domande? Scrivici su WhatsApp</a>
+  <p class="note" style="margin-top:10px">Compili la richiesta in un minuto: lo staff ti ricontatta per confermare data e formula.</p>
 </main>
 
 <!-- CARD -->
@@ -396,12 +441,13 @@ document.addEventListener('click',x=>{const a=x.target.closest('a[href^="http"]'
 // Apertura diretta di una serata: ?serata=martedi (utile negli annunci)
 {const g=new URLSearchParams(location.search).get('serata');const m={domenica:0,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6};if(g&&g in m){sel=+nextOf(m[g]);drawBk();if(!location.hash)location.hash='prenota'}}
 
-const views=['home','serate','prenota','menu','card','altro','lavora'];
+const views=['home','serate','prenota','menu','card','altro','lavora','feste'];
 const route=()=>{
   const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   views.forEach(n=>$('#'+n).classList.toggle('on',n===v));
   document.querySelectorAll('nav.tb a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   window.scrollTo(0,0);
+  try{const c=document.getElementById('cb');c&&c.classList.remove('on')}catch(_){}
 };
 window.addEventListener('hashchange',route);route();
 
@@ -476,7 +522,7 @@ const L={
   menuCervellone:'https://forketqr.com/sottosopracasatenovo/menu-cervellone',
   cardIscrizione:'https://pnssm.pro/z33t1ac', card:'https://sottosopracasatenovo.com/fidelity',
   pren:'https://pnssm.pro/1ipqw6i',
-  feste:'https://eventi.sottosopra-ristorante.com/optin-page', festeRich:'https://pnssm.pro/0gl2x72',
+  feste:'#feste', festeRich:'https://pnssm.pro/0gl2x72',
   ig:'https://www.instagram.com/sottosopra_casatenovo/',
   parkPiazza:'https://www.google.com/maps/search/?api=1&query=Piazza+della+Repubblica+Casatenovo',
   parkFumagalli:'https://www.google.com/maps/search/?api=1&query=Istituto+Graziella+Fumagalli+Via+della+Misericordia+4+Casatenovo'
