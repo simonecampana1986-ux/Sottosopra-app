@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <section class="tonight" id="tonight"></section>
   <div class="sec"><h2>La settimana</h2><a href="#serate">Tutte le serate</a></div>
   <div class="rail" id="rail"></div>
-  <div class="sec"><h2>Scopri</h2></div>
+  <div class="sec"><h2>Esplora il Sottosopra</h2></div>
   <div class="quick">
     <a href="#menu">Menù<span>Piatti e serate a tema</span></a>
     <a href="#card">SottoSopra Card<span>Iscriviti alla fidelity</span></a>
@@ -110,11 +110,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .modal .row{display:flex;gap:10px;margin-top:12px;width:min(100%,420px)}
 .modal .btn{flex:1}
 .modal .wrap{display:grid;justify-items:center}
+.vbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 8px 10px 0;padding:0 16px 0 8px;border-radius:999px;border:1px solid rgba(255,80,60,.55);background:rgba(224,20,20,.14);color:#fff;font:600 15px "Work Sans",sans-serif;cursor:pointer;box-shadow:0 0 18px rgba(224,20,20,.25)}
+.vbtn i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);font-style:normal;font-size:12px}
+.vmod .wrap{width:min(100%,420px)}
+.vmod h2{font-size:22px;margin:0 0 10px;text-align:center}
+.vmod video{width:100%;max-height:72vh;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000}
 </style>
 <main id="serate" class="view">
-  <div class="ph"><h1>Ogni sera, un motivo</h1><p>Il programma fisso della settimana. Tocca una locandina per vederla intera.</p></div>
+  <div class="ph"><h1>Le serate</h1><p>Ogni sera si apre un portale diverso. Tocca una locandina per vederla intera.</p></div>
   <div id="week"></div>
 </main>
+<div class="modal vmod" id="vmodal" role="dialog" aria-modal="true" aria-label="Video della serata"><div class="wrap"><h2 id="vtit"></h2><video id="vplay" playsinline controls preload="none"></video><div class="row"><button class="btn ghost" id="vclose">Chiudi</button><a class="btn" id="vbook" href="#prenota">Prenota il venerdì</a></div></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Locandina"><div class="wrap"><img id="mimg" alt=""><div class="row"><button class="btn ghost" id="mclose">Chiudi</button><a class="btn" id="mbook" href="#prenota">Prenota</a></div></div></div>
 
 <!-- MENU -->
@@ -130,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .big p{margin:0 0 14px;color:var(--mut)}
 </style>
 <main id="menu" class="view">
-  <div class="ph"><h1>Il menù</h1><p>I piatti delle serate a tema e il menù completo.</p></div>
+  <div class="ph"><h1>Il menù</h1><p>I piatti delle serate a tema e il menù completo. Si mangia bene anche dall'altra parte.</p></div>
   <div class="mhead"><h2>Martedì · Arrosticini</h2><span>29,90 €</span></div>
   <div class="dish"><b>Arrosticini all you can eat</b><p>Si parte con bruschette miste e patatine fritte, poi arrosticini senza limiti: al 2° e 3° giro solo arrosticini, dal 4° giro in poi arrosticini e patatine. Coperto incluso, bevande e salse escluse. Promo dalle 19:30, cucina aperta fino alle 22:30. Tutto il tavolo aderisce, non valido per menù senza glutine.</p></div>
   <div class="mhead"><h2>Mercoledì · Cotoletta Day</h2><span>15 € a persona</span></div>
@@ -162,7 +168,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .steps ol{margin:8px 0 0;padding-left:20px;color:var(--mut)}
 </style>
 <main id="prenota" class="view">
-  <div class="ph"><h1>Prenota il tuo tavolo</h1><p>Scegli la serata, poi confermi in pochi secondi.</p></div>
+  <div class="ph"><h1>Prenota il tuo tavolo</h1><p>Scegli la serata e conferma in pochi secondi: ti teniamo il posto nel Sottosopra.</p></div>
   <div class="dates" id="dates"></div>
   <div class="chosen" id="chosen"></div>
   <a class="btn" id="go" href="https://pnssm.pro/1ipqw6i">Prenota la serata</a>
@@ -209,7 +215,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hrs div.td{color:var(--glow);font-weight:700}
 </style>
 <main id="altro" class="view">
-  <div class="ph"><h1>Altro</h1><p>Contatti, orari, social e lavoro.</p></div>
+  <div class="ph"><h1>Altro</h1><p>Contatti, orari, social e lavoro. Per trovarci non serve il walkie-talkie.</p></div>
   <div class="list">
     <a href="https://wa.me/393342005218"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg><span>WhatsApp<small>+39 334 200 5218</small></span></a>
     <a href="tel:+393312591937"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Chiama<small>+39 331 259 1937</small></span></a>
@@ -248,7 +254,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .jdone p{color:var(--mut)}
 </style>
 <main id="lavora" class="view">
-  <div class="ph"><h1>Lavora con noi</h1><p>Cerchiamo persone che amano la cucina, la gente e le serate piene. Bastano due minuti.</p><p class="note" style="margin-top:10px">Valutiamo solo candidature da Casatenovo e dai comuni vicini, o da chi può raggiungerci facilmente: si finisce tardi la sera.</p></div>
+  <div class="ph"><h1>Lavora con noi</h1><p>Cerchiamo persone che amano la cucina, la gente e le serate piene: entra nel nostro party. Bastano due minuti.</p><p class="note" style="margin-top:10px">Valutiamo solo candidature da Casatenovo e dai comuni vicini, o da chi può raggiungerci facilmente: si finisce tardi la sera.</p></div>
   <form class="jf" id="jf" novalidate>
     <label>Nome e cognome<input type="text" id="j-nome" autocomplete="name"></label>
     <label>Telefono<input type="tel" id="j-tel" autocomplete="tel"></label>
@@ -305,20 +311,21 @@ const EV={
  2:{t:'Arrosticini all you can eat',q:'Quelli che hanno conquistato la Brianza. Solo il martedì.',inc:['Si parte con bruschette miste e patatine fritte','Poi arrosticini senza limiti: 2° e 3° giro solo arrosticini, dal 4° giro arrosticini e patatine','29,90 € a persona, coperto incluso; bevande e salse escluse','Promo dalle 19:30, cucina aperta fino alle 22:30; tutto il tavolo aderisce','Non valido per menù senza glutine'],land:'https://arrosticini.sottosopra-ristorante.com/optin-page',img:'arrosticini.jpg',p:'29,90 €',link:'https://pnssm.pro/2kzkg90',h:'19:00 – 00:00'},
  3:{t:'Cotoletta Day',q:'La Maxi Cotoletta: classica, rucola o provola e speck. Solo 40 coperti, prenotazione obbligatoria.',inc:['Promo dalle 19:30','Maxi Cotoletta a scelta tra tre versioni','Porzione abbondante di patatine','Una bibita, birra media o acqua a testa','Coperto incluso; pane e salse a parte','Minimo 2 persone'],land:'https://cotoletta.sottosopra-ristorante.com',p:'15 € a persona',img:'cotoletta.jpg',link:'https://pnssm.pro/1znpb1a',h:'19:00 – 00:00'},
  4:{t:'Cervellone',q:'Quanto ne sa davvero il tuo tavolo? Si cena e alle 21:30 parte il quiz a squadre.',inc:['Partecipare al quiz non costa nulla in più','Coperto compreso','Solo dopocena, senza cenare: prima consumazione 10 € a persona'],img:'cervellone.png',link:'https://pnssm.pro/vzi6r0g',bg:'radial-gradient(circle at 50% 40%,#7a0f0f,#1a0405)',fit:'contain',h:'19:00 – 00:00'},
- 5:{t:'Kanta che ti passa',q:'Cena e poi, dalle 22, karaoke di gruppo e gare di canto: il tuo telefono diventa il microfono e chi vince ha un premio.',inc:['Da 5 persone in su: caparra a garanzia della prenotazione, detratta dal conto finale','In caso di mancata presentazione la caparra viene trattenuta per intero'],img:'karaoke.jpg',link:'https://pnssm.pro/a87adai',h:'19:00 – 03:00'},
+ 5:{t:'Kanta che ti passa',q:'Cena e poi, dalle 22, karaoke di gruppo e gare di canto: il tuo telefono diventa il microfono e chi vince ha un premio.',inc:['Da 5 persone in su: caparra a garanzia della prenotazione, detratta dal conto finale','In caso di mancata presentazione la caparra viene trattenuta per intero'],img:'karaoke.jpg',vid:'venerdi.mp4',vpo:'venerdi-poster.jpg',vt:'Guarda cosa ti aspetta dopo cena',link:'https://pnssm.pro/a87adai',h:'19:00 – 03:00'},
  6:{t:'Sabato a sorpresa',link:'https://sabato.sottosopra-ristorante.com/optin-page',q:'Cena cantata, DJ set o altro: il sabato cambia ogni settimana.',inc:['Da 5 persone in su: caparra a garanzia della prenotazione, detratta dal conto finale','In caso di mancata presentazione la caparra viene trattenuta per intero'],h:'19:00 – 03:00'}
 };
 const $=s=>document.querySelector(s);
 const pic=e=>!e.img?'':e.bg?`background:url(${e.img}) center/88% no-repeat,${e.bg}`:`background-image:url(${e.img});background-position:center top;background-size:cover`;
 const today=new Date();today.setHours(0,0,0,0);
 const ev=d=>EV[d.getDay()];
+const vb=(e,i)=>e&&e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`:'';
 const fmt=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
 const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate()+1);return d};
 
 $('#open').textContent=ev(today)?'Stasera aperto':'Oggi chiuso';
 const nx=(()=>{let d=new Date(today);while(!ev(d))d.setDate(d.getDate()+1);return d})();
 const ne=ev(nx);
-$('#tonight').innerHTML=`<div class="pic" style="${pic(ne)}"></div><div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p></div><button class="btn" data-book="${+nx}">Prenota il tuo tavolo</button>`;
+$('#tonight').innerHTML=`<div class="pic" style="${pic(ne)}"></div><div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p>${vb(ne,nx.getDay())}</div><button class="btn" data-book="${+nx}">Prenota il tuo tavolo</button>`;
 
 $('#rail').innerHTML=[2,3,4,5,6,0].map(i=>{const e=EV[i];return `<button class="ev" data-poster="${i}"><div class="art" style="${pic(e)}">${e.p?`<span class="pr">${e.p}</span>`:''}</div><div class="t"><b>${e.t}</b><span>${DN[i]}</span></div></button>`}).join('');
 
@@ -326,7 +333,7 @@ $('#week').innerHTML=[2,3,4,5,6,0,1].map(i=>{
   const e=EV[i];
   if(!e)return `<div class="day closed"><div class="pic">Lun</div><div><small>Lunedì</small><h3>Chiuso</h3><p>Ci vediamo martedì.</p></div></div>`;
   const d=nextOf(i);
-  return `<div class="day"><button class="pic" style="${pic(e)}" data-poster="${i}" aria-label="Locandina ${e.t}">${e.img?'':DN[i].slice(0,3)}</button><div><small>${DN[i]} · ${e.h}</small><h3>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h3><p>${e.q}</p><button class="mini" data-book="${+d}">Prenota ${d.getDate()} ${MN[d.getMonth()]}</button>${e.land?` <a class="mini" style="border-color:var(--line);text-decoration:none" href="${e.land}">Dettagli</a>`:''}</div></div>`;
+  return `<div class="day"><button class="pic" style="${pic(e)}" data-poster="${i}" aria-label="Locandina ${e.t}">${e.img?'':DN[i].slice(0,3)}</button><div><small>${DN[i]} · ${e.h}</small><h3>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h3><p>${e.q}</p>${vb(e,i)}<button class="mini" data-book="${+d}">Prenota ${d.getDate()} ${MN[d.getMonth()]}</button>${e.land?` <a class="mini" style="border-color:var(--line);text-decoration:none" href="${e.land}">Dettagli</a>`:''}</div></div>`;
 }).join('');
 
 $('#hrs').innerHTML=[2,3,4,5,6,0,1].map(i=>`<div class="${i===today.getDay()?'td':''}"><span>${DN[i]}</span><span>${EV[i]?EV[i].h:'Chiuso'}</span></div>`).join('');
@@ -336,13 +343,17 @@ let sel=+days[0];
 const drawBk=()=>{
   $('#dates').innerHTML=days.map(d=>`<button type="button" aria-pressed="${+d===sel}" data-d="${+d}">${DN[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${MN[d.getMonth()]}</button>`).join('');
   const d=new Date(sel),e=ev(d);
-  $('#chosen').innerHTML=`<div class="pic" style="${pic(e)}">${e.img?'':DN[d.getDay()].slice(0,3)}</div><div><small>${fmt(d)}</small><h2>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h2><p>${e.q}</p></div>${e.inc?`<ul class="inc">${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.land?`<a class="more" href="${e.land}">Tutti i dettagli dell'offerta</a>`:''}`;
+  $('#chosen').innerHTML=`<div class="pic" style="${pic(e)}">${e.img?'':DN[d.getDay()].slice(0,3)}</div><div><small>${fmt(d)}</small><h2>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h2><p>${e.q}</p>${vb(e,d.getDay())}</div>${e.inc?`<ul class="inc">${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.land?`<a class="more" href="${e.land}">Tutti i dettagli dell'offerta</a>`:''}`;
   $('#go').textContent=`Prenota ${fmt(d)}`;$('#go').href=e.link||BOOK;
 };
 drawBk();
 
 let mday=null;
-const openPoster=i=>{const e=EV[i];if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
+const openVid=i=>{const e=EV[i],v=$('#vplay');if(!e||!e.vid)return;mday=i;$('#vtit').textContent=e.vt;$('#vbook').textContent='Prenota il '+DN[i].toLowerCase();v.poster=e.vpo||'';if(v.getAttribute('src')!==e.vid)v.src=e.vid;$('#vmodal').classList.add('on');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}catch(_){}try{window.gtag&&gtag('event','video_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
+const closeVid=()=>{$('#vplay').pause();$('#vmodal').classList.remove('on')};
+$('#vclose').onclick=closeVid;
+$('#vbook').onclick=x=>{x.preventDefault();closeVid();sel=+nextOf(mday);drawBk();location.hash='prenota'};
+const openPoster=i=>{const e=EV[i];if(e&&e.vid)return openVid(i);if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
 $('#mclose').onclick=()=>$('#modal').classList.remove('on');
 $('#mbook').onclick=x=>{x.preventDefault();$('#modal').classList.remove('on');sel=+nextOf(mday);drawBk();location.hash='prenota'};
 
@@ -389,7 +400,8 @@ const route=()=>{
 window.addEventListener('hashchange',route);route();
 
 document.addEventListener('click',x=>{
-  const t=x.target.closest('[data-book],[data-d],[data-poster]');if(!t)return;
+  const t=x.target.closest('[data-vid],[data-book],[data-d],[data-poster]');if(!t)return;
+  if(t.dataset.vid){openVid(+t.dataset.vid);return}
   if(t.dataset.book){sel=+t.dataset.book;drawBk();location.hash='prenota'}
   else if(t.dataset.d){sel=+t.dataset.d;drawBk()}
   else if(t.dataset.poster){openPoster(+t.dataset.poster)}
@@ -802,7 +814,7 @@ $c('#cb-open').onclick=open;$c('#cb-tip').onclick=open;
 $c('#cb-x').onclick=()=>$c('#cb').classList.remove('on');
 $c('#cb-f').addEventListener('submit',x=>{x.preventDefault();const q=$c('#cb-q').value;$c('#cb-q').value='';ask(q)});
 document.addEventListener('keydown',x=>{if(x.key==='Escape')$c('#cb').classList.remove('on')});
-try{if(!sessionStorage.getItem('ss_tip')){setTimeout(()=>{if(started)return;const e=DAYS[today()];$c('#cb-tip').textContent=e&&!e.cs?`Stasera c'è ${e.t}. Ti tengo un tavolo?`:'Organizzi una festa? Ti aiuto io!';$c('#cb-tip').classList.add('on');sessionStorage.setItem('ss_tip','1');setTimeout(()=>$c('#cb-tip').classList.remove('on'),9000)},6000)}}catch(e){}
+try{if(!sessionStorage.getItem('ss_tip')){setTimeout(()=>{if(started)return;$c('#cb-tip').textContent='Non trovi quello che cerchi? Chiedi qui 👉';$c('#cb-tip').classList.add('on');sessionStorage.setItem('ss_tip','1');setTimeout(()=>$c('#cb-tip').classList.remove('on'),10000)},4000)}}catch(e){}
 setSugg(DEF);
 }
 </script>
