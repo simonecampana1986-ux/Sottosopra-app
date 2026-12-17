@@ -44,7 +44,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>.legal{margin:34px 0 8px;padding-bottom:70px;padding-top:16px;border-top:1px solid var(--line,#333);font-size:12px;line-height:1.6;color:var(--mut,#999);text-align:center}.legal a{color:inherit;text-decoration:underline}</style>
+<style>.legal{margin:34px 0 8px;padding-bottom:70px;padding-top:16px;border-top:1px solid var(--line,#333);font-size:12px;line-height:1.6;color:var(--mut,#999);text-align:center}.legal a{color:inherit;text-decoration:underline}.spc{display:block;width:100%;margin:12px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,80,60,.5);background:linear-gradient(135deg,rgba(224,20,20,.25),rgba(26,4,5,.7));color:#fff;text-align:left;font:15px/1.4 "Work Sans",sans-serif;cursor:pointer}
+.spc small{display:block;color:var(--gold);font-weight:600;letter-spacing:.02em}
+.spc b{display:block;font-size:19px;margin:2px 0}
+.spc span{display:block;color:var(--mut)}
+.spc em{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#ffd0ca}
+</style>
 </head>
 <body>
 
@@ -93,6 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="shade"></div>
   </div>
   <section class="tonight" id="tonight"></section>
+  <div id="special"></div>
   <div class="sec"><h2>La settimana</h2><a href="#serate">Tutte le serate</a></div>
   <div class="rail" id="rail"></div>
   <div class="sec"><h2>Esplora il Sottosopra</h2></div>
@@ -191,6 +197,7 @@ body.noscroll{overflow:hidden}
   <div class="dates" id="dates"></div>
   <div class="chosen" id="chosen"></div>
   <a class="btn" id="go" href="https://pnssm.pro/1ipqw6i">Prenota la serata</a>
+  <a class="btn ghost" id="go2" href="#" style="display:none;margin-top:10px"></a>
   <p class="note">La prenotazione si conclude su Pienissimo, con conferma su WhatsApp.</p>
   <a class="btn ghost" href="https://pnssm.pro/1ipqw6i" style="margin-top:12px">Prenota un altro giorno</a>
   <a class="btn ghost" href="#feste" style="margin-top:12px">Feste, compleanni e gruppi</a>
@@ -382,7 +389,9 @@ const EV={
 const $=s=>document.querySelector(s);
 const pic=e=>!e.img?'':e.bg?`background:url(${e.img}) center/88% no-repeat,${e.bg}`:`background-image:url(${e.img});background-position:center top;background-size:cover`;
 const today=new Date();today.setHours(0,0,0,0);
-const ev=d=>EV[d.getDay()];
+const dk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const SPECIAL={'2026-12-26':{t:'Santo Stefano con Stefano Campisi',q:'Dinner Show durante la cena, poi dalle 23 il Big Party con il DJ set di Stefano Campisi.',img:null,inc:['Dinner Show: cena alla carta con Stefano Campisi che canta e coinvolge la sala, il tavolo è vostro per tutta la sera','Tavoli da almeno 7 persone prenotati online: bottiglia di bollicine in omaggio (con almeno 7 presenti)','Big Party dalle 23: ingresso 10 € con la prima consumazione inclusa','Gruppi da almeno 6 persone che prenotano online il Big Party: secondo drink a 5 € (cocktail selezionati, primi 10 gruppi)','Da 5 persone in su: caparra a garanzia della prenotazione','Tavoli limitati, solo su prenotazione'],link:'https://pnssm.pro/4e4faaq',lab:'Prenota il Dinner Show (cena + party)',link2:'https://pnssm.pro/hp36aff',lab2:'Solo Big Party dalle 23 · ingresso 10 €',h:'19:00 – 03:00'}};
+const ev=d=>{const b=EV[d.getDay()],x=SPECIAL[dk(d)];return x&&b?Object.assign({},b,x,{vid:null}):b};
 const vb=(e,i)=>e&&e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`+(e.vid2?`<button type="button" class="vbtn" data-vid="${i}" data-v2="1"><i>▶</i>${e.vt2}</button>`:''):'';
 const fmt=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
 const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate()+1);return d};
@@ -409,9 +418,12 @@ const drawBk=()=>{
   $('#dates').innerHTML=days.map(d=>`<button type="button" aria-pressed="${+d===sel}" data-d="${+d}">${DN[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${MN[d.getMonth()]}</button>`).join('');
   const d=new Date(sel),e=ev(d);
   $('#chosen').innerHTML=`<div class="pic" style="${pic(e)}">${e.img?'':DN[d.getDay()].slice(0,3)}</div><div><small>${fmt(d)}</small><h2>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h2><p>${e.q}</p>${vb(e,d.getDay())}</div>${e.inc?`<ul class="inc">${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.land?`<a class="more" href="${e.land}">Tutti i dettagli dell'offerta</a>`:''}`;
-  $('#go').textContent=`Prenota ${fmt(d)}`;$('#go').href=e.link||BOOK;
+  $('#go').textContent=e.lab||`Prenota ${fmt(d)}`;$('#go').href=e.link||BOOK;
+  const g2=$('#go2');if(e.link2){g2.style.display='';g2.textContent=e.lab2;g2.href=e.link2}else{g2.style.display='none'}
 };
 drawBk();
+{const t0=new Date(today);const up=Object.keys(SPECIAL).map(k=>{const [y,m,g]=k.split('-').map(Number);return new Date(y,m-1,g)}).filter(d=>d>=t0&&(d-t0)<=12*864e5).sort((a,b)=>a-b)[0];
+ if(up){const x=SPECIAL[dk(up)];$('#special').innerHTML=`<button type="button" class="spc" data-book="${+up}"><small>Evento speciale · ${fmt(up)}</small><b>${x.t}</b><span>${x.q}</span><em>Scopri e prenota →</em></button>`}}
 
 let mday=null;
 let vmode=null;
@@ -569,7 +581,7 @@ const DAYS={ // 0 = domenica
 /* Sabati in programma: aggiungere qui i nuovi eventi (data AAAA-MM-GG). Quelli passati spariscono da soli. */
 const SABATI=[
  {d:'2026-12-19',t:'Si accende il ritmo latino',desc:'Serata latina: reggaeton e atmosfera caliente, con un ballerino e insegnante di ballo latino che coinvolge tutta la sala.',link:'https://pnssm.pro/uzw1t3w'},
- {d:'2026-12-26',t:'Stefano Campisi – Dinner Show & DJ Set',desc:'Musica e coinvolgimento del pubblico durante la cena, poi DJ set quando l\'energia sale.',link:'https://pnssm.pro/fwkhu76'},
+ {d:'2026-12-26',t:'Santo Stefano con Stefano Campisi: Dinner Show e Big Party',desc:'La serata è in due parti.\n• Dinner Show: cena alla carta con Stefano Campisi che canta e coinvolge la sala; il tavolo è vostro per tutta la sera. Ai tavoli da almeno 7 persone prenotati online regaliamo una bottiglia di bollicine (con almeno 7 presenti).\n• Big Party dalle 23 con il DJ set di Stefano Campisi: ingresso 10 € con la prima consumazione inclusa. Per i gruppi da almeno 6 persone che prenotano online, il secondo drink costa 5 € (cocktail selezionati, primi 10 gruppi).\nTavoli limitati, solo su prenotazione.',link:'https://pnssm.pro/4e4faaq',l1:'Prenota il Dinner Show',link2:'https://pnssm.pro/hp36aff',l2:'Prenota il Big Party (dalle 23)'},
  {d:'2027-01-16',t:'Dania – Dinner Show & DJ Set',desc:'Cena alla carta con lo show dal vivo della cantante Dania, poi DJ set: si canta, si balla e ci si sente protagonisti della serata.',link:'https://pnssm.pro/1ipqw6i'}
 ];
 const SAB_INFO='Il sabato si cena (menù alla carta) e poi il locale diventa un palco: musica, show e DJ set. Prenotazione obbligatoria, posti limitati. Se vieni solo per il dopocena e vuoi un tavolo, c\'è una consumazione obbligatoria da 10 € a persona; in piedi paghi solo quello che ordini, a prezzo di listino.';
@@ -615,6 +627,7 @@ const satChips=()=>nextSats(8).filter(d=>!closedOn(iso(d))).slice(0,4).map(d=>'S
 const satAnswer=s=>{const d=fromIso(s);const c=closedOn(s);
   if(c)return{body:`${cap(human(d))}: ${c[2]}.`,q:'Vuoi informazioni su un altro sabato?',chips:satChips().filter(x=>x!=='Sabato '+d.getDate()+' '+MESI[d.getMonth()])};
   const ev=SABATI.find(x=>x.d===s);
+  if(ev&&ev.link2)return{body:`${cap(human(d))}: ${ev.t}.\n${ev.desc}${(ctx.people||0)>=5?`\nVisto che siete in ${ctx.people}, ${INFO.caparraTesto}`:''}`,a:[A(ev.l1,ev.link),A(ev.l2,ev.link2,1)],q:'Vieni per la cena con lo show (tavolo per tutta la sera) o solo per il Big Party dalle 23?',book:{label:ev.l1,link:ev.link,n:human(d)},chips:['Cena con lo show','Solo il Big Party','Un altro sabato']};
   if(ev)return{body:`${cap(human(d))}: ${ev.t}.\n${ev.desc}\n\n${SAB_INFO}${(ctx.people||0)>=5?`\nVisto che siete in ${ctx.people}, ${INFO.caparraTesto}`:''}`,a:[A('Prenota '+human(d),ev.link)],q:`Ti apro la prenotazione per ${human(d)}?`,book:{label:'Prenota '+human(d),link:ev.link,n:human(d)},chips:['Sì, prenota','Un altro sabato','Il coperto è compreso?']};
   return{body:`Per ${human(d)} la serata non è ancora stata annunciata: il programma esce di settimana in settimana sulla pagina del sabato e sui nostri social.\n${SAB_INFO}`,a:[A('Pagina del sabato',DAYS[6].link,1),A('Instagram',L.ig,1)],q:'Vuoi informazioni su un altro sabato, o preferisci che ti dica gli eventi già in programma?',chips:['Eventi in programma',...satChips().slice(0,2)]}};
 const satList=()=>{const t=iso(new Date());const up=SABATI.filter(x=>x.d>=t);
@@ -666,13 +679,13 @@ const topic=(id,w,k,f,o={})=>T.push({id,w,k,f,...o});
 
 topic('allergie',6,['allerg','celiac','intoller','anafilass','nichel','frutta secca','arachid'],()=>({body:'Per allergie, intolleranze e celiachia vogliamo fare le cose per bene: scrivilo nel campo note quando prenoti e, se è un\'allergia importante, avvisa anche lo staff su WhatsApp, così la cucina si organizza. '+(/celiac|glutine/.test(ctx.last||'')?INFO.glutine:'')+' Gli allergeni sono indicati nel menù.',a:[A('Scrivi allo staff',L.wa),A('Apri il menù',L.menu,1)],q:'Intanto, per quale sera stai pensando di venire?',chips:['Stasera','Venerdì','Sabato','Organizzo una festa']}));
 topic('festivi',5,['natale','capodanno','vigilia','santo stefano','festiv','ferragosto','pasqua','epifania','befana','san silvestro','ferie','chiusura per','vacanz','san valentino','feste di natale','durante le feste','per le feste','sotto le feste','periodo delle feste','31 dicembre','fine anno','ultimo dell anno'],()=>{const n=ctx.last||'';const parts=[];
-  if(/natale|vigilia|feste|festiv/.test(n))parts.push('La vigilia e il giorno di Natale (24 e 25 dicembre) siamo chiusi. A Santo Stefano, sabato 26 dicembre, siamo aperti, con la serata di Stefano Campisi, Dinner Show & DJ Set.');
-  else if(/santo stefano/.test(n))parts.push('A Santo Stefano, sabato 26 dicembre, siamo aperti, con la serata di Stefano Campisi, Dinner Show & DJ Set.');
+  if(/natale|vigilia|feste|festiv/.test(n))parts.push('La vigilia e il giorno di Natale (24 e 25 dicembre) siamo chiusi. A Santo Stefano, sabato 26 dicembre, siamo aperti con Stefano Campisi: Dinner Show durante la cena e Big Party dalle 23.');
+  else if(/santo stefano/.test(n))parts.push('A Santo Stefano, sabato 26 dicembre, siamo aperti con Stefano Campisi: Dinner Show durante la cena e Big Party dalle 23.');
   if(/capodanno|san silvestro|31 dicembre|fine anno|ultimo dell anno|festiv|durante le feste|per le feste|sotto le feste|periodo delle feste/.test(n))parts.push('Per Capodanno il cenone di quest\'anno è sold out. Puoi però venire a brindare a mezzanotte con noi: ingresso libero con consumazione obbligatoria, niente tavoli, si sta tutti insieme a ballare e festeggiare.');
   if(/epifania|befana|ferie|vacanz|gennaio|festiv|durante le feste|per le feste|sotto le feste|periodo delle feste/.test(n))parts.push('Dal 1° al 14 gennaio siamo chiusi per ferie: si riparte venerdì 15 gennaio.');
   if(!parts.length)return{body:'Per aperture e serate speciali di quel giorno lo staff ti dà le informazioni aggiornate su WhatsApp.',a:[A('Chiedi su WhatsApp',L.wa)],q:'Intanto vuoi sapere cosa c\'è nei prossimi giorni?',chips:['Le serate della settimana','Eventi in programma']};
   const ss=/natale|vigilia|santo stefano|feste|festiv/.test(n);
-  return{body:parts.join('\n'),a:ss?[A('Prenota sabato 26 dicembre','https://pnssm.pro/fwkhu76')]:null,q:ss?'Vuoi che ti tenga un tavolo per Santo Stefano?':'Posso aiutarti con un\'altra data?',book:ss?{label:'Prenota sabato 26 dicembre',link:'https://pnssm.pro/fwkhu76',n:'sabato 26 dicembre'}:null,chips:ss?['Sì, prenota','Capodanno?','Le serate della settimana']:['Le serate della settimana','Eventi in programma']}});
+  return{body:parts.join('\n'),a:ss?[A('Prenota il Dinner Show','https://pnssm.pro/4e4faaq'),A('Prenota il Big Party (dalle 23)','https://pnssm.pro/hp36aff',1)]:null,q:ss?'Per Santo Stefano vuoi la cena con lo show o solo il Big Party dalle 23?':'Posso aiutarti con un\'altra data?',book:ss?{label:'Prenota il Dinner Show',link:'https://pnssm.pro/4e4faaq',n:'sabato 26 dicembre'}:null,chips:ss?['Cena con lo show','Solo il Big Party','Capodanno?']:['Le serate della settimana','Eventi in programma']}});
 topic('caparra',5,['caparra','acconto','anticipo','deposito','garanzia','no show','disdett','cancell','non ci presentiamo','non veniamo','disdire','annull'],()=>({body:`Per le prenotazioni da 5 persone in su il venerdì e il sabato, e per le feste, ${INFO.caparraTesto}\nPer importo, pagamento e disdette ti risponde lo staff su WhatsApp.`,a:[WA],q:'Quanti sarete e per quale sera?',chips:['Venerdì','Sabato','Organizzo una festa']}));
 topic('coperto',5,['coperto','servizio'],()=>{
   if(ctx.topic==='feste')return{body:`Nei menù festa il coperto è incluso, insieme all\'intrattenimento della serata. Se invece mangiate alla carta, il coperto è di ${INFO.copertoCarta} (l\'intrattenimento è comunque incluso).`,q:'Vuoi che ti aiuti a scegliere tra Menu Festa e Premium?',yes:'feste-formule',chips:['Sì, aiutami','Torta alla festa?']};
@@ -784,6 +797,8 @@ topic('giorno',2,['lunedi','martedi','mercoledi','giovedi','venerdi','sabato','d
   if(!e)return{body:dayBlock(i),q:'Ti apro la prenotazione per martedì?',book:bookOf(2),a:[A('Prenota martedì',DAYS[2].link)],chips:['Sì, prenota','Le serate della settimana']};
   const a=[A(bookOf(i).label,e.link)];if(e.land)a.push(A('Tutti i dettagli',e.land,1));if(i===4)a.push(A('Menù del Cervellone',L.menuCervellone,1));
   return{body:dayBlock(i,1),a,q:bookQ(i),book:bookOf(i),chips:['Sì, prenota','Il coperto è compreso?','Siamo un gruppo']}},{setsDay:1});
+topic('ss-dinner',9,['cena con lo show','dinner show','cenare e restare','cena e show'],()=>{const ev=SABATI.find(x=>x.d==='2026-12-26');if(!ev||iso(new Date())>ev.d)return satList();return{body:'Perfetto: con la prenotazione del Dinner Show il tavolo è vostro per tutta la sera, dalla cena al Big Party.'+((ctx.people||0)>=7?' Siete almeno in 7: c\'è anche la bottiglia di bollicine in omaggio.':' Se siete almeno in 7, c\'è anche una bottiglia di bollicine in omaggio.'),a:[A(ev.l1,ev.link)],q:'Ti apro la prenotazione del Dinner Show di sabato 26 dicembre?',book:{label:ev.l1,link:ev.link,n:'sabato 26 dicembre'},chips:['Sì, prenota','Il coperto è compreso?']}});
+topic('ss-party',9,['solo il big party','big party','solo dopo cena','solo per ballare'],()=>{const ev=SABATI.find(x=>x.d==='2026-12-26');if(!ev||iso(new Date())>ev.d)return satList();return{body:'Il Big Party parte dalle 23 con il DJ set di Stefano Campisi: ingresso 10 € con la prima consumazione inclusa. Se siete almeno in 6 e prenotate online, il secondo drink costa 5 € (cocktail selezionati, primi 10 gruppi).',a:[A(ev.l2,ev.link2)],q:'Ti apro la prenotazione del Big Party di sabato 26 dicembre?',book:{label:ev.l2,link:ev.link2,n:'sabato 26 dicembre'},chips:['Sì, prenota','Cena con lo show']}});
 topic('sabati',10,['eventi in programma','prossimi sabati','sabati in programma','programma del sabato','un altro sabato','quali sabati'],()=>/un altro sabato/.test(ctx.last||'')?{body:'Certo!',q:'Quale sabato ti interessa? Scrivimi la data (per esempio «sabato 26 dicembre») o tocca uno dei sabati qui sotto.',chips:['Eventi in programma',...satChips()]}:satList());
 topic('gamenight',6,['game night','giochi da tavolo','apericena','aperitivo della domenica'],()=>{ctx.day=0;return{body:DAYS[0].d,a:[A('Seguici su Instagram',L.ig,1)],q:'Vuoi intanto prenotare per un\'altra serata della settimana?',chips:['Le serate della settimana','Prenota un tavolo']}});
 topic('ciao',1,['ciao','buongiorno','buonasera','salve','hey','ehi'],()=>({body:'Ciao, benvenuto al SottoSopra!',q:'Posso dirti cosa c\'è stasera, aiutarti a prenotare o a organizzare una festa: come posso aiutarti?',chips:DEF}));
