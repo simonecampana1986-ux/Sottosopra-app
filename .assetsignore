@@ -1,0 +1,8 @@
+.git
+.github
+wrangler.jsonc
+.assetsignore
+LEGGIMI.txt
+CNAME
+.nojekyll
+node_modules
