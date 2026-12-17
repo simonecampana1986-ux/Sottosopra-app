@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261217155751">
+<meta name="app-ver" content="20261217160131">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -412,7 +412,7 @@ const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate(
 
 $('#open').textContent=ev(today)?'Stasera aperto':'Oggi chiuso';
 const nx=(()=>{let d=new Date(today);while(!ev(d))d.setDate(d.getDate()+1);return d})();
-const ne=ev(nx);
+const ne0=ev(nx);const ne=(nx.getDay()===4&&new Date()<new Date(2027,1,1))?Object.assign({},ne0,{t:'Giovedì alla carta',q:'Cena con il nostro menù alla carta: burger, carne e tutti i piatti del SottoSopra.',img:'hero.jpg',bg:null,fit:null}):ne0;
 $('#tonight').innerHTML=`<div class="pic" style="${pic(ne)}"></div><div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p>${vb(ne,nx.getDay())}</div><button class="btn" data-book="${+nx}">Prenota il tuo tavolo</button>`;
 
 $('#rail').innerHTML=[2,3,4,5,6,0].map(i=>{const e=EV[i];return `<button class="ev" data-poster="${i}"><div class="art" style="${pic(e)}">${e.p?`<span class="pr">${e.p}</span>`:''}</div><div class="t"><b>${e.t}</b><span>${DN[i]}</span></div></button>`}).join('');
