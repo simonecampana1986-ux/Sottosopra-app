@@ -488,7 +488,9 @@ document.addEventListener('click',x=>{const a=x.target.closest('a[href^="http"]'
     try{window.fbq&&fbq('trackCustom',kind==='fidelity'?'ClickFidelity':'ClickPrenota',{link:h})}catch(e){}
     try{window.gtag&&gtag('event',kind==='fidelity'?'click_fidelity':'click_prenota',{link_url:h})}catch(e){}}},true);
 // Apertura diretta di una serata: ?serata=martedi (utile negli annunci)
-{const g=new URLSearchParams(location.search).get('serata');const m={domenica:0,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6};if(g&&g in m){sel=+nextOf(m[g]);drawBk();if(!location.hash)location.hash='prenota'}}
+{const qs=new URLSearchParams(location.search),g=qs.get('serata'),dt=qs.get('data');const m={domenica:0,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6};
+ if(dt&&/^\d{4}-\d{2}-\d{2}$/.test(dt)){const [y,mo,dd]=dt.split('-').map(Number);const x=new Date(y,mo-1,dd);if(days.some(z=>+z===+x)){sel=+x;drawBk();if(!location.hash)location.hash='prenota'}}
+ else if(g&&g in m){sel=+nextOf(m[g]);drawBk();if(!location.hash)location.hash='prenota'}}
 
 const views=['home','serate','prenota','menu','card','altro','lavora','feste'];
 const route=()=>{
