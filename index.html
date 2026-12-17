@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261217180732">
+<meta name="app-ver" content="20261217194438">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -250,6 +250,22 @@ body.noscroll{overflow:hidden}
       <li>Brindisi con Prosecco: 1 bottiglia da 10 a 11 persone, 2 da 12 a 17, 3 da 18 a 23, e così via</li>
       <li>Taglio della vostra torta offerto da noi</li>
       <li>Coperto e intrattenimento inclusi</li></ul></div>
+  </div>
+  <h2 class="h2s" id="aziendali">Cene aziendali</h2>
+  <p class="note" style="margin-top:0">Per gruppi di circa 30 persone, stesso menù per tutti. Fattura con conto unico.</p>
+  <div class="fm">
+    <div><h3>Menù Classic <span>25 € a persona</span></h3><ul>
+      <li>Tagliere ogni 2 persone: alette di pollo, patate Twister speziate alla paprika, crocchette di patate, olive ascolane, nuggets, anelli di cipolla</li>
+      <li>Burger con patatine a scelta: Will Burger, Il Custode del Sottosopra, Rifugio Segreto (vegetariano) o Hawkins Inferno 2.0</li>
+      <li>1 consumazione: birra 0,4 L o bibita</li>
+      <li>Coperto incluso</li>
+      <li>Acqua, caffè ed extra esclusi</li></ul></div>
+    <div><h3>Menù Grill <span>35 € a persona</span></h3><ul>
+      <li>Tagliere ogni 2 persone: alette di pollo, patate Twister speziate alla paprika, crocchette di patate, olive ascolane, nuggets, anelli di cipolla</li>
+      <li>Carne a scelta con patate al forno: tagliata di manzo 300 g, diaframma 300 g o tagliata di pollo 200 g</li>
+      <li>2 consumazioni: birra o bibita</li>
+      <li>Acqua, caffè e coperto inclusi</li>
+      <li>Extra a parte</li></ul></div>
   </div>
   <h2 class="h2s">Da sapere</h2>
   <ul class="fk">
@@ -633,7 +649,9 @@ const FESTE={
  tipi:'compleanni, lauree, addii al celibato e al nubilato, feste tra amici e cene di gruppo', min:10,
  cocktail:'Spritz, Americano, Negroni, Gin Tonic, Vodka Lemon, Rum Cola, Moscow Mule',
  base:'MENU FESTA – 35 € a persona (da 10 persone)\n• tagliere da condividere: alette di pollo, patatine Twister, crocchette di patate, olive ascolane, nuggets, anelli di cipolla\n• hamburger con patatine a scelta: Il Custode del Sottosopra, Will Burger, Il Ricordo di Hawkins o Protocollo Natura (vegetariano)\n• 1 consumazione: birra alla spina, bibita o cocktail base\n• coperto e intrattenimento inclusi\n• dolce escluso: dolci del locale o la vostra torta (taglio torta 2,50 € a persona)',
- premium:'MENU FESTA PREMIUM – 45 € a persona (da 10 persone)\n• tagliere (1 ogni 2 persone): alette di pollo, patatine Twister, crocchette di patate, olive ascolane, nuggets, anelli di cipolla\n• secondo con contorno: ribs, tagliata di controfiletto, diaframma o tagliata di pollo; vegetariano: Punto di Equilibrio\n• 2 consumazioni: birra alla spina, bibita, calice di vino o cocktail base\n• brindisi con Prosecco in più: 1 bottiglia da 10 a 11 persone, 2 da 12 a 17, 3 da 18 a 23, 4 da 24 a 29 e così via\n• taglio della vostra torta offerto da noi\n• coperto e intrattenimento inclusi'
+ premium:'MENU FESTA PREMIUM – 45 € a persona (da 10 persone)\n• tagliere (1 ogni 2 persone): alette di pollo, patatine Twister, crocchette di patate, olive ascolane, nuggets, anelli di cipolla\n• secondo con contorno: ribs, tagliata di controfiletto, diaframma o tagliata di pollo; vegetariano: Punto di Equilibrio\n• 2 consumazioni: birra alla spina, bibita, calice di vino o cocktail base\n• brindisi con Prosecco in più: 1 bottiglia da 10 a 11 persone, 2 da 12 a 17, 3 da 18 a 23, 4 da 24 a 29 e così via\n• taglio della vostra torta offerto da noi\n• coperto e intrattenimento inclusi',
+ azClassic:'MENÙ CLASSIC – 25 € a persona\n• tagliere ogni 2 persone: alette di pollo, patate Twister speziate alla paprika, crocchette di patate, olive ascolane, nuggets, anelli di cipolla\n• burger con patatine a scelta: Will Burger, Il Custode del Sottosopra, Rifugio Segreto (vegetariano) o Hawkins Inferno 2.0\n• 1 consumazione: birra 0,4 L o bibita\n• coperto incluso\n• acqua, caffè ed extra esclusi',
+ azGrill:'MENÙ GRILL – 35 € a persona\n• tagliere ogni 2 persone: alette di pollo, patate Twister speziate alla paprika, crocchette di patate, olive ascolane, nuggets, anelli di cipolla\n• carne a scelta con patate al forno: tagliata di manzo 300 g, diaframma 300 g o tagliata di pollo 200 g\n• 2 consumazioni: birra o bibita\n• acqua, caffè e coperto inclusi\n• extra a parte'
 };
 /* ===================================================================== */
 
@@ -746,6 +764,8 @@ topic('torta',4,['torta','taglio','candelin'],()=>({body:'La torta potete portar
 topic('feste-bevande',2,['prosecco','brindisi','spumante','consumazion'],()=>({body:`Nei menù festa:\n• Menu Festa (35 €): 1 consumazione tra birra alla spina, bibita o cocktail base.\n• Premium (45 €): 2 consumazioni tra birra, bibita, calice di vino o cocktail base, più il brindisi con Prosecco (1 bottiglia da 10 a 11 persone, 2 da 12 a 17, 3 da 18 a 23, 4 da 24 a 29 e così via).\nCocktail base: ${FESTE.cocktail}.`,q:'Vuoi che ti aiuti a scegliere la formula giusta?',yes:'feste',chips:['Sì, aiutami','Torta alla festa?'],topic:'feste'}));
 topic('feste-link',7,['disponibilita','link','landing','pagina','mandami','inviami','volantino','brochure','pdf','locandina'],()=>({body:'Ecco la pagina con tutte le informazioni su feste ed eventi, formule e menù.',a:[A('Apri la pagina delle feste',L.feste),A('Richiedi disponibilità',L.festeRich,1)],q:'Vuoi che ti aiuti anche a scegliere la formula giusta?',yes:'feste',chips:['Sì, aiutami','Torta alla festa?'],topic:'feste'}),{needFeste:1});
 topic('feste-formule',4,['premium','menu festa','formula','formule','pacchett','fammi vedere'],()=>({body:FESTE.base+'\n\n'+FESTE.premium+`\n\nPer le feste ${INFO.caparraTesto}`,a:[A('Richiedi disponibilità',L.festeRich),A('Tutti i dettagli',L.feste,1)],q:'Quale delle due fa più per voi?',chips:['Menu Festa 35 €','Premium 45 €','Devo ancora decidere'],setFlow:3,topic:'feste'}));
+topic('aziendale',5,['cena aziendale','cene aziendali','aziendale','aziendali','team building','cena di lavoro','cena tra colleghi','cena con i colleghi','cena di natale aziendale','evento aziendale'],()=>aziendale());
+topic('aziendale-scelta',9,['menu classic','menu grill','classic 25','grill 35'],()=>{ctx.topic='feste';const g=/grill/.test(ctx.last);return{body:`Ottima scelta il Menù ${g?'Grill':'Classic'}! Il passo successivo è verificare la disponibilità della data: compila la richiesta e ti ricontattiamo noi, oppure scrivici su WhatsApp.`,a:[A('Richiedi disponibilità',L.festeRich),WA],q:'Vuoi sapere altro prima di inviare la richiesta, per esempio sulla fattura o sul parcheggio?',chips:['Fate la fattura?','C\'è parcheggio?','No, a posto così']}});
 topic('feste',3,['compleann','festa','feste','laurea','addio','celibato','nubilato','divorzio','anniversar','aziendal','evento privato','festeggi','organizz','cena di gruppo','gruppo','gruppi','team building','battesim','comunione','cresima'],()=>startFeste());
 topic('kids',4,['bambin','bimb','figli','kids','piccol','menu bambini','seggiolon','passeggino'],()=>({body:INFO.kids+(INFO.seggiolone?' '+INFO.seggiolone:''),a:[A('Apri il menù',L.menu,1)],q:'Per quale sera vorreste venire con i bambini?',chips:['Stasera','Domenica','Sabato']}));
 topic('veg',4,['vegetarian','vegan','senza carne','verdure'],()=>({body:INFO.veg+(/vegan/.test(ctx.last||'')?'\nPer chi è vegano, al momento c\'è il Rifugio Segreto, il burger vegetariano, preparato senza maionese.':''),a:[A('Apri il menù',L.menu,1)],q:'Vuoi che ti tenga un tavolo?',yes:'prenota',chips:['Sì, prenota','Cosa c\'è stasera?']}));
@@ -834,17 +854,23 @@ topic('grazie',1,['grazie','gentilissim','perfetto grazie','ok grazie'],()=>({bo
 /* mappature semplici per le parole del giorno */
 const DAYKEY={arrosticin:2,ayce:2,'all you can eat':2,bruschett:2,giro:2,giri:2,cotolett:3,maxi:3,cervellone:4,quiz:4,karaoke:5,kanta:5,cantare:5,'game night':0,giochi:0,dj:6,'cena cantata':6};
 
+/* ---------- cene aziendali ---------- */
+function aziendale(){ctx.topic='feste';flow=null;
+  return{body:pick(['Sì, organizziamo cene aziendali e serate di team building! Per le aziende abbiamo due menù dedicati:','Certo, le cene aziendali le facciamo volentieri: tavolata, buon cibo e l\'intrattenimento della serata. Abbiamo due menù dedicati:'])+`\n\n${FESTE.azClassic}\n\n${FESTE.azGrill}\n\nSono pensati per gruppi di circa 30 persone, con lo stesso menù per tutti. Se serve facciamo anche la fattura, con conto unico.`,a:[A('Richiedi disponibilità',L.festeRich),WA],q:'Quale dei due menù fa più per il vostro gruppo?',chips:['Menù Classic 25 €','Menù Grill 35 €','Fate la fattura?']}}
+
 /* ---------- percorso feste ---------- */
 let flow=null;
 function startFeste(){ctx.topic='feste';flow={s:1};
   const tipi=[['compleann','un compleanno'],['laurea','una laurea'],['celibato','un addio al celibato'],['nubilato','un addio al nubilato'],['aziendal','una cena aziendale'],['anniversar','un anniversario'],['divorzio','una festa di divorzio'],['battesim','un battesimo'],['comunione','una comunione'],['cresima','una cresima']];
   const tp=tipi.find(t=>(ctx.last||'').includes(t[0]));
+  if(tp&&tp[0]==='aziendal')return aziendale();
   if(tp&&!(ctx.people&&ctx.people>=FESTE.min)){ctx.event=tp[1];flow={s:2};
     if(ctx.people)return festeStep(String(ctx.people),String(ctx.people));
     const art=tp[1].replace(/^un addio/,'un addio');return{body:pick([`Che bello, ${art}! Al SottoSopra la festa la organizziamo noi, intrattenimento compreso.`,`${cap(art)} al SottoSopra? Ottima scelta, al divertimento pensiamo noi.`]),q:'Più o meno quanti sarete?',chips:['Meno di 10','Da 10 a 20','Da 20 a 30','Più di 30']}}
   if(ctx.people&&ctx.people>=FESTE.min){flow={s:3};return{body:`Che bello, festeggiamo! Per ${ctx.people} persone abbiamo due formule, intrattenimento compreso:\n\n${FESTE.base}\n\n${FESTE.premium}\n\nPer le feste ${INFO.caparraTesto}`,q:'Quale delle due fa più per voi?',chips:['Menu Festa 35 €','Premium 45 €','Devo ancora decidere']}}
   return{body:pick([`Che bello, festeggiamo! Al SottoSopra organizziamo ${FESTE.tipi}.`,`Una festa? Sei nel posto giusto: al SottoSopra organizziamo ${FESTE.tipi}, e al divertimento pensiamo noi.`]),q:'Cosa state organizzando?',chips:['Compleanno','Laurea','Addio al celibato/nubilato','Cena aziendale','Altro']}}
 function festeStep(txt,n){
+  if(flow.s===1&&/aziendal|team building|lavoro|colleghi/.test(n))return aziendale();
   if(flow.s===1){ctx.event=txt;flow.s=2;
     if(ctx.people)return festeStep(String(ctx.people),norm(String(ctx.people)));
     return{body:`Perfetto, ${/altro/.test(n)?'una festa':txt.toLowerCase()}!`,q:'Più o meno quanti sarete?',chips:['Meno di 10','Da 10 a 20','Da 20 a 30','Più di 30']}}
