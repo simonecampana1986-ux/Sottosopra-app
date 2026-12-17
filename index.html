@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261217221021">
+<meta name="app-ver" content="20261217221726">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -136,6 +136,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chef .it span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
 .chef .it em{font-style:normal;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:20px;color:var(--gold);white-space:nowrap}
 .chef .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+
+.push[hidden],.push [hidden]{display:none!important}
+.push{margin-top:16px;position:relative;border-radius:18px;border:1px solid #6a1410;background:linear-gradient(160deg,#2a0b0b,#160d0e);padding:16px 48px 16px 16px;display:flex;gap:14px;align-items:flex-start}
+.push svg{flex:none;width:34px;height:34px;stroke:var(--glow);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,59,47,.7))}
+.push b{display:block;font-size:17px}
+.push p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.push .btn{margin-top:12px;min-height:44px;font-size:16px}
+.push .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer}
 </style>
 <main id="home" class="view on">
   <div class="hero">
@@ -144,6 +152,43 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <section class="tonight" id="tonight"></section>
   <div id="special"></div>
+  <div class="push" id="push" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    <div><b id="pushT">Non perderti le serate</b><p id="pushP">Attiva le notifiche: ti avvisiamo noi di eventi, promo e ultimi tavoli. Niente spam, promesso.</p><button type="button" class="btn" id="pushB">Attiva le notifiche</button></div>
+    <button type="button" class="x" id="pushX" aria-label="Chiudi">×</button>
+  </div>
+<script>
+/* Notifiche push (OneSignal): l'SDK si carica solo quando il cliente le attiva o le ha già attivate */
+(function(){
+  var APP_ID='0e73e254-fedc-4de9-b860-eb96d279daad';
+  var box=document.getElementById('push');if(!box)return;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var ok='Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;
+  var closed=false;try{closed=localStorage.getItem('ss_push_x')==='1'}catch(e){}
+  var loaded=false;
+  function load(cb){
+    window.OneSignalDeferred=window.OneSignalDeferred||[];
+    if(!loaded){loaded=true;var sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
+      OneSignalDeferred.push(async function(OS){await OS.init({appId:APP_ID,notifyButton:{enable:false},welcomeNotification:{disable:true}})});}
+    if(cb)OneSignalDeferred.push(cb);
+  }
+  function done(){document.getElementById('pushT').textContent='Notifiche attive';document.getElementById('pushP').textContent='Perfetto! Ti avviseremo delle serate e delle promo.';document.getElementById('pushB').hidden=true;setTimeout(function(){box.hidden=true},4000);
+    try{window.gtag&&gtag('event','notifiche_attivate')}catch(e){}}
+  if(ok&&Notification.permission==='granted'){load();return}
+  if(closed)return;
+  if(ios&&!standalone){
+    document.getElementById('pushP').textContent='Per ricevere le notifiche su iPhone, prima metti l\'app sulla schermata Home: tocca Condividi in basso, poi "Aggiungi alla schermata Home", e apri l\'app dall\'icona.';
+    document.getElementById('pushB').hidden=true;box.hidden=false;
+  } else if(ok&&Notification.permission==='default'){
+    box.hidden=false;
+    document.getElementById('pushB').onclick=function(){var b=this;b.disabled=true;b.textContent='Un attimo…';
+      load(async function(OS){try{await OS.Notifications.requestPermission()}catch(e){}
+        if(Notification.permission==='granted')done();else{b.disabled=false;b.textContent='Attiva le notifiche';if(Notification.permission==='denied')box.hidden=true}});};
+  }
+  document.getElementById('pushX').onclick=function(){box.hidden=true;try{localStorage.setItem('ss_push_x','1')}catch(e){}};
+})();
+</script>
   <div class="sec"><h2>La settimana</h2><a href="#serate">Tutte le serate</a></div>
   <div class="rail" id="rail"></div>
   <section class="chef" id="chef">
@@ -822,6 +867,7 @@ topic('feste-bevande',2,['prosecco','brindisi','spumante','consumazion'],()=>({b
 topic('feste-link',7,['disponibilita','link','landing','pagina','mandami','inviami','volantino','brochure','pdf','locandina'],()=>({body:'Ecco la pagina con tutte le informazioni su feste ed eventi, formule e menù.',a:[A('Apri la pagina delle feste',L.feste),A('Richiedi disponibilità',L.festeRich,1)],q:'Vuoi che ti aiuti anche a scegliere la formula giusta?',yes:'feste',chips:['Sì, aiutami','Torta alla festa?'],topic:'feste'}),{needFeste:1});
 topic('feste-formule',4,['premium','menu festa','formula','formule','pacchett','fammi vedere'],()=>({body:FESTE.base+'\n\n'+FESTE.premium+`\n\nPer le feste ${INFO.caparraTesto}`,a:[A('Richiedi disponibilità',L.festeRich),A('Tutti i dettagli',L.feste,1)],q:'Quale delle due fa più per voi?',chips:['Menu Festa 35 €','Premium 45 €','Devo ancora decidere'],setFlow:3,topic:'feste'}));
 topic('visita',8,['vedere il locale','vedere la sala','vedere gli spazi','vedere la location','visitare il locale','visitare la sala','visita al locale','venire a vedere','passare a vedere','sopralluogo','dare un occhiata','vederlo prima','vedere prima'],()=>({body:pick(['Certo, il locale si può vedere prima della festa! Fissiamo un appuntamento: chiamaci o scrivici su WhatsApp e ti diciamo quando passare.','Volentieri! Per vedere il locale prima della festa basta fissare un appuntamento: chiamaci o scrivici su WhatsApp e troviamo insieme il momento giusto.'])+`\nTelefono: ${L.tel} (${L.telOrari}).`,a:[A('Scrivici su WhatsApp',L.wa),A('Chiamaci','tel:'+L.tel.replace(/ /g,''),1)],q:'Intanto vuoi dare un\'occhiata ai menù delle feste?',yes:'feste-formule',chips:['Sì, fammi vedere','Cene aziendali','No, grazie']}));
+topic('notifiche',7,['notifiche','notifica','avvisami','avvisi','push','aggiornamenti sulle serate','essere avvisato'],()=>({body:'Puoi ricevere le notifiche del SottoSopra su serate, eventi e promo: niente registrazione e niente spam. Su Android tocchi "Attiva le notifiche" in home. Su iPhone prima metti l\'app sulla schermata Home (Condividi, poi "Aggiungi alla schermata Home"), la apri dall\'icona e tocchi "Attiva le notifiche".',a:[A('Vai alla home','#home')],q:'Vuoi che intanto ti dica cosa c\'è questa settimana?',yes:'settimana',chips:['Sì, dimmi','No, grazie']}));
 topic('aziendale',5,['cena aziendale','cene aziendali','aziendale','aziendali','team building','cena di lavoro','cena tra colleghi','cena con i colleghi','cena di natale aziendale','evento aziendale'],()=>aziendale());
 topic('aziendale-scelta',9,['menu classic','menu grill','classic 25','grill 35'],()=>{ctx.topic='feste';const g=/grill/.test(ctx.last);return{body:`Ottima scelta il Menù ${g?'Grill':'Classic'}! Il passo successivo è verificare la disponibilità della data: compila la richiesta e ti ricontattiamo noi, oppure scrivici su WhatsApp.`,a:[A('Richiedi disponibilità',L.festeRich),WA],q:'Vuoi sapere altro prima di inviare la richiesta, per esempio sulla fattura o sul parcheggio?',chips:['Fate la fattura?','C\'è parcheggio?','No, a posto così']}});
 topic('feste',3,['compleann','festa','feste','laurea','addio','celibato','nubilato','divorzio','anniversar','aziendal','evento privato','festeggi','organizz','cena di gruppo','gruppo','gruppi','team building','battesim','comunione','cresima'],()=>startFeste());
