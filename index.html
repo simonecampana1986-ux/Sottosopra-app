@@ -52,6 +52,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .blk h3{margin:0;font-size:20px}
 .blk p{margin:2px 0 6px;color:var(--mut);font-size:14px}
 .blk .inc{margin:6px 0 12px}
+.mx{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:25;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+#modal{overflow-y:auto;background:rgba(8,4,5,.95)}
+#modal img{max-height:70vh;width:auto;max-width:100%;object-fit:contain}
 .spc{display:block;width:100%;margin:12px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,80,60,.5);background:linear-gradient(135deg,rgba(224,20,20,.25),rgba(26,4,5,.7));color:#fff;text-align:left;font:15px/1.4 "Work Sans",sans-serif;cursor:pointer}
 .spc small{display:block;color:var(--gold);font-weight:600;letter-spacing:.02em}
 .spc b{display:block;font-size:19px;margin:2px 0}
@@ -154,7 +157,7 @@ body.noscroll{overflow:hidden}
   <div id="week"></div>
 </main>
 <div class="modal vmod" id="vmodal" role="dialog" aria-modal="true" aria-label="Video della serata"><button class="vx" id="vx" type="button" aria-label="Chiudi video">×</button><div class="wrap"><h2 id="vtit"></h2><video id="vplay" playsinline webkit-playsinline controls preload="metadata"></video><p class="alt">Non parte? <a id="valt" href="venerdi.mp4" target="_blank" rel="noopener">Aprilo a schermo intero</a></p><div class="row"><button class="btn ghost" id="vclose">Chiudi</button><a class="btn" id="vbook" href="#prenota">Prenota il venerdì</a></div></div></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Locandina"><div class="wrap"><img id="mimg" alt=""><div class="row"><button class="btn ghost" id="mclose">Chiudi</button><a class="btn" id="mbook" href="#prenota">Prenota</a></div></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Locandina"><button class="mx" id="mx" type="button" aria-label="Chiudi">×</button><div class="wrap"><img id="mimg" alt=""><div class="row"><button class="btn ghost" id="mclose">Chiudi</button><a class="btn" id="mbook" href="#prenota">Prenota</a></div></div></div>
 
 <!-- MENU -->
 <style>
@@ -206,7 +209,7 @@ body.noscroll{overflow:hidden}
   <div class="chosen" id="chosen"></div>
   <a class="btn" id="go" href="https://pnssm.pro/1ipqw6i">Prenota la serata</a>
   <a class="btn ghost" id="go2" href="#" style="display:none;margin-top:10px"></a>
-  <p class="note">La prenotazione si conclude su Pienissimo, con conferma su WhatsApp.</p>
+  <p class="note">La prenotazione si conclude sul nostro sistema di prenotazione, con conferma su WhatsApp.</p>
   <a class="btn ghost" href="https://pnssm.pro/1ipqw6i" style="margin-top:12px">Prenota un altro giorno</a>
   <a class="btn ghost" href="#feste" style="margin-top:12px">Feste, compleanni e gruppi</a>
 </main>
@@ -279,7 +282,7 @@ body.noscroll{overflow:hidden}
   </div>
   <a class="btn" href="https://pnssm.pro/z33t1ac">Iscriviti gratis</a>
   <a class="btn ghost" href="https://sottosopracasatenovo.com/fidelity#regolamento" style="margin-top:12px">Regolamento</a>
-  <p class="note">Gestita da Pienissimo, come le prenotazioni.</p>
+  <p class="note">Gestita dal nostro sistema di prenotazione, come le prenotazioni.</p>
 </main>
 
 <!-- ALTRO -->
@@ -444,7 +447,11 @@ $('#vclose').onclick=closeVid;$('#vx').onclick=closeVid;$('#vmodal').addEventLis
 $('#fvid').onclick=()=>openFeste('festa');$('#fvid2').onclick=()=>openFeste('info');
 $('#vbook').onclick=x=>{if(vmode==='feste'){closeVid();return}x.preventDefault();closeVid();sel=+nextOf(mday);drawBk();location.hash='prenota'};
 const openPoster=i=>{pstMode=false;$('#mbook').textContent='Prenota';$('#mbook').setAttribute('href','#prenota');const e=EV[i];if(e&&e.vid)return openVid(i);if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
-$('#mclose').onclick=()=>$('#modal').classList.remove('on');
+const closePst=()=>{$('#modal').classList.remove('on');document.body.classList.remove('noscroll')};
+$('#mclose').onclick=closePst;$('#mx').onclick=closePst;
+$('#modal').addEventListener('click',x=>{if(x.target.id==='modal')closePst()});
+window.addEventListener('hashchange',()=>{if($('#modal').classList.contains('on'))closePst()});
+document.addEventListener('keydown',x=>{if(x.key==='Escape'&&$('#modal').classList.contains('on'))closePst()});
 let pstMode=false;
 const openPst=(key)=>{const [k,i]=key.split('|');const p=SPECIAL[k].posters[+i];pstMode=true;$('#mimg').src=p[0];$('#mimg').alt=p[1];$('#mbook').textContent=p[3];$('#mbook').setAttribute('href',p[2]);$('#modal').classList.add('on')};
 $('#mbook').onclick=x=>{if(pstMode){pstMode=false;$('#modal').classList.remove('on');return}x.preventDefault();$('#modal').classList.remove('on');sel=+nextOf(mday);drawBk();location.hash='prenota'};
