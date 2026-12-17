@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="app-ver" content="20261217155751">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -939,5 +941,25 @@ setSugg(DEF);
 }
 </script>
 
+<script>
+/* Aggiornamento automatico: quando l'app torna in primo piano controlla se è uscita una versione nuova e si ricarica */
+(function(){
+  var cur=(document.querySelector('meta[name="app-ver"]')||{}).content||'';
+  var last=0;
+  function check(){
+    var now=Date.now(); if(now-last<60000) return; last=now;
+    fetch(location.pathname+'?v='+now,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      var m=t.match(/<meta name="app-ver" content="([^"]+)"/);
+      if(m&&m[1]&&cur&&m[1]!==cur){
+        var busy=document.querySelector('.modal.on')||(document.getElementById('cb')&&document.getElementById('cb').classList.contains('on'));
+        if(!busy) location.reload();
+      }
+    }).catch(function(){});
+  }
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+  window.addEventListener('pageshow',function(e){if(e.persisted)check()});
+  setTimeout(check,3000);
+})();
+</script>
 </body>
 </html>
