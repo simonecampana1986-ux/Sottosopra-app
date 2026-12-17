@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261217221726">
+<meta name="app-ver" content="20261217222508">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -138,12 +138,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chef .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 
 .push[hidden],.push [hidden]{display:none!important}
-.push{margin-top:16px;position:relative;border-radius:18px;border:1px solid #6a1410;background:linear-gradient(160deg,#2a0b0b,#160d0e);padding:16px 48px 16px 16px;display:flex;gap:14px;align-items:flex-start}
+.push{position:fixed;left:12px;right:12px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:14;max-width:520px;margin:0 auto;border-radius:20px;border:1px solid #8a1a14;background:linear-gradient(160deg,#2f0c0c,#160d0e);padding:18px 48px 16px 16px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 24px 60px -10px rgba(0,0,0,.85),0 0 40px -8px rgba(224,20,20,.55);animation:pushIn .35s ease-out}
+@keyframes pushIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.push{animation:none}}
 .push svg{flex:none;width:34px;height:34px;stroke:var(--glow);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,59,47,.7))}
-.push b{display:block;font-size:17px}
-.push p{margin:4px 0 0;color:var(--mut);font-size:14px}
-.push .btn{margin-top:12px;min-height:44px;font-size:16px}
-.push .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer}
+.push b{display:block;font-size:18px}
+.push p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.push .btn{margin-top:12px;min-height:46px;font-size:16px}
+.push .no{display:block;margin:6px auto 0;padding:8px 12px;border:0;background:none;color:#ffd0ca;font:600 15px "Work Sans",sans-serif;cursor:pointer}
+.push .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:24px;cursor:pointer}
 </style>
 <main id="home" class="view on">
   <div class="hero">
@@ -154,7 +157,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div id="special"></div>
   <div class="push" id="push" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-    <div><b id="pushT">Non perderti le serate</b><p id="pushP">Attiva le notifiche: ti avvisiamo noi di eventi, promo e ultimi tavoli. Niente spam, promesso.</p><button type="button" class="btn" id="pushB">Attiva le notifiche</button></div>
+    <div><b id="pushT">Non perderti le serate</b><p id="pushP">Attiva le notifiche: ti avvisiamo noi di eventi, promo e ultimi tavoli. Niente spam, promesso.</p><button type="button" class="btn" id="pushB">Attiva le notifiche</button><button type="button" class="no" id="pushN">Non ora</button></div>
     <button type="button" class="x" id="pushX" aria-label="Chiudi">×</button>
   </div>
 <script>
@@ -165,7 +168,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   var ok='Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;
-  var closed=false;try{closed=localStorage.getItem('ss_push_x')==='1'}catch(e){}
+  var closed=false;try{var t=+localStorage.getItem('ss_push_x')||0;closed=Date.now()-t<7*864e5}catch(e){}
   var loaded=false;
   function load(cb){
     window.OneSignalDeferred=window.OneSignalDeferred||[];
@@ -173,20 +176,24 @@ button{font:inherit;color:inherit;cursor:pointer}
       OneSignalDeferred.push(async function(OS){await OS.init({appId:APP_ID,notifyButton:{enable:false},welcomeNotification:{disable:true}})});}
     if(cb)OneSignalDeferred.push(cb);
   }
-  function done(){document.getElementById('pushT').textContent='Notifiche attive';document.getElementById('pushP').textContent='Perfetto! Ti avviseremo delle serate e delle promo.';document.getElementById('pushB').hidden=true;setTimeout(function(){box.hidden=true},4000);
+  function close(){box.hidden=true;try{localStorage.setItem('ss_push_x',String(Date.now()))}catch(e){}}
+  function done(){document.getElementById('pushT').textContent='Notifiche attive';document.getElementById('pushP').textContent='Perfetto! Ti avviseremo delle serate e delle promo.';document.getElementById('pushB').hidden=true;document.getElementById('pushN').hidden=true;setTimeout(function(){box.hidden=true},3500);
     try{window.gtag&&gtag('event','notifiche_attivate')}catch(e){}}
+  /* il popup aspetta: niente banner cookie, niente finestre aperte, assistente chiuso */
+  function free(){return !document.getElementById('ss-ck')&&!document.querySelector('.modal.on,#vmodal.on,#cb.on')}
+  function show(){var n=0;(function wait(){if(free()){var tip=document.getElementById('cb-tip');if(tip)tip.classList.remove('on');box.hidden=false}else if(++n<120)setTimeout(wait,1000)})()}
   if(ok&&Notification.permission==='granted'){load();return}
   if(closed)return;
   if(ios&&!standalone){
-    document.getElementById('pushP').textContent='Per ricevere le notifiche su iPhone, prima metti l\'app sulla schermata Home: tocca Condividi in basso, poi "Aggiungi alla schermata Home", e apri l\'app dall\'icona.';
-    document.getElementById('pushB').hidden=true;box.hidden=false;
+    document.getElementById('pushP').textContent='Su iPhone le notifiche arrivano dall\'app sulla schermata Home: tocca Condividi in basso, poi "Aggiungi alla schermata Home", e apri l\'app dall\'icona.';
+    document.getElementById('pushB').hidden=true;document.getElementById('pushN').textContent='Ho capito';setTimeout(show,6000);
   } else if(ok&&Notification.permission==='default'){
-    box.hidden=false;
+    setTimeout(show,4000);
     document.getElementById('pushB').onclick=function(){var b=this;b.disabled=true;b.textContent='Un attimo…';
       load(async function(OS){try{await OS.Notifications.requestPermission()}catch(e){}
         if(Notification.permission==='granted')done();else{b.disabled=false;b.textContent='Attiva le notifiche';if(Notification.permission==='denied')box.hidden=true}});};
-  }
-  document.getElementById('pushX').onclick=function(){box.hidden=true;try{localStorage.setItem('ss_push_x','1')}catch(e){}};
+  } else return;
+  document.getElementById('pushX').onclick=close;document.getElementById('pushN').onclick=close;
 })();
 </script>
   <div class="sec"><h2>La settimana</h2><a href="#serate">Tutte le serate</a></div>
