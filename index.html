@@ -44,7 +44,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>.legal{margin:34px 0 8px;padding-bottom:70px;padding-top:16px;border-top:1px solid var(--line,#333);font-size:12px;line-height:1.6;color:var(--mut,#999);text-align:center}.legal a{color:inherit;text-decoration:underline}.spc{display:block;width:100%;margin:12px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,80,60,.5);background:linear-gradient(135deg,rgba(224,20,20,.25),rgba(26,4,5,.7));color:#fff;text-align:left;font:15px/1.4 "Work Sans",sans-serif;cursor:pointer}
+<style>.legal{margin:34px 0 8px;padding-bottom:70px;padding-top:16px;border-top:1px solid var(--line,#333);font-size:12px;line-height:1.6;color:var(--mut,#999);text-align:center}.legal a{color:inherit;text-decoration:underline}.psts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;grid-column:1/-1}
+.psts button{padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);overflow:hidden;cursor:pointer;font:600 13px "Work Sans",sans-serif}
+.psts img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.psts span{display:block;padding:6px}
+.spc{display:block;width:100%;margin:12px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,80,60,.5);background:linear-gradient(135deg,rgba(224,20,20,.25),rgba(26,4,5,.7));color:#fff;text-align:left;font:15px/1.4 "Work Sans",sans-serif;cursor:pointer}
 .spc small{display:block;color:var(--gold);font-weight:600;letter-spacing:.02em}
 .spc b{display:block;font-size:19px;margin:2px 0}
 .spc span{display:block;color:var(--mut)}
@@ -390,7 +394,7 @@ const $=s=>document.querySelector(s);
 const pic=e=>!e.img?'':e.bg?`background:url(${e.img}) center/88% no-repeat,${e.bg}`:`background-image:url(${e.img});background-position:center top;background-size:cover`;
 const today=new Date();today.setHours(0,0,0,0);
 const dk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const SPECIAL={'2026-12-26':{t:'Santo Stefano con Stefano Campisi',q:'Dinner Show durante la cena, poi dalle 23 il Big Party con il DJ set di Stefano Campisi.',img:null,inc:['Dinner Show: cena alla carta con Stefano Campisi che canta e coinvolge la sala, il tavolo è vostro per tutta la sera','Tavoli da almeno 7 persone prenotati online: bottiglia di bollicine in omaggio (con almeno 7 presenti)','Big Party dalle 23: ingresso 10 € con la prima consumazione inclusa','Gruppi da almeno 6 persone che prenotano online il Big Party: secondo drink a 5 € (cocktail selezionati, primi 10 gruppi)','Da 5 persone in su: caparra a garanzia della prenotazione','Tavoli limitati, solo su prenotazione'],link:'https://pnssm.pro/4e4faaq',lab:'Prenota il Dinner Show (cena + party)',link2:'https://pnssm.pro/hp36aff',lab2:'Solo Big Party dalle 23 · ingresso 10 €',h:'19:00 – 03:00'}};
+const SPECIAL={'2026-12-26':{t:'Santo Stefano con Stefano Campisi',q:'Dinner Show durante la cena, poi dalle 23 il Big Party con il DJ set di Stefano Campisi.',img:'ss-dinner.jpg',bg:null,fit:null,posters:[['ss-dinner.jpg','Locandina Dinner Show','https://pnssm.pro/4e4faaq','Prenota il Dinner Show'],['ss-party.jpg','Locandina Big Party','https://pnssm.pro/hp36aff','Prenota il Big Party']],inc:['Dinner Show: cena alla carta con Stefano Campisi che canta e coinvolge la sala, il tavolo è vostro per tutta la sera','Tavoli da almeno 7 persone prenotati online: bottiglia di bollicine in omaggio (con almeno 7 presenti)','Big Party dalle 23: ingresso 10 € con la prima consumazione inclusa','Gruppi da almeno 6 persone che prenotano online il Big Party: secondo drink a 5 € (cocktail selezionati, primi 10 gruppi)','Da 5 persone in su: caparra a garanzia della prenotazione','Tavoli limitati, solo su prenotazione'],link:'https://pnssm.pro/4e4faaq',lab:'Prenota il Dinner Show (cena + party)',link2:'https://pnssm.pro/hp36aff',lab2:'Solo Big Party dalle 23 · ingresso 10 €',h:'19:00 – 03:00'}};
 const ev=d=>{const b=EV[d.getDay()],x=SPECIAL[dk(d)];return x&&b?Object.assign({},b,x,{vid:null}):b};
 const vb=(e,i)=>e&&e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`+(e.vid2?`<button type="button" class="vbtn" data-vid="${i}" data-v2="1"><i>▶</i>${e.vt2}</button>`:''):'';
 const fmt=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
@@ -417,7 +421,7 @@ let sel=+days[0];
 const drawBk=()=>{
   $('#dates').innerHTML=days.map(d=>`<button type="button" aria-pressed="${+d===sel}" data-d="${+d}">${DN[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${MN[d.getMonth()]}</button>`).join('');
   const d=new Date(sel),e=ev(d);
-  $('#chosen').innerHTML=`<div class="pic" style="${pic(e)}">${e.img?'':DN[d.getDay()].slice(0,3)}</div><div><small>${fmt(d)}</small><h2>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h2><p>${e.q}</p>${vb(e,d.getDay())}</div>${e.inc?`<ul class="inc">${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.land?`<a class="more" href="${e.land}">Tutti i dettagli dell'offerta</a>`:''}`;
+  $('#chosen').innerHTML=`<div class="pic" style="${pic(e)}">${e.img?'':DN[d.getDay()].slice(0,3)}</div><div><small>${fmt(d)}</small><h2>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h2><p>${e.q}</p>${vb(e,d.getDay())}</div>${e.inc?`<ul class="inc">${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.land?`<a class="more" href="${e.land}">Tutti i dettagli dell'offerta</a>`:''}${e.posters?`<div class="psts">${e.posters.map((p,k)=>`<button type="button" data-pst="${dk(d)}|${k}"><img src="${p[0]}" alt="${p[1]}" loading="lazy"><span>${p[1]}</span></button>`).join('')}</div>`:''}`;
   $('#go').textContent=e.lab||`Prenota ${fmt(d)}`;$('#go').href=e.link||BOOK;
   const g2=$('#go2');if(e.link2){g2.style.display='';g2.textContent=e.lab2;g2.href=e.link2}else{g2.style.display='none'}
 };
@@ -435,9 +439,11 @@ const closeVid=()=>{$('#vplay').pause();$('#vmodal').classList.remove('on');docu
 $('#vclose').onclick=closeVid;$('#vx').onclick=closeVid;$('#vmodal').addEventListener('click',x=>{if(x.target.id==='vmodal')closeVid()});$('#vplay').addEventListener('webkitendfullscreen',()=>{try{$('#vplay').pause()}catch(_){}});window.addEventListener('hashchange',()=>{if($('#vmodal').classList.contains('on'))closeVid()});document.addEventListener('keydown',x=>{if(x.key==='Escape'&&$('#vmodal').classList.contains('on'))closeVid()});
 $('#fvid').onclick=()=>openFeste('festa');$('#fvid2').onclick=()=>openFeste('info');
 $('#vbook').onclick=x=>{if(vmode==='feste'){closeVid();return}x.preventDefault();closeVid();sel=+nextOf(mday);drawBk();location.hash='prenota'};
-const openPoster=i=>{const e=EV[i];if(e&&e.vid)return openVid(i);if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
+const openPoster=i=>{pstMode=false;$('#mbook').textContent='Prenota';$('#mbook').setAttribute('href','#prenota');const e=EV[i];if(e&&e.vid)return openVid(i);if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
 $('#mclose').onclick=()=>$('#modal').classList.remove('on');
-$('#mbook').onclick=x=>{x.preventDefault();$('#modal').classList.remove('on');sel=+nextOf(mday);drawBk();location.hash='prenota'};
+let pstMode=false;
+const openPst=(key)=>{const [k,i]=key.split('|');const p=SPECIAL[k].posters[+i];pstMode=true;$('#mimg').src=p[0];$('#mimg').alt=p[1];$('#mbook').textContent=p[3];$('#mbook').setAttribute('href',p[2]);$('#modal').classList.add('on')};
+$('#mbook').onclick=x=>{if(pstMode){pstMode=false;$('#modal').classList.remove('on');return}x.preventDefault();$('#modal').classList.remove('on');sel=+nextOf(mday);drawBk();location.hash='prenota'};
 
 let jtext='';
 const vals=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>i.value).join(', ');
@@ -483,7 +489,8 @@ const route=()=>{
 window.addEventListener('hashchange',route);route();
 
 document.addEventListener('click',x=>{
-  const t=x.target.closest('[data-vid],[data-book],[data-d],[data-poster]');if(!t)return;
+  const t=x.target.closest('[data-pst],[data-vid],[data-book],[data-d],[data-poster]');if(!t)return;
+  if(t.dataset.pst){openPst(t.dataset.pst);return}
   if(t.dataset.vid){openVid(+t.dataset.vid,!!t.dataset.v2);return}
   if(t.dataset.book){sel=+t.dataset.book;drawBk();location.hash='prenota'}
   else if(t.dataset.d){sel=+t.dataset.d;drawBk()}
