@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un litro di birra per il tuo tavolo – App SottoSopra Casatenovo</title>
+<meta name="description" content="Salva l'app del SottoSopra, attiva le notifiche e sblocca 1 litro di Krombacher in omaggio per il tuo tavolo da almeno 3 persone a cena.">
+<meta name="theme-color" content="#0c0809">
+<link rel="icon" href="icon-192.png">
+<meta property="og:title" content="Un litro di birra per il tuo tavolo">
+<meta property="og:description" content="Salva l'app del SottoSopra e sblocca 1 litro di Krombacher in omaggio, prenotando a cena in almeno 3.">
+<meta property="og:image" content="https://app.sottosopracasatenovo.com/og.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="tracking.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0c0809;--card:#1a1113;--line:#33201f;--ink:#f6eeec;--mut:#b9a6a3;--red:#e01414;--glow:#ff3b2f;--gold:#f2c83a;--pink:#ffd2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 50% at 50% 0%,#4a0707,var(--bg) 60%);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif}
+main{width:min(100%,560px);margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{width:120px}
+.top a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,10vw,52px);margin-top:26px;color:#fff}
+h1 em{font-style:normal;color:var(--glow);text-shadow:0 0 16px rgba(255,59,47,.7)}
+h2{font-size:clamp(26px,7vw,32px);margin:44px 0 14px}
+.lead{color:var(--pink);font-size:18px;margin:14px 0 0}
+.hero{margin-top:22px;border-radius:22px;overflow:hidden;border:1px solid #6a1410;box-shadow:0 0 40px -6px rgba(224,20,20,.55);background:radial-gradient(80% 70% at 50% 40%,#5a0606,#140708)}
+.hero img{display:block;width:100%;height:auto}
+.hero svg{display:block;width:100%;height:auto}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;margin-top:16px;box-shadow:0 10px 30px -10px rgba(224,20,20,.8);border:0;width:100%;cursor:pointer}
+.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.facts b{display:block;font-size:15px;color:#fff}
+.facts span{display:block;font-size:14px;color:var(--mut)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 16px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;box-shadow:0 0 14px rgba(255,59,47,.6)}
+.steps b{display:block;font-size:17px;color:#fff}
+.steps p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.steps img{display:block;width:100%;max-width:260px;border-radius:14px;margin-top:12px;border:1px solid var(--line)}
+.ben{display:grid;gap:10px}
+.ben>div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.ben svg{flex:none;width:28px;height:28px;stroke:var(--glow);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ben b{display:block;color:#fff}
+.ben span{display:block;color:var(--mut);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--glow);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--mut);font-size:15px}
+video{display:block;width:min(100%,300px);margin:0 auto;border-radius:18px;border:1px solid #6a1410;background:#000}
+.reg{font-size:13px;color:var(--mut);margin-top:14px}
+.legal{margin:40px 0 0;padding:18px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--mut);text-align:center}
+.legal a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="logo.png" alt="SottoSopra food &amp; drink">
+    <a href="./?utm_source=landing&amp;utm_medium=birra">Apri l'app</a>
+  </div>
+
+  <h1>Un litro di birra per il tuo tavolo <em>è nell'app</em></h1>
+  <p class="lead">Salva l'app del SottoSopra, attiva le notifiche e sblocca <b>1 litro di Krombacher in omaggio</b> per il tuo tavolo.</p>
+
+  <div class="hero">
+    <!-- FOTO: sostituire con <img src="birra.jpg" alt="Un litro di Krombacher sul tavolo del SottoSopra"> quando arriva la foto -->
+    <svg viewBox="0 0 520 360" role="img" aria-label="Caraffa di birra da un litro e un bicchiere">
+      <defs><filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#g)">
+        <path d="M170 110h130v170a20 20 0 0 1-20 20h-90a20 20 0 0 1-20-20z" stroke="#ffd2c4" stroke-width="5"/>
+        <path d="M300 140h22a26 26 0 0 1 26 26v56a26 26 0 0 1-26 26h-22" stroke="#ffd2c4" stroke-width="5"/>
+        <path d="M166 112c-12-24 10-46 32-34 8-20 40-22 52-4 20-10 44 2 40 26 10 4 12 12 10 18" stroke="#ff3b2f" stroke-width="5"/>
+        <path d="M195 150v120M235 150v120M275 150v120" stroke="#f2c83a" stroke-width="4" opacity=".8"/>
+        <path d="M372 190h56l-6 100a12 12 0 0 1-12 11h-20a12 12 0 0 1-12-11z" stroke="#ffd2c4" stroke-width="5"/>
+        <path d="M370 192c-6-14 8-24 18-18 6-12 26-12 30 0 12-4 22 6 14 18" stroke="#ff3b2f" stroke-width="5"/>
+        <path d="M120 320h300" stroke="#ff3b2f" stroke-width="3" opacity=".7"/>
+      </g>
+      <text x="260" y="350" text-anchor="middle" fill="#ffd2c4" font-family="Work Sans, sans-serif" font-size="15" letter-spacing="3">1 LITRO · IN OMAGGIO · IL TAVOLO È TUO</text>
+    </svg>
+  </div>
+
+  <div class="facts">
+    <div><b>Martedì, mercoledì, giovedì e domenica</b><span>a cena, dalle 19:00 alle 22:00</span></div>
+    <div><b>Almeno 3 persone</b><span>prenotando il tavolo</span></div>
+    <div><b>Senza registrarti</b><span>basta salvare l'app e attivare le notifiche</span></div>
+    <div><b>Gratis</b><span>l'app non costa nulla</span></div>
+  </div>
+
+  <a class="btn" href="./?utm_source=landing&amp;utm_medium=birra#promo">Apri l'app e sblocca la promo</a>
+
+  <h2>Come averlo, in 4 passaggi</h2>
+  <ol class="steps">
+    <li><b>Apri l'app e salvala sul telefono</b><p>Vai su app.sottosopracasatenovo.com. Su iPhone tocca Condividi e "Aggiungi alla schermata Home"; su Android tocca "Installa l'app". Si apre un riquadro che ti guida passo passo.</p><img src="promo-step1.jpg" alt="Il riquadro dell'app che spiega come salvarla su iPhone" loading="lazy"></li>
+    <li><b>Aprila dall'icona e attiva le notifiche</b><p>Ti arriva anche il benvenuto con il regalo del Braccialetto Esclusivo.</p></li>
+    <li><b>Apri "Promo riservate" e richiedi la promo</b><p>La trovi in home: con l'app salvata e le notifiche attive il lucchetto si apre.</p><img src="promo-step2.jpg" alt="La sezione Promo riservate sbloccata nell'app" loading="lazy"></li>
+    <li><b>Prenota e mostra il coupon</b><p>Prenota un tavolo per almeno 3 persone a cena e mostra il coupon allo staff prima di ordinare.</p></li>
+  </ol>
+
+  <h2>Perché tenerla sul telefono</h2>
+  <div class="ben">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8"/><path d="M2 7h20v5H2zM12 21V7M12 7c-2-4-7-4-7-1s7 1 7 1 7 0 7-1-5-3-7 1"/></svg><div><b>Promo riservate</b><span>Offerte che trovi solo nell'app, come questa.</span></div></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><div><b>Serate in anteprima</b><span>Con le notifiche sai prima degli altri cosa succede nel Sottosopra.</span></div></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div><b>Menù e prenotazioni in un tocco</b><span>Arrosticini, Cotoletta Day, karaoke: scegli la serata e blocchi il tavolo in pochi secondi.</span></div></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><div><b>Il Braccialetto Esclusivo</b><span>In regalo a chi salva l'app e attiva le notifiche.</span></div></div>
+  </div>
+
+  <h2>Guarda come si fa</h2>
+  <video src="tutorial-iphone.mp4" poster="tutorial-iphone.jpg" controls muted playsinline preload="none"></video>
+
+  <h2>Domande frequenti</h2>
+  <details><summary>Quanto costa l'app?</summary><p>Niente. Non si scarica dagli store e non serve registrarsi: si salva sulla schermata Home in pochi secondi.</p></details>
+  <details><summary>Quando vale la promo?</summary><p>Martedì, mercoledì, giovedì e domenica sera, per i tavoli a cena dalle 19:00 alle 22:00, prenotando per almeno 3 persone.</p></details>
+  <details><summary>Perché non vedo la promo nell'app?</summary><p>Le promo si sbloccano solo se apri l'app dall'icona sulla schermata Home e hai attivato le notifiche. Se la apri da Instagram, Facebook o dal browser vedi il lucchetto: tocca "Come si sblocca".</p></details>
+  <details><summary>Posso usarla con altre offerte?</summary><p>No, non è cumulabile con altre offerte o promo in corso, comprese le promo delle serate.</p></details>
+  <details><summary>È per tutti?</summary><p>È riservata ai maggiorenni: un litro di Krombacher per tavolo.</p></details>
+
+  <a class="btn" href="./?utm_source=landing&amp;utm_medium=birra#promo">Apri l'app</a>
+  <p class="reg">Promo valida martedì, mercoledì, giovedì e domenica dalle 19:00 alle 22:00, con prenotazione di un tavolo a cena per almeno 3 persone. Un omaggio per tavolo, riservato ai maggiorenni. Non cumulabile con altre offerte o promo in corso.</p>
+
+  <footer class="legal">Sottosopra srl · P.IVA 13120850964<br>Sede legale: Viale Valassina 64, 20851 Lissone (MB)<br>Locale: Piazza della Repubblica, 23880 Casatenovo (LC)<br><a href="https://www.sottosopracasatenovo.com/privacy/">Privacy e cookie policy</a> · <a href="#" onclick="event.preventDefault();window.ssPreferenzeCookie&&ssPreferenzeCookie()">Preferenze cookie</a></footer>
+</main>
+</body>
+</html>
