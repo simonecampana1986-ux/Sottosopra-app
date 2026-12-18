@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261217224906">
+<meta name="app-ver" content="20261218030932">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -138,15 +138,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chef .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 
 .push[hidden],.push [hidden]{display:none!important}
-.push{position:fixed;left:12px;right:12px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:14;max-width:520px;margin:0 auto;border-radius:20px;border:1px solid #8a1a14;background:linear-gradient(160deg,#2f0c0c,#160d0e);padding:18px 48px 16px 16px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 24px 60px -10px rgba(0,0,0,.85),0 0 40px -8px rgba(224,20,20,.55);animation:pushIn .35s ease-out}
+.push{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:14;max-width:520px;max-height:calc(100dvh - 120px - env(safe-area-inset-bottom));overflow-y:auto;margin:0 auto;border-radius:20px;border:1px solid #8a1a14;background:linear-gradient(160deg,#2f0c0c,#160d0e);padding:18px 16px 14px;box-shadow:0 24px 60px -10px rgba(0,0,0,.85),0 0 40px -8px rgba(224,20,20,.55);animation:pushIn .35s ease-out}
 @keyframes pushIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.push{animation:none}}
-.push svg{flex:none;width:34px;height:34px;stroke:var(--glow);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,59,47,.7))}
-.push b{display:block;font-size:18px}
-.push p{margin:4px 0 0;color:var(--mut);font-size:15px}
-.push .btn{margin-top:12px;min-height:46px;font-size:16px}
+.push .pg{font-size:30px;line-height:1;margin-bottom:6px}
+.push b{display:block;font-size:18px;line-height:1.3;padding-right:34px}
+.push .sub{margin:6px 0 0;color:#ffd2c4;font-size:15px;font-weight:600}
+.push .st{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+.push .st li{counter-increment:s;position:relative;padding:3px 0 3px 32px;font-size:14px;color:#f6eeec}
+.push .st li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.push video{display:block;width:auto;max-width:100%;height:min(32vh,260px);margin:12px auto 0;border-radius:14px;background:#000;border:1px solid #4a1814}
+.push .btn{margin-top:12px;min-height:48px;font-size:16px}
+.push .btn.ghost{background:transparent;border:1px solid #8a1a14;box-shadow:none}
 .push .no{display:block;margin:6px auto 0;padding:8px 12px;border:0;background:none;color:#ffd0ca;font:600 15px "Work Sans",sans-serif;cursor:pointer}
-.push .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:24px;cursor:pointer}
+.push .reg{margin:10px 0 0;color:var(--mut);font-size:12px;line-height:1.4}
+.push .ok{margin:12px 0 0;font-size:15px;color:#9be39b;font-weight:600}
+.push .x{position:absolute;top:6px;right:6px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 </style>
 <main id="home" class="view on">
   <div class="hero">
@@ -155,45 +162,80 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <section class="tonight" id="tonight"></section>
   <div id="special"></div>
-  <div class="push" id="push" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-    <div><b id="pushT">Non perderti le serate</b><p id="pushP">Attiva le notifiche: ti avvisiamo noi di eventi, promo e ultimi tavoli. Niente spam, promesso.</p><button type="button" class="btn" id="pushB">Attiva le notifiche</button><button type="button" class="no" id="pushN">Non ora</button></div>
+  <div class="push" id="push" hidden role="dialog" aria-modal="false" aria-labelledby="pushT">
     <button type="button" class="x" id="pushX" aria-label="Chiudi">×</button>
+    <div class="pg">🎁</div>
+    <b id="pushT">Salva l'app e attiva le notifiche: ti regaliamo il Braccialetto Esclusivo del SottoSopra.</b>
+    <p class="sub">Ci vogliono 10 secondi, senza registrarti.</p>
+    <div id="pushBody"></div>
+    <p class="reg">Regalo valido con una prenotazione per cena, uno a persona, da ritirare entro 30 giorni. Non cumulabile con altre promozioni.</p>
   </div>
 <script>
-/* Notifiche push (OneSignal): l'SDK si carica solo quando il cliente le attiva o le ha già attivate */
+/* Popup promo braccialetto + notifiche push (OneSignal). L'SDK si carica solo quando il cliente attiva le notifiche o le ha già attivate. */
 (function(){
   var APP_ID='0e73e254-fedc-4de9-b860-eb96d279daad';
-  var box=document.getElementById('push');if(!box)return;
-  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var WELCOME={disable:false,title:'Benvenuto nel SottoSopra 🔦',message:'Il tuo braccialetto ti aspetta. Tocca qui e ritira il coupon.',url:'https://pnssm.pro/qvk79z1'};
+  var box=document.getElementById('push');if(!box)return;var body=document.getElementById('pushBody');
+  var ua=navigator.userAgent;
+  var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var android=/android/i.test(ua);
+  var inapp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok|musical_ly|Bytedance|Snapchat|LinkedInApp|Pinterest/i.test(ua);
   var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   var ok='Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;
-  var closed=false;try{var t=+localStorage.getItem('ss_push_x')||0;closed=Date.now()-t<7*864e5}catch(e){}
-  var loaded=false;
+  var perm=ok?Notification.permission:'unsupported';
+  var KEY='ss_promo_x',closed=false;try{closed=Date.now()-(+localStorage.getItem(KEY)||0)<7*864e5}catch(e){}
+  var loaded=false,deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!box.hidden&&state==='android')render()});
+  window.addEventListener('appinstalled',function(){deferred=null;installed=true;if(!box.hidden)render()});
+  var installed=standalone,state='';
+  function ev(n){try{window.gtag&&gtag('event',n)}catch(e){}}
   function load(cb){
     window.OneSignalDeferred=window.OneSignalDeferred||[];
     if(!loaded){loaded=true;var sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
-      OneSignalDeferred.push(async function(OS){await OS.init({appId:APP_ID,notifyButton:{enable:false},welcomeNotification:{disable:true}})});}
+      OneSignalDeferred.push(async function(OS){await OS.init({appId:APP_ID,notifyButton:{enable:false},welcomeNotification:WELCOME})});}
     if(cb)OneSignalDeferred.push(cb);
   }
-  function close(){box.hidden=true;try{localStorage.setItem('ss_push_x',String(Date.now()))}catch(e){}}
-  function done(){document.getElementById('pushT').textContent='Notifiche attive';document.getElementById('pushP').textContent='Perfetto! Ti avviseremo delle serate e delle promo.';document.getElementById('pushB').hidden=true;document.getElementById('pushN').hidden=true;setTimeout(function(){box.hidden=true},3500);
-    try{window.gtag&&gtag('event','notifiche_attivate')}catch(e){}}
-  /* il popup aspetta: niente banner cookie, niente finestre aperte, assistente chiuso */
+  function close(){box.hidden=true;var v=box.querySelector('video');if(v)v.pause();try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}}
+  function btn(label,fn,cls){var b=document.createElement('button');b.type='button';b.className='btn'+(cls?' '+cls:'');b.textContent=label;b.onclick=fn;return b}
+  function steps(list){var o=document.createElement('ol');o.className='st';list.forEach(function(t){var li=document.createElement('li');li.textContent=t;o.appendChild(li)});return o}
+  function p(t,c){var e=document.createElement('p');e.className=c||'sub';e.textContent=t;return e}
+  function askPush(b){b.disabled=true;b.textContent='Un attimo…';
+    load(async function(OS){try{await OS.Notifications.requestPermission()}catch(e){}
+      if(Notification.permission==='granted'){ev('notifiche_attivate');body.innerHTML='';body.appendChild(p('Fatto! Tra pochi secondi ti arriva una notifica: toccala per ritirare il coupon del braccialetto.','ok'));setTimeout(function(){box.hidden=true},6000)}
+      else{b.disabled=false;b.textContent='Attiva le notifiche';if(Notification.permission==='denied'){body.innerHTML='';body.appendChild(p('Hai bloccato le notifiche. Puoi riattivarle dalle impostazioni del telefono, alla voce del browser o dell\'app SottoSopra.','reg'))}}});}
+  function render(){
+    body.innerHTML='';
+    if(inapp){state='inapp';
+      body.appendChild(p('Sei dentro '+(/Instagram/i.test(ua)?'Instagram':/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger/i.test(ua)?'Facebook':'un\'altra app')+': da qui non si può salvare l\'app. Apri in '+(ios?'Safari':'Chrome')+' per salvarla:','sub'));
+      body.appendChild(steps(ios?['Tocca i tre puntini ··· in alto a destra','Scegli "Apri nel browser" (o "Apri in Safari")','Da Safari salva l\'app e attiva le notifiche']:['Tocca i tre puntini ⋮ in alto a destra','Scegli "Apri in Chrome" (o "Apri nel browser")','Da Chrome installa l\'app e attiva le notifiche']));
+      if(android)body.appendChild(btn('Apri in Chrome',function(){location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}));
+      body.appendChild(btn('Copia il link',function(){var b=this,u='https://'+location.host+'/';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copiato ✓'},function(){b.textContent=u})},android?'ghost':''));
+      return}
+    if(ios&&!standalone){state='ios';
+      var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.poster='tutorial-iphone.jpg';v.src='tutorial-iphone.mp4';v.setAttribute('aria-label','Video: come salvare l\'app sulla schermata Home');
+      body.appendChild(v);
+      body.appendChild(steps(['Tocca Condividi (il quadrato con la freccia) in basso','Scegli "Aggiungi alla schermata Home", poi Aggiungi','Apri l\'app dall\'icona e attiva le notifiche']));
+      setTimeout(function(){try{v.play()}catch(e){}},50);return}
+    if(ios&&standalone){state='iosapp';
+      if(!ok){body.appendChild(p('Per le notifiche serve iPhone aggiornato (iOS 16.4 o successivo).','reg'));return}
+      body.appendChild(btn('Attiva le notifiche',function(){askPush(this)}));return}
+    state='android';
+    if(!installed&&deferred){
+      body.appendChild(steps(['Tocca "Installa l\'app"','Poi tocca "Attiva le notifiche"']));
+      body.appendChild(btn('Installa l\'app',async function(){var b=this;try{deferred.prompt();var r=await deferred.userChoice;if(r&&r.outcome==='accepted'){installed=true;ev('app_installata')}}catch(e){}deferred=null;render()}));
+      if(ok)body.appendChild(btn('Attiva le notifiche',function(){askPush(this)},'ghost'));
+      return}
+    if(!installed&&android)body.appendChild(steps(['Tocca i tre puntini ⋮ in alto a destra e scegli "Installa app" o "Aggiungi a schermata Home"','Poi attiva le notifiche qui sotto']));
+    if(ok)body.appendChild(btn('Attiva le notifiche',function(){askPush(this)}));
+  }
   function free(){return !document.getElementById('ss-ck')&&!document.querySelector('.modal.on,#vmodal.on,#cb.on')}
-  function show(){var n=0;(function wait(){if(free()){var tip=document.getElementById('cb-tip');if(tip)tip.classList.remove('on');box.hidden=false}else if(++n<120)setTimeout(wait,1000)})()}
-  if(ok&&Notification.permission==='granted'){load();return}
+  function show(){var n=0;(function wait(){if(free()){var tip=document.getElementById('cb-tip');if(tip)tip.classList.remove('on');render();box.hidden=false;ev('popup_braccialetto')}else if(++n<120)setTimeout(wait,1000)})()}
+  document.getElementById('pushX').onclick=close;
+  if(perm==='granted'){load();return}      /* notifiche già attive: niente popup */
+  if(perm==='denied'&&!inapp)return;
   if(closed)return;
-  if(ios&&!standalone){
-    document.getElementById('pushP').textContent='Su iPhone le notifiche arrivano dall\'app sulla schermata Home: tocca Condividi in basso, poi "Aggiungi alla schermata Home", e apri l\'app dall\'icona.';
-    document.getElementById('pushB').hidden=true;document.getElementById('pushN').textContent='Ho capito';setTimeout(show,6000);
-  } else if(ok&&Notification.permission==='default'){
-    setTimeout(show,4000);
-    document.getElementById('pushB').onclick=function(){var b=this;b.disabled=true;b.textContent='Un attimo…';
-      load(async function(OS){try{await OS.Notifications.requestPermission()}catch(e){}
-        if(Notification.permission==='granted')done();else{b.disabled=false;b.textContent='Attiva le notifiche';if(Notification.permission==='denied')box.hidden=true}});};
-  } else return;
-  document.getElementById('pushX').onclick=close;document.getElementById('pushN').onclick=close;
+  if(!ok&&!ios&&!inapp)return;             /* browser senza notifiche (es. desktop vecchi) */
+  setTimeout(show,4000);
 })();
 </script>
   <div class="sec"><h2>La settimana</h2><a href="#serate">Tutte le serate</a></div>
@@ -874,7 +916,7 @@ topic('feste-bevande',2,['prosecco','brindisi','spumante','consumazion'],()=>({b
 topic('feste-link',7,['disponibilita','link','landing','pagina','mandami','inviami','volantino','brochure','pdf','locandina'],()=>({body:'Ecco la pagina con tutte le informazioni su feste ed eventi, formule e menù.',a:[A('Apri la pagina delle feste',L.feste),A('Richiedi disponibilità',L.festeRich,1)],q:'Vuoi che ti aiuti anche a scegliere la formula giusta?',yes:'feste',chips:['Sì, aiutami','Torta alla festa?'],topic:'feste'}),{needFeste:1});
 topic('feste-formule',4,['premium','menu festa','formula','formule','pacchett','fammi vedere'],()=>({body:FESTE.base+'\n\n'+FESTE.premium+`\n\nPer le feste ${INFO.caparraTesto}`,a:[A('Richiedi disponibilità',L.festeRich),A('Tutti i dettagli',L.feste,1)],q:'Quale delle due fa più per voi?',chips:['Menu Festa 35 €','Premium 45 €','Devo ancora decidere'],setFlow:3,topic:'feste'}));
 topic('visita',8,['vedere il locale','vedere la sala','vedere gli spazi','vedere la location','visitare il locale','visitare la sala','visita al locale','venire a vedere','passare a vedere','sopralluogo','dare un occhiata','vederlo prima','vedere prima'],()=>({body:pick(['Certo, il locale si può vedere prima della festa! Fissiamo un appuntamento: chiamaci o scrivici su WhatsApp e ti diciamo quando passare.','Volentieri! Per vedere il locale prima della festa basta fissare un appuntamento: chiamaci o scrivici su WhatsApp e troviamo insieme il momento giusto.'])+`\nTelefono: ${L.tel} (${L.telOrari}).`,a:[A('Scrivici su WhatsApp',L.wa),A('Chiamaci','tel:'+L.tel.replace(/ /g,''),1)],q:'Intanto vuoi dare un\'occhiata ai menù delle feste?',yes:'feste-formule',chips:['Sì, fammi vedere','Cene aziendali','No, grazie']}));
-topic('notifiche',7,['notifiche','notifica','avvisami','avvisi','push','aggiornamenti sulle serate','essere avvisato'],()=>({body:'Puoi ricevere le notifiche del SottoSopra su serate, eventi e promo: niente registrazione e niente spam. Su Android tocchi "Attiva le notifiche" in home. Su iPhone prima metti l\'app sulla schermata Home (Condividi, poi "Aggiungi alla schermata Home"), la apri dall\'icona e tocchi "Attiva le notifiche".',a:[A('Vai alla home','#home')],q:'Vuoi che intanto ti dica cosa c\'è questa settimana?',yes:'settimana',chips:['Sì, dimmi','No, grazie']}));
+topic('notifiche',7,['notifiche','notifica','avvisami','avvisi','push','aggiornamenti sulle serate','essere avvisato'],()=>({body:'Salva l\'app e attiva le notifiche: ti regaliamo il Braccialetto Esclusivo del SottoSopra (valido con una prenotazione per cena, uno a persona, da ritirare entro 30 giorni). Niente registrazione e niente spam. Su Android tocchi "Attiva le notifiche" in home. Su iPhone prima metti l\'app sulla schermata Home (Condividi, poi "Aggiungi alla schermata Home"), la apri dall\'icona e tocchi "Attiva le notifiche".',a:[A('Vai alla home','#home')],q:'Vuoi che intanto ti dica cosa c\'è questa settimana?',yes:'settimana',chips:['Sì, dimmi','No, grazie']}));
 topic('aziendale',5,['cena aziendale','cene aziendali','aziendale','aziendali','team building','cena di lavoro','cena tra colleghi','cena con i colleghi','cena di natale aziendale','evento aziendale'],()=>aziendale());
 topic('aziendale-scelta',9,['menu classic','menu grill','classic 25','grill 35'],()=>{ctx.topic='feste';const g=/grill/.test(ctx.last);return{body:`Ottima scelta il Menù ${g?'Grill':'Classic'}! Il passo successivo è verificare la disponibilità della data: compila la richiesta e ti ricontattiamo noi, oppure scrivici su WhatsApp.`,a:[A('Richiedi disponibilità',L.festeRich),WA],q:'Vuoi sapere altro prima di inviare la richiesta, per esempio sulla fattura o sul parcheggio?',chips:['Fate la fattura?','C\'è parcheggio?','No, a posto così']}});
 topic('feste',3,['compleann','festa','feste','laurea','addio','celibato','nubilato','divorzio','anniversar','aziendal','evento privato','festeggi','organizz','cena di gruppo','gruppo','gruppi','team building','battesim','comunione','cresima'],()=>startFeste());
