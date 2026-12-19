@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261219034857">
+<meta name="app-ver" content="20261219131231">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -197,15 +197,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 (function(){
   var APP_ID='0e73e254-fedc-4de9-b860-eb96d279daad';
   var WELCOME={disable:false,title:'Benvenuto nel SottoSopra 🔦',message:'Il tuo braccialetto ti aspetta. Tocca qui e ritira il coupon.',url:'https://pnssm.pro/qvk79z1'};
-  /* Dal 15/01/2027 il regalo per chi salva l'app diventa 1 L di birra */
-  var _d=new Date(),_dk=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0');
-  if(_dk>='2027-01-15'){
-    WELCOME.message='Il tuo litro di Krombacher ti aspetta. Tocca qui e scarica il coupon.';WELCOME.url='https://pnssm.pro/kd0f45w';
-    var _pt=document.getElementById('pushT'),_pr=document.querySelector('#push .reg'),_pg=document.querySelector('#push .pg');
-    if(_pt)_pt.textContent='Salva l\'app e attiva le notifiche: ti regaliamo 1 litro di Krombacher per il tuo tavolo.';
-    if(_pg)_pg.textContent='🍺';
-    if(_pr)_pr.textContent='Valido martedì, mercoledì, giovedì e domenica dalle 19 alle 22, con un tavolo prenotato per cenare (almeno 3 persone dal menù alla carta). Non valido con arrosticini all you can eat, Cotoletta Day e altre promo. Un litro per tavolo, solo maggiorenni, entro 30 giorni.';
-  }
   var box=document.getElementById('push');if(!box)return;var body=document.getElementById('pushBody');
   var ua=navigator.userAgent;
   var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -281,8 +272,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <script>
   (function(){
    var PROMO=[
-    {from:'2027-01-15',img:'birra.jpg',alt:'1 litro di birra per il tuo tavolo',t:'1 litro di Krombacher per il tuo tavolo',d:'In omaggio quando ceni da noi in almeno 3: scarica il coupon e mostralo allo staff prima di ordinare.',cta:'Scarica il coupon',link:'https://pnssm.pro/kd0f45w',reg:'Valida martedì, mercoledì, giovedì e domenica dalle 19:00 alle 22:00, con un tavolo prenotato per cenare: almeno 3 persone dal menù alla carta. Non valida con arrosticini all you can eat, Cotoletta Day e altre promo in corso. Un litro per tavolo, solo maggiorenni, entro 30 giorni.'},
-  {to:'2027-01-15',img:'braccialetto.jpg',alt:'Il Braccialetto Esclusivo del SottoSopra al polso',t:'Braccialetto Esclusivo del SottoSopra',d:'In regalo per te: richiedi il coupon e mostralo allo staff quando vieni a cena.',cta:'Richiedi la promo',link:'https://pnssm.pro/qvk79z1',reg:'Valido con una prenotazione per cena, uno a persona, da ritirare entro 30 giorni. Non cumulabile con altre promozioni.'}
+    {tag:'braccialetto',img:'braccialetto.jpg',alt:'Il Braccialetto Esclusivo del SottoSopra al polso',t:'Braccialetto Esclusivo del SottoSopra',d:'In regalo per te: richiedi il coupon e mostralo allo staff quando vieni a cena.',cta:'Richiedi la promo',link:'https://pnssm.pro/qvk79z1',reg:'Valido con una prenotazione per cena, uno a persona, da ritirare entro 30 giorni. Non cumulabile con altre promozioni.'},
+   {from:'2027-01-15',tag:'birra',img:'birra.jpg',alt:'1 litro di birra per il tuo tavolo',t:'1 litro di Krombacher per il tuo tavolo',d:'In omaggio quando ceni da noi in almeno 3: scarica il coupon e mostralo allo staff prima di ordinare.',cta:'Scarica il coupon',link:'https://pnssm.pro/kd0f45w',reg:'Valida martedì, mercoledì, giovedì e domenica dalle 19:00 alle 22:00, con un tavolo prenotato per cenare: almeno 3 persone dal menù alla carta. Non valida con arrosticini all you can eat, Cotoletta Day e altre promo in corso. Un litro per tavolo, solo maggiorenni, entro 30 giorni.'},
    ];
    var box=document.getElementById('promoBody');if(!box)return;
    function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -290,7 +281,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    window.ssRenderPromo=function(){box.innerHTML='';var open=unlocked();
     var _t=new Date(),_k=_t.getFullYear()+'-'+String(_t.getMonth()+1).padStart(2,'0')+'-'+String(_t.getDate()).padStart(2,'0');
     PROMO.filter(function(p){return (!p.from||_k>=p.from)&&(!p.to||_k<p.to)}).forEach(function(p){var c=el('div','pc'+(open?'':' blur'));if(p.img){var im=document.createElement('img');im.src=p.img;im.alt=p.alt||'';im.loading='lazy';im.className='pim';c.appendChild(im)}c.appendChild(el('b','',p.t));c.appendChild(el('span','',p.d));
-     if(open){var a=el('a','btn',p.cta);a.href=p.link;a.onclick=function(){try{window.gtag&&gtag('event','promo_click',{promo:p.t})}catch(e){}try{window.fbq&&fbq('trackCustom','PromoApp',{promo:p.t})}catch(e){}};c.appendChild(a);var r=el('span','',p.reg);r.style.fontSize='12px';r.style.marginTop='8px';c.appendChild(r)}
+     if(open){var a=el('a','btn',p.cta);a.href=p.link;a.onclick=function(){try{if(p.tag){window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(OS){OS.User.addTag('promo_'+p.tag,'cliccata')})}}catch(e){}try{window.gtag&&gtag('event','promo_click',{promo:p.t})}catch(e){}try{window.fbq&&fbq('trackCustom','PromoApp',{promo:p.t})}catch(e){}};c.appendChild(a);var r=el('span','',p.reg);r.style.fontSize='12px';r.style.marginTop='8px';c.appendChild(r)}
      box.appendChild(c)});
     if(!open){var l=el('div','lk');l.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';var w=el('div');w.appendChild(el('b','','Sblocca le promo in 10 secondi'));w.appendChild(el('span','','Salva l\'app sulla schermata Home e attiva le notifiche: le promo si aprono qui, senza registrarti.'));var b=el('button','btn','Come si sblocca');b.type='button';b.style.marginTop='10px';b.onclick=function(){if(window.ssShowPush)ssShowPush();try{window.gtag&&gtag('event','promo_lucchetto')}catch(e){}};w.appendChild(b);l.appendChild(w);box.appendChild(l)}};
    ssRenderPromo();
