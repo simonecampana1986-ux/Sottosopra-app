@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261219131231">
+<meta name="app-ver" content="20261219132502">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -451,7 +451,7 @@ body.noscroll{overflow:hidden}
   </div>
   <p class="note">I menù festa valgono per tutte le persone del tavolo. Su richiesta ci sono opzioni vegetariane e per celiaci: segnalatelo quando richiedete la disponibilità.</p>
   <h2 class="h2s" id="aziendali">Cene aziendali</h2>
-  <p class="note" style="margin-top:0">Per gruppi di circa 30 persone, stesso menù per tutti. Fattura con conto unico.</p>
+  <p class="note" style="margin-top:0">Per gruppi di circa 30 persone. Il menù scelto vale per tutte le persone del tavolo. Fattura con conto unico.</p>
   <div class="fm">
     <div><h3>Menù Classic <span>25 € a persona</span></h3><ul>
       <li>Tagliere ogni 2 persone: alette di pollo, patate Twister speziate alla paprika, crocchette di patate, olive ascolane, nuggets, anelli di cipolla</li>
@@ -1076,7 +1076,7 @@ const DAYKEY={arrosticin:2,ayce:2,'all you can eat':2,bruschett:2,giro:2,giri:2,
 
 /* ---------- cene aziendali ---------- */
 function aziendale(){ctx.topic='feste';flow=null;
-  return{body:pick(['Sì, organizziamo cene aziendali e serate di team building! Per le aziende abbiamo due menù dedicati:','Certo, le cene aziendali le facciamo volentieri: tavolata, buon cibo e l\'intrattenimento della serata. Abbiamo due menù dedicati:'])+`\n\n${FESTE.azClassic}\n\n${FESTE.azGrill}\n\nSono pensati per gruppi di circa 30 persone, con lo stesso menù per tutti. Se serve facciamo anche la fattura, con conto unico.`,a:[A('Richiedi disponibilità',L.festeRich),WA],q:'Quale dei due menù fa più per il vostro gruppo?',chips:['Menù Classic 25 €','Menù Grill 35 €','Fate la fattura?']}}
+  return{body:pick(['Sì, organizziamo cene aziendali e serate di team building! Per le aziende abbiamo due menù dedicati:','Certo, le cene aziendali le facciamo volentieri: tavolata, buon cibo e l\'intrattenimento della serata. Abbiamo due menù dedicati:'])+`\n\n${FESTE.azClassic}\n\n${FESTE.azGrill}\n\nSono pensati per gruppi di circa 30 persone, e il menù scelto vale per tutte le persone del tavolo. Se serve facciamo anche la fattura, con conto unico.`,a:[A('Richiedi disponibilità',L.festeRich),WA],q:'Quale dei due menù fa più per il vostro gruppo?',chips:['Menù Classic 25 €','Menù Grill 35 €','Fate la fattura?']}}
 
 /* ---------- percorso feste ---------- */
 let flow=null;
