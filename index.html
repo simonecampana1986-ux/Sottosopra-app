@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261220193556">
+<meta name="app-ver" content="20261220194406">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -379,7 +379,6 @@ body.noscroll{overflow:hidden}
 <main id="serate" class="view">
   <div class="ph"><h1>Le serate</h1><p>Ogni sera si apre un portale diverso. Tocca una locandina per vederla intera.</p></div>
   <div id="week"></div>
-  <div id="det" role="dialog" aria-modal="true" aria-label="Dettagli della serata"><button class="dx" id="dx" type="button" aria-label="Chiudi">×</button><div id="detIn"></div></div>
 </main>
 <div class="modal vmod" id="vmodal" role="dialog" aria-modal="true" aria-label="Video della serata"><button class="vx" id="vx" type="button" aria-label="Chiudi video">×</button><div class="wrap"><h2 id="vtit"></h2><video id="vplay" playsinline webkit-playsinline controls preload="metadata"></video><p class="alt">Non parte? <a id="valt" href="venerdi.mp4" target="_blank" rel="noopener">Aprilo a schermo intero</a></p><div class="row"><button class="btn ghost" id="vclose">Chiudi</button><a class="btn" id="vbook" href="#prenota">Prenota il venerdì</a></div></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Locandina"><button class="mx" id="mx" type="button" aria-label="Chiudi">×</button><div class="wrap"><img id="mimg" alt=""><div class="row"><button class="btn ghost" id="mclose">Chiudi</button><a class="btn" id="mbook" href="#prenota">Prenota</a></div></div></div>
@@ -399,7 +398,7 @@ body.noscroll{overflow:hidden}
 <main id="menu" class="view">
   <div class="ph"><h1>Il menù</h1><p>I piatti delle serate a tema e il menù completo. Si mangia bene anche dall'altra parte.</p></div>
   <div class="mhead"><h2>Martedì · Arrosticini</h2><span>29,90 €</span></div>
-  <div class="dish"><b>Arrosticini all you can eat</b><p>Si parte con bruschette miste e patatine fritte, poi arrosticini senza limiti: al 2° e 3° giro solo arrosticini, dal 4° giro in poi arrosticini e patatine. Coperto incluso, bevande e salse escluse. Promo dalle 19:30, cucina aperta fino alle 22:30. Tutto il tavolo aderisce (i bambini fino a 10 anni possono prendere il menù kids), non valido per menù senza glutine.</p></div>
+  <div class="dish"><b>Arrosticini all you can eat</b><p>Si parte con bruschette miste e patatine fritte, poi arrosticini senza limiti: al 2° e 3° giro solo arrosticini, dal 4° giro in poi arrosticini e patatine. Coperto incluso, bevande e salse escluse. Promo dalle 19:30; l'ultimo giro si ordina entro le 21:45, al massimo alle 22:00. Tutto il tavolo aderisce (i bambini fino a 10 anni possono prendere il menù kids), non valido per menù senza glutine.</p></div>
   <div class="mhead"><h2>Mercoledì · Cotoletta Day</h2><span>15 € a persona</span></div>
   <p class="note" style="margin:0">Maxi Cotoletta, patatine e una bevanda a testa, coperto incluso (pane e salse a parte), dalle 19:30. Minimo 2 persone, solo 40 coperti.</p>
   <div class="dish"><b>Cotoletta classica</b><p>Con sale Maldon e patatine</p></div>
@@ -617,6 +616,7 @@ nav.tb a.mid{color:#fff}
 nav.tb a.mid span{width:52px;height:52px;margin-top:-22px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 20px rgba(224,20,20,.6)}
 nav.tb a.mid svg{stroke:#fff}
 </style>
+<div id="det" role="dialog" aria-modal="true" aria-label="Dettagli della serata"><button class="dx" id="dx" type="button" aria-label="Chiudi">×</button><div id="detIn"></div></div>
 <nav class="tb" aria-label="Sezioni">
   <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a href="#serate"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Serate</a>
@@ -634,7 +634,7 @@ const MN=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic
 const EV={
  0:{t:'Coming soon',img:'logo.png',fit:'contain',bg:'radial-gradient(circle at 50% 45%,#3a0608,#0b0405 70%)',q:'La domenica sta per cambiare: da gennaio arriva l\'apericena, dalle 18:00. Dettagli a breve. Intanto si cena alla carta.',h:'19:00 – 00:00'},
  1:null,
- 2:{t:'Arrosticini all you can eat',q:'Quelli che hanno conquistato la Brianza. Solo il martedì.',inc:['Si parte con bruschette miste e patatine fritte','Poi arrosticini senza limiti: 2° e 3° giro solo arrosticini, dal 4° giro arrosticini e patatine','29,90 € a persona, coperto incluso; bevande e salse escluse','Promo dalle 19:30, cucina aperta fino alle 22:30; tutto il tavolo aderisce (bambini fino a 10 anni: menù kids)','Non valido per menù senza glutine'],land:'https://arrosticini.sottosopra-ristorante.com/optin-page',img:'arrosticini.jpg',p:'29,90 €',link:'https://pnssm.pro/2kzkg90',h:'19:00 – 00:00'},
+ 2:{t:'Arrosticini all you can eat',q:'Quelli che hanno conquistato la Brianza. Solo il martedì.',inc:['Si parte con bruschette miste e patatine fritte','Poi arrosticini senza limiti: 2° e 3° giro solo arrosticini, dal 4° giro arrosticini e patatine','29,90 € a persona, coperto incluso; bevande e salse escluse','Promo dalle 19:30; l\'ultimo giro si ordina entro le 21:45, al massimo alle 22:00','Tutto il tavolo aderisce (bambini fino a 10 anni: menù kids)','Non valido per menù senza glutine'],land:'https://arrosticini.sottosopra-ristorante.com/optin-page',img:'arrosticini.jpg',p:'29,90 €',link:'https://pnssm.pro/2kzkg90',h:'19:00 – 00:00'},
  3:{t:'Cotoletta Day',q:'La Maxi Cotoletta: classica, rucola o provola e speck. Solo 40 coperti, prenotazione obbligatoria.',inc:['Promo dalle 19:30','Maxi Cotoletta a scelta tra tre versioni','Porzione abbondante di patatine','Una bibita, birra media o acqua a testa','Coperto incluso; pane e salse a parte','Minimo 2 persone'],land:'https://cotoletta.sottosopra-ristorante.com',p:'15 € a persona',vid:'cotoletta.mp4',vpo:'cotoletta-poster.jpg',vt:'Guarda come funziona la promo',vid2:'cotoletta-clienti.mp4',vpo2:'cotoletta-clienti-poster.jpg',vt2:'Cosa ne dicono i clienti',img:'cotoletta.jpg',link:'https://pnssm.pro/1znpb1a',h:'19:00 – 00:00'},
  4:{t:'Cervellone',q:'Quanto ne sa davvero il tuo tavolo? Si cena e alle 21:30 parte il quiz a squadre.',inc:['Partecipare al quiz non costa nulla in più','Coperto compreso','Solo dopocena, senza cenare: prima consumazione 10 € a persona'],img:'cervellone.png',link:'https://pnssm.pro/vzi6r0g',bg:'radial-gradient(circle at 50% 40%,#7a0f0f,#1a0405)',fit:'contain',h:'19:00 – 00:00'},
  5:{t:'Kanta che ti passa',q:'Cena e poi, dalle 22, karaoke di gruppo e gare di canto: il tuo telefono diventa il microfono e chi vince ha un premio.',inc:['Da 5 persone in su: caparra a garanzia della prenotazione, detratta dal conto finale','In caso di mancata presentazione la caparra viene trattenuta per intero'],img:'karaoke.jpg',vid:'venerdi.mp4',vpo:'venerdi-poster.jpg',vt:'Guarda cosa ti aspetta dopo cena',link:'https://pnssm.pro/a87adai',h:'19:00 – 03:00'},
@@ -651,6 +651,12 @@ const SOLD={'2026-12-31':{t:'Capodanno Sottosopra',q:'Cenone sold out, ma dopo m
 const DAYX={'2026-12-19':{t:'Si accende il ritmo latino',q:'Serata latina: reggaeton e atmosfera caliente, con un ballerino e insegnante di ballo latino che coinvolge tutta la sala.',link:'https://pnssm.pro/uzw1t3w'},'2027-01-16':{t:'Dania – Dinner Show & DJ Set',q:'Cena alla carta con lo show dal vivo della cantante Dania, poi DJ set: si canta, si balla e ci si sente protagonisti della serata.',link:'https://pnssm.pro/1ipqw6i'}};
 const CLOSED=[['2026-12-24','2026-12-25'],['2027-01-01','2027-01-14']];
 const ev=d=>{const k=dk(d);if(CLOSED.some(c=>k>=c[0]&&k<=c[1]))return null;const so=SOLD[k]||DAYX[k];if(so)return Object.assign({},EV[d.getDay()],so);let b=EV[d.getDay()];const x=SPECIAL[dk(d)];if(d.getDay()===4&&dk(d)<'2027-02-01')b=Object.assign({},b,CARTA4);return x&&b?Object.assign({},b,x,{vid:x.vid||null}):b};
+const NCARD={2:{img:'arrosticini-card.jpg',title:'Martedì · Arrosticini',when:'dalle 19:30',short:'Arrosticini senza limiti, con bruschette e patatine: la serata che ha conquistato la Brianza. Coperto incluso, si prenota il tavolo.',name:'Arrosticini all you can eat',pills:['Ogni martedì','Promo dalle 19:30'],long:'Quelli che hanno conquistato la Brianza. Si parte con bruschette e patatine, poi arrosticini senza limiti finché ne avete voglia.'}};
+const openDet=(i,dd)=>{const n=NCARD[i],e=EV[i];if(!n||!e)return;const d=new Date(dd);
+  $('#detIn').innerHTML=`<div class="dh"><img src="${n.img}" alt="${n.name}"></div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>COSA COMPRENDE</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`:''}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}</div><div class="cta"><a class="btn" href="${e.link}">Prenota ${fmt(d).toLowerCase()}</a></div>`;
+  $('#det').classList.add('on');$('#det').scrollTop=0;document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{window.gtag&&gtag('event','dettagli_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
+const closeDet=()=>{$('#det').classList.remove('on');document.body.classList.remove('noscroll')};
+const db=(d)=>d&&d.getDay()===2&&NCARD[2]?`<button type="button" class="vbtn" data-det="2" data-dd="${+d}"><i>›</i>Vedi dettagli</button>`:'';
 const vb=(e,i,k)=>e&&e.vid&&k&&SPECIAL[k]&&SPECIAL[k].vid===e.vid?`<button type="button" class="vbtn" data-svid="${k}"><i>▶</i>${e.vt}</button>`:e&&e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`+(e.vid2?`<button type="button" class="vbtn" data-vid="${i}" data-v2="1"><i>▶</i>${e.vt2}</button>`:''):'';
 const fmt=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
 const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate()+1);return d};
@@ -658,15 +664,10 @@ const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate(
 $('#open').textContent=ev(today)?'Stasera aperto':'Oggi chiuso';
 const nx=(()=>{let d=new Date(today);while(!ev(d))d.setDate(d.getDate()+1);return d})();
 const ne0=ev(nx);const ne=(nx.getDay()===4&&new Date()<new Date(2027,1,1))?Object.assign({},ne0,{t:'Giovedì alla carta',q:'Cena con il nostro menù alla carta: burger, carne e tutti i piatti del SottoSopra.',img:'hero.jpg',bg:null,fit:null}):ne0;
-$('#tonight').innerHTML=`<div class="pic" style="${pic(ne)}"></div><div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p>${vb(ne,nx.getDay(),dk(nx))}</div>${ne.sold?`<a class="btn" href="https://maps.google.com/?q=SottoSopra+Casatenovo">Come arrivare</a><button type="button" class="lnk" data-book="${+nx+864e5}">Prenota la cena per un'altra sera</button>`:ne.link&&!ne.blocks?`<a class="btn" href="${ne.link}">${+nx===+today?'Prenota per stasera':'Prenota '+DN[nx.getDay()].toLowerCase()}</a><button type="button" class="lnk" data-book="${+nx}">Dettagli e altre date</button>`:`<button class="btn" data-book="${+nx}">Scegli e prenota</button>`}`;
+$('#tonight').innerHTML=`<div class="pic" style="${pic(ne)}"></div><div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p>${vb(ne,nx.getDay(),dk(nx))}${db(nx)}</div>${ne.sold?`<a class="btn" href="https://maps.google.com/?q=SottoSopra+Casatenovo">Come arrivare</a><button type="button" class="lnk" data-book="${+nx+864e5}">Prenota la cena per un'altra sera</button>`:ne.link&&!ne.blocks?`<a class="btn" href="${ne.link}">${+nx===+today?'Prenota per stasera':'Prenota '+DN[nx.getDay()].toLowerCase()}</a><button type="button" class="lnk" data-book="${+nx}">Dettagli e altre date</button>`:`<button class="btn" data-book="${+nx}">Scegli e prenota</button>`}`;
 
 $('#rail').innerHTML=[2,3,4,5,6,0].map(i=>{const e=EV[i];return `<button class="ev" data-poster="${i}"><div class="art" style="${pic(e)}">${e.p?`<span class="pr">${e.p}</span>`:''}</div><div class="t"><b>${e.t}</b><span>${DN[i]}</span></div></button>`}).join('');
 
-const NCARD={2:{img:'arrosticini-card.jpg',title:'Martedì · Arrosticini',when:'dalle 19:30',short:'Arrosticini senza limiti, con bruschette e patatine: la serata che ha conquistato la Brianza. Coperto incluso, si prenota il tavolo.',name:'Arrosticini all you can eat',pills:['Ogni martedì','Promo dalle 19:30'],long:'Quelli che hanno conquistato la Brianza. Si parte con bruschette e patatine, poi arrosticini senza limiti finché ne avete voglia.'}};
-const openDet=(i,dd)=>{const n=NCARD[i],e=EV[i];if(!n||!e)return;const d=new Date(dd);
-  $('#detIn').innerHTML=`<div class="dh"><img src="${n.img}" alt="${n.name}"></div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>COSA COMPRENDE</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`:''}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}</div><div class="cta"><a class="btn" href="${e.link}">Prenota ${fmt(d).toLowerCase()}</a></div>`;
-  $('#det').classList.add('on');$('#det').scrollTop=0;document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{window.gtag&&gtag('event','dettagli_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
-const closeDet=()=>{$('#det').classList.remove('on');document.body.classList.remove('noscroll')};
 $('#week').innerHTML=[2,3,4,5,6,0,1].map(i=>{
   const e=EV[i];
   if(!e)return `<div class="day closed"><div class="pic">Lun</div><div><small>Lunedì</small><h3>Chiuso</h3><p>Ci vediamo martedì.</p></div></div>`;
@@ -683,7 +684,7 @@ let sel=+days[0];
 const drawBk=()=>{
   $('#dates').innerHTML=days.map(d=>`<button type="button" aria-pressed="${+d===sel}" data-d="${+d}">${DN[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${MN[d.getMonth()]}</button>`).join('');
   const d=new Date(sel),e=ev(d);
-  $('#chosen').innerHTML=`<div class="pic" style="${pic(e)}">${e.img?'':DN[d.getDay()].slice(0,3)}</div><div><small>${fmt(d)}</small><h2>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h2><p>${e.q}</p>${vb(e,d.getDay(),dk(d))}</div>${e.inc?`<ul class="inc">${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.land?`<a class="more" href="${e.land}">Tutti i dettagli dell'offerta</a>`:''}${e.posters?`<div class="psts">${e.posters.map((p,k)=>`<button type="button" data-pst="${dk(d)}|${k}"><img src="${p[0]}" alt="${p[1]}" loading="lazy"><span>${p[1]}</span></button>`).join('')}</div>`:''}${e.blocks?e.blocks.map((b,k)=>`<div class="blk"><h3>${b.t}</h3><p>${b.sub}</p><ul class="inc">${b.items.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${k?' ghost':''}" href="${b.link}">${b.lab}</a></div>`).join(''):''}`;
+  $('#chosen').innerHTML=`<div class="pic" style="${pic(e)}">${e.img?'':DN[d.getDay()].slice(0,3)}</div><div><small>${fmt(d)}</small><h2>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h2><p>${e.q}</p>${vb(e,d.getDay(),dk(d))}${db(d)}</div>${e.inc?`<ul class="inc">${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.land?`<a class="more" href="${e.land}">Tutti i dettagli dell'offerta</a>`:''}${e.posters?`<div class="psts">${e.posters.map((p,k)=>`<button type="button" data-pst="${dk(d)}|${k}"><img src="${p[0]}" alt="${p[1]}" loading="lazy"><span>${p[1]}</span></button>`).join('')}</div>`:''}${e.blocks?e.blocks.map((b,k)=>`<div class="blk"><h3>${b.t}</h3><p>${b.sub}</p><ul class="inc">${b.items.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${k?' ghost':''}" href="${b.link}">${b.lab}</a></div>`).join(''):''}`;
   $('#go').textContent=e.lab||`Prenota ${fmt(d)}`;$('#go').href=e.link||BOOK;$('#go').style.display=e.blocks?'none':'';
   const g2=$('#go2');if(e.link2&&!e.blocks){g2.style.display='';g2.textContent=e.lab2;g2.href=e.link2}else{g2.style.display='none'}
 };
@@ -707,7 +708,7 @@ $('#dx').onclick=closeDet;window.addEventListener('hashchange',()=>{if($('#det')
 $('#fvid').onclick=()=>openFeste('festa');$('#fvid2').onclick=()=>openFeste('info');
 const openSp=k=>{const x=SPECIAL[k];if(!x||!x.vid)return;vmode='sp';$('#vtit').textContent=x.vt;$('#vbook').textContent='Prenota la serata';$('#vbook').setAttribute('href',x.link||BOOK);playIn(x.vid,x.vpo);try{window.gtag&&gtag('event','video_serata',{serata:k})}catch(_){}};
 $('#vbook').onclick=x=>{if(vmode){closeVid();return}x.preventDefault();closeVid();sel=+nextOf(mday);drawBk();location.hash='prenota'};
-const openPoster=i=>{pstMode=false;$('#mbook').textContent='Prenota';$('#mbook').setAttribute('href','#prenota');const e=EV[i];if(e&&e.vid)return openVid(i);if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
+const openPoster=i=>{if(i===2&&NCARD[2]){let dd=nextOf(2);for(let k=0;k<10&&!ev(dd);k++)dd.setDate(dd.getDate()+7);openDet(2,+dd);return}pstMode=false;$('#mbook').textContent='Prenota';$('#mbook').setAttribute('href','#prenota');const e=EV[i];if(e&&e.vid)return openVid(i);if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
 const closePst=()=>{$('#modal').classList.remove('on');document.body.classList.remove('noscroll')};
 $('#mclose').onclick=closePst;$('#mx').onclick=closePst;
 $('#modal').addEventListener('click',x=>{if(x.target.id==='modal')closePst()});
@@ -848,7 +849,7 @@ const DAYS={ // 0 = domenica
     d:'La domenica sta per cambiare: da gennaio arriva l\'apericena, dalle 18:00. Prezzo e dettagli in arrivo a breve sui nostri social. Intanto la domenica ti aspettiamo per cena con il menù alla carta.',start:null},
  1:null,
  2:{n:'martedì',t:'Arrosticini all you can eat',h:'19:00–00:00',link:'https://pnssm.pro/2kzkg90',land:'https://arrosticini.sottosopra-ristorante.com/optin-page',
-    d:'29,90 € a persona, coperto incluso.\nSi parte con bruschette miste e patatine fritte, poi arrosticini senza limiti: al 2° e 3° giro solo arrosticini, dal 4° giro in poi arrosticini e patatine.\nBevande e salse escluse. Tutto il tavolo aderisce all\'offerta (i bambini fino a 10 anni possono prendere il menù kids) e l\'offerta non vale per menù senza glutine.',
+    d:'29,90 € a persona, coperto incluso.\nSi parte con bruschette miste e patatine fritte, poi arrosticini senza limiti: al 2° e 3° giro solo arrosticini, dal 4° giro in poi arrosticini e patatine. L\'ultimo giro si ordina entro le 21:45, al massimo alle 22:00.\nBevande e salse escluse. Tutto il tavolo aderisce all\'offerta (i bambini fino a 10 anni possono prendere il menù kids) e l\'offerta non vale per menù senza glutine.',
     start:'La promo parte alle 19:30 e la cucina chiude alle 22:30.',coperto:'Sì, il martedì il coperto è incluso nei 29,90 €.',bevande:'Le bevande non sono comprese nei 29,90 €: le scegli dal menù.'},
  3:{n:'mercoledì',t:'Cotoletta Day',h:'19:00–00:00',link:'https://pnssm.pro/1znpb1a',land:'https://cotoletta.sottosopra-ristorante.com',
     d:'15 € a persona (minimo 2): Maxi Cotoletta a scelta tra classica con sale Maldon, rucola grana e pomodorini, oppure provola e speck, con una porzione abbondante di patatine e una bevanda a testa (bibita, birra media o acqua). Coperto incluso; pane e salse a parte. Solo 40 coperti, prenotazione obbligatoria.',
