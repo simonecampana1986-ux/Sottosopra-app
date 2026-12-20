@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261220194406">
+<meta name="app-ver" content="20261220194809">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -644,9 +644,9 @@ const $=s=>document.querySelector(s);
 const pic=e=>!e.img?'':e.bg?`background:url(${e.img}) center/88% no-repeat,${e.bg}`:`background-image:url(${e.img});background-position:center top;background-size:cover`;
 const today=new Date();today.setHours(0,0,0,0);
 const dk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-if(new Date()<new Date(2027,1,1))EV[4]=Object.assign({},EV[4],{t:'Cervellone · ci vediamo a febbraio',q:'Il quiz è in pausa e torna a febbraio! Il giovedì sera siamo aperti con il menù alla carta.',inc:null,link:'https://pnssm.pro/1ipqw6i'});
+if(new Date()<new Date(2027,1,1))EV[4]=Object.assign({},EV[4],{t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null,inc:null,link:'https://pnssm.pro/1ipqw6i'});
 const SPECIAL={'2026-12-26':{t:'Santo Stefano con Stefano Campisi',vid:'santostefano.mp4',vpo:'santostefano-poster.jpg',vt:'Guarda cosa succede dopocena',q:'Dinner Show durante la cena, poi dalle 23 il Big Party con il DJ set di Stefano Campisi.',img:'ss-dinner.jpg',bg:null,fit:null,posters:[['ss-dinner.jpg','Locandina Dinner Show','https://pnssm.pro/4e4faaq','Prenota Dinner Show + Big Party'],['ss-party.jpg','Locandina Big Party','https://pnssm.pro/hp36aff','Prenota solo il Big Party']],inc:null,blocks:[{t:'Dinner Show + Big Party',sub:'Cena con lo show, poi il party: il tavolo è vostro per tutta la sera',items:['Cena alla carta con Stefano Campisi: musica, risate e canzoni da cantare a squarciagola','Dalle 23 la serata continua con il Big Party, senza alzarvi dal vostro tavolo','Siete almeno in 7? Bottiglia di bollicine in omaggio per la tavolata, prenotando online (con almeno 7 presenti)','Da 5 persone in su: caparra a conferma della prenotazione, come nelle altre serate','Tavoli limitati, solo su prenotazione'],lab:'Prenota Dinner Show + Big Party',link:'https://pnssm.pro/4e4faaq'},{t:'Solo Big Party · dalle 23',sub:'Musica e DJ set con Stefano Campisi fino a tarda notte',items:['Ingresso 10 € con la prima consumazione inclusa','Siete almeno in 6 e prenotate online? Secondo drink a 5 € a persona (cocktail selezionati, primi 10 gruppi)','Nessuna caparra','Disponibilità limitata, nel rispetto della capienza del locale'],lab:'Prenota solo il Big Party',link:'https://pnssm.pro/hp36aff'}],link:'https://pnssm.pro/4e4faaq',lab:'Prenota Dinner Show + Big Party',link2:'https://pnssm.pro/hp36aff',lab2:'Solo Big Party dalle 23 · ingresso 10 €',h:'19:00 – 03:00'}};
-const CARTA4={t:'Giovedì alla carta',q:'Cena con il nostro menù alla carta: burger, carne e tutti i piatti del SottoSopra.',img:'hero.jpg',bg:null,fit:null,inc:null,link:'https://pnssm.pro/1ipqw6i'};
+const CARTA4={t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null,inc:null,link:'https://pnssm.pro/1ipqw6i'};
 const SOLD={'2026-12-31':{t:'Capodanno Sottosopra',q:'Cenone sold out, ma dopo mezzanotte porte aperte per brindare insieme: DJ set e canzoni da cantare, in una notte che finisce tardi. Ingresso libero senza prenotazione, consumazione obbligatoria, solo posti in piedi.',img:'capodanno.jpg',bg:null,fit:null,vid:null,inc:null,blocks:[],posters:[['capodanno.jpg','Locandina Capodanno Sottosopra','https://maps.google.com/?q=SottoSopra+Casatenovo','Come arrivare']],h:'Dopo mezzanotte · fino a tardi',sold:1,spc:1},'2026-12-19':{t:'Stasera dopocena: ritmo latino',q:'Dalle 22 musica reggaeton e latino americana: vieni a bere qualcosa e a ballare in piedi, senza prenotare. La cena di stasera è già al completo.',inc:null,blocks:[],sold:1},'2026-12-18':{t:'Stasera dopocena: karaoke in piedi',q:'Dalle 22 karaoke di gruppo: vieni a bere qualcosa e a cantare tutti insieme, senza prenotare. La cena di stasera è già al completo.',inc:null,blocks:[],sold:1}};
 const DAYX={'2026-12-19':{t:'Si accende il ritmo latino',q:'Serata latina: reggaeton e atmosfera caliente, con un ballerino e insegnante di ballo latino che coinvolge tutta la sala.',link:'https://pnssm.pro/uzw1t3w'},'2027-01-16':{t:'Dania – Dinner Show & DJ Set',q:'Cena alla carta con lo show dal vivo della cantante Dania, poi DJ set: si canta, si balla e ci si sente protagonisti della serata.',link:'https://pnssm.pro/1ipqw6i'}};
 const CLOSED=[['2026-12-24','2026-12-25'],['2027-01-01','2027-01-14']];
@@ -663,23 +663,26 @@ const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate(
 
 $('#open').textContent=ev(today)?'Stasera aperto':'Oggi chiuso';
 const nx=(()=>{let d=new Date(today);while(!ev(d))d.setDate(d.getDate()+1);return d})();
-const ne0=ev(nx);const ne=(nx.getDay()===4&&new Date()<new Date(2027,1,1))?Object.assign({},ne0,{t:'Giovedì alla carta',q:'Cena con il nostro menù alla carta: burger, carne e tutti i piatti del SottoSopra.',img:'hero.jpg',bg:null,fit:null}):ne0;
+const ne0=ev(nx);const ne=(nx.getDay()===4&&new Date()<new Date(2027,1,1))?Object.assign({},ne0,{t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null}):ne0;
 $('#tonight').innerHTML=`<div class="pic" style="${pic(ne)}"></div><div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p>${vb(ne,nx.getDay(),dk(nx))}${db(nx)}</div>${ne.sold?`<a class="btn" href="https://maps.google.com/?q=SottoSopra+Casatenovo">Come arrivare</a><button type="button" class="lnk" data-book="${+nx+864e5}">Prenota la cena per un'altra sera</button>`:ne.link&&!ne.blocks?`<a class="btn" href="${ne.link}">${+nx===+today?'Prenota per stasera':'Prenota '+DN[nx.getDay()].toLowerCase()}</a><button type="button" class="lnk" data-book="${+nx}">Dettagli e altre date</button>`:`<button class="btn" data-book="${+nx}">Scegli e prenota</button>`}`;
 
 $('#rail').innerHTML=[2,3,4,5,6,0].map(i=>{const e=EV[i];return `<button class="ev" data-poster="${i}"><div class="art" style="${pic(e)}">${e.p?`<span class="pr">${e.p}</span>`:''}</div><div class="t"><b>${e.t}</b><span>${DN[i]}</span></div></button>`}).join('');
 
+const days=[];{let d=new Date(today);while(days.length<14){if(ev(d))days.push(new Date(d));d.setDate(d.getDate()+1)}}
 $('#week').innerHTML=[2,3,4,5,6,0,1].map(i=>{
   const e=EV[i];
   if(!e)return `<div class="day closed"><div class="pic">Lun</div><div><small>Lunedì</small><h3>Chiuso</h3><p>Ci vediamo martedì.</p></div></div>`;
-  const d=nextOf(i);
+  const d0=nextOf(i);let d=new Date(d0);for(let k=0;k<12&&(!ev(d)||SOLD[dk(d)]);k++)d.setDate(d.getDate()+7);
+  const gap=+d!==+d0;const inDays=days.some(z=>+z===+d);
+  const MMf=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  const bk=(gap?`<p style="margin:6px 0 8px;color:var(--gold);font-weight:700">Per le feste siamo chiusi: ci rivediamo ${DN[d.getDay()].toLowerCase()} ${d.getDate()} ${MMf[d.getMonth()]}!</p>`:'')+(inDays?`<button class="mini" data-book="${+d}">Prenota ${d.getDate()} ${MN[d.getMonth()]}</button>`:'');
   if(i===2&&NCARD[2]){const n=NCARD[2];let dd=new Date(d);for(let k=0;k<10&&!ev(dd);k++)dd.setDate(dd.getDate()+7);
     return `<div class="ncard"><img src="${n.img}" alt="${e.t}" loading="lazy"><div class="cb"><h3>${n.title}</h3><div class="dt">📅 ${fmt(dd)} · ${n.when}${e.p?` · <b>${e.p}</b>`:''}</div><p>${n.short}</p><div class="ft"><a class="btn" href="${e.link}">Prenota</a><button type="button" class="more" data-det="2" data-dd="${+dd}">Vedi dettagli →</button></div></div></div>`}
-  return `<div class="day"><button class="pic" style="${pic(e)}" data-poster="${i}" aria-label="Locandina ${e.t}">${e.img?'':DN[i].slice(0,3)}</button><div><small>${DN[i]} · ${e.h}</small><h3>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h3><p>${e.q}</p>${vb(e,i)}<button class="mini" data-book="${+d}">Prenota ${d.getDate()} ${MN[d.getMonth()]}</button>${e.land?` <a class="mini" style="border-color:var(--line);text-decoration:none" href="${e.land}">Dettagli</a>`:''}</div></div>`;
+  return `<div class="day"><button class="pic" style="${pic(e)}" data-poster="${i}" aria-label="Locandina ${e.t}">${e.img?'':DN[i].slice(0,3)}</button><div><small>${DN[i]} · ${e.h}</small><h3>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h3><p>${e.q}</p>${vb(e,i)}${bk}${e.land?` <a class="mini" style="border-color:var(--line);text-decoration:none" href="${e.land}">Dettagli</a>`:''}</div></div>`;
 }).join('');
 
 $('#hrs').innerHTML=[2,3,4,5,6,0,1].map(i=>`<div class="${i===today.getDay()?'td':''}"><span>${DN[i]}</span><span>${EV[i]?EV[i].h:'Chiuso'}</span></div>`).join('');
 
-const days=[];{let d=new Date(today);while(days.length<14){if(ev(d))days.push(new Date(d));d.setDate(d.getDate()+1)}}
 let sel=+days[0];
 const drawBk=()=>{
   $('#dates').innerHTML=days.map(d=>`<button type="button" aria-pressed="${+d===sel}" data-d="${+d}">${DN[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${MN[d.getMonth()]}</button>`).join('');
