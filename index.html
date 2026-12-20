@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261220202922">
+<meta name="app-ver" content="20261220204506">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -330,10 +330,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ph h1{font-size:clamp(32px,8vw,44px)}
 .ph p{color:var(--mut);margin:8px 0 0}
 .mfull{display:block;margin:4px 0 8px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#1d1214;text-decoration:none;color:inherit;box-shadow:0 0 24px rgba(224,20,20,.25)}
+.mfull{position:relative}
+.mfull .mcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mcar::-webkit-scrollbar{display:none}
+.mcar img{flex:0 0 100%;scroll-snap-align:start}
+.mfull .mwrap{position:relative;display:block}
+.mfull .mdots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none;}
+.mdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5)}
+.mdots i.on{background:#fff}
 .mfull img{display:block;width:100%;aspect-ratio:1.8;object-fit:cover}
 .mfull div{padding:14px 16px 16px}
 .mfull b{display:block;font-family:Fraunces,serif;font-weight:900;font-size:24px}
-.mfull span{display:block;margin-top:6px;color:var(--mut);font-size:15px;line-height:1.4}
+.mfull div span{display:block;margin-top:6px;color:var(--mut);font-size:15px;line-height:1.4}
 .mfull em{display:inline-block;margin-top:12px;font-style:normal;font-weight:700;background:var(--red);color:#fff;padding:11px 18px;border-radius:999px}
 .ncard{margin:16px 0;background:#1d1214;border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .ncard img{display:block;width:100%;aspect-ratio:1.38;object-fit:cover}
@@ -405,7 +413,7 @@ body.noscroll{overflow:hidden}
 </style>
 <main id="menu" class="view">
   <div class="ph"><h1>Il menù</h1><p>I piatti delle serate a tema e il menù completo. Si mangia bene anche dall'altra parte.</p></div>
-  <a class="mfull" href="https://forketqr.com/sottosopracasatenovo/menu-nuovo-cena"><img src="menu-griglia.jpg" alt="Piatti di tagliata e diaframma con patate Twister" loading="lazy"><div><b>Sfoglia il menù completo</b><span>Burger, griglia, piatti vegetariani, menù kids, dolci e drink, con prezzi e allergeni</span><em>Apri il menù →</em></div></a>
+  <a class="mfull" href="https://forketqr.com/sottosopracasatenovo/menu-nuovo-cena"><span class="mwrap"><span class="mcar" id="mcar"><img src="menu-griglia.jpg" alt="Tagliata e diaframma con patate Twister" loading="lazy"><img src="menu-burger.jpg" alt="Burger con pane nero e patatine" loading="lazy"><img src="menu-taglieri.jpg" alt="Taglieri di fritti da condividere" loading="lazy"><img src="menu-burger-bacon.jpg" alt="Burger con bacon e formaggio" loading="lazy"></span><span class="mdots" id="mdots"><i></i><i></i><i></i><i></i></span></span><div><b>Sfoglia il menù completo</b><span>Burger, griglia, piatti vegetariani, menù kids, dolci e drink, con prezzi e allergeni</span><em>Apri il menù →</em></div></a>
   <p class="note" style="margin-top:6px">Coperto 2,50 € a persona (incluso il martedì, il mercoledì, il giovedì e nei menù festa).</p>
   <h2 class="h2s">Le promo delle serate</h2>
   <div class="mhead"><h2>Martedì · Arrosticini</h2><span>29,90 €</span></div>
@@ -779,6 +787,8 @@ const route=()=>{
   try{const c=document.getElementById('cb');c&&c.classList.remove('on')}catch(_){}
 };
 window.addEventListener('hashchange',route);route();
+{const c=document.getElementById('mcar'),d=document.querySelectorAll('#mdots i');if(c&&d.length){const up=()=>{const k=Math.round(c.scrollLeft/c.clientWidth);d.forEach((x,j)=>x.classList.toggle('on',j===k))};c.addEventListener('scroll',up,{passive:true});up()}}
+
 
 document.addEventListener('click',x=>{
   const t=x.target.closest('[data-det],[data-pst],[data-svid],[data-vid],[data-book],[data-d],[data-poster]');if(!t)return;
