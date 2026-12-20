@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261220211147">
+<meta name="app-ver" content="20261220211530">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -299,7 +299,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="sec"><h2>Esplora il Sottosopra</h2></div>
   <div class="quick">
     <a href="#menu">Menù<span>Piatti e serate a tema</span></a>
-    <a href="#card">SottoSopra Card<span>Iscriviti alla fidelity</span></a>
+    <a href="#card">Mappa dell’Avventuriero<span>Iscriviti alla fidelity</span></a>
     <a href="#altro">Orari e contatti<span>Casatenovo (LC)</span></a>
     <a href="#feste">Feste e gruppi<span>Da 10 persone, da 35 €</span></a>
   </div>
@@ -532,11 +532,11 @@ body.noscroll{overflow:hidden}
 .perks span{display:block;color:var(--mut);font-size:14px}
 </style>
 <main id="card" class="view">
-  <div class="ph"><h1>SottoSopra Card</h1><p>La VIP Card dell'Hellfire Club: ogni cena vale punti e i punti diventano premi.</p></div>
-  <div class="fcard"><img src="logo.png" alt=""><b>Card</b></div>
+  <div class="ph"><h1>Mappa dell’Avventuriero</h1><p>La nostra fidelity card: ogni cena vale punti e i punti diventano premi.</p></div>
+  <div class="fcard"><img src="logo.png" alt=""><b>Mappa dell’Avventuriero</b></div>
   <div class="perks">
     <div><b>Gratis e virtuale</b><span>Ti iscrivi in un minuto e ricevi subito 5 punti di benvenuto</span></div>
-    <div><b>1 punto ogni 10 € spesi</b><span>Mostra la card prima di pagare</span></div>
+    <div><b>1 punto ogni 10 € spesi</b><span>Mostrala prima di pagare</span></div>
     <div><b>Premi</b><span>15 punti braccialetto · 20 punti T-shirt · 30 punti 15 € · 40 punti 20 € · 60 punti 25 € · 70 punti 30 €</span></div>
     <div><b>Saldo via email</b><span>Ti arriva a ogni aggiornamento dei punti</span></div>
   </div>
@@ -560,7 +560,7 @@ body.noscroll{overflow:hidden}
 <main id="altro" class="view">
   <div class="ph"><h1>Altro</h1><p>Contatti, orari, social e lavoro. Per trovarci non serve il walkie-talkie.</p></div>
   <div class="list">
-    <a href="#card"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg><span>SottoSopra Card<small>La fidelity: punti e premi</small></span></a>
+    <a href="#card"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg><span>Mappa dell’Avventuriero<small>La fidelity: punti e premi</small></span></a>
     <a href="https://wa.me/393342005218"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg><span>WhatsApp<small>+39 334 200 5218</small></span></a>
     <a href="tel:+393312591937"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Chiama<small>+39 331 259 1937</small></span></a>
     <a href="https://maps.google.com/?q=SottoSopra+Casatenovo"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Dove siamo<small>Piazza della Repubblica, Casatenovo (LC)</small></span></a>
@@ -915,7 +915,7 @@ const INFO={
   antipasti:'Per iniziare: Selezione da Hawkins, tagliere di salumi e formaggi con miele e cipolle caramellate per 2 persone (18 €), e le tartare di manzo, Segnale Puro con olio, sale e limone (13 €) e Origine del Segnale con capperi, senape, Worcestershire e tuorlo (15 €). Da condividere ci sono anche i fritti, come il Gustoso Incrocio (15,50 €).',
   glutine:'Per chi è celiaco possiamo preparare tutti gli hamburger con il pane senza glutine (+2 €) oppure servire la carne senza pane, e c\'è la birra Vetra senza glutine. Non possiamo però garantire al 100% l\'assenza di contaminazione: avvisa sempre lo staff prima di venire.',
 };
-const CARD='La SottoSopra VIP Card (l\'Hellfire Club) è gratuita e virtuale: ti iscrivi in un minuto e ricevi subito 5 punti di benvenuto. Guadagni 1 punto ogni 10 € spesi, mostrando la card prima di pagare.\nPremi: 15 punti = braccialetto (5 €), 20 = T-shirt (10 €), 30 = 15 €, 40 = 20 €, 60 = 25 €, 70 = 30 €. Il saldo ti arriva via email.';
+const CARD='La Mappa dell’Avventuriero, la nostra fidelity card, è gratuita e virtuale: ti iscrivi in un minuto e ricevi subito 5 punti di benvenuto. Guadagni 1 punto ogni 10 € spesi, mostrando la card prima di pagare.\nPremi: 15 punti = braccialetto (5 €), 20 = T-shirt (10 €), 30 = 15 €, 40 = 20 €, 60 = 25 €, 70 = 30 €. Il saldo ti arriva via email.';
 const FESTE={
  tipi:'compleanni, lauree, addii al celibato e al nubilato, feste tra amici e cene di gruppo', min:10,
  cocktail:'Spritz, Americano, Negroni, Gin Tonic, Vodka Lemon, Rum Cola, Moscow Mule',
@@ -1066,7 +1066,7 @@ topic('halal',7,['halal','kosher','casher'],()=>({body:'No, la nostra carne non 
 topic('esterno',7,['portare il mio','portare il nostro','portare da bere','portare vino','portare una bottiglia','stappo','cibo da fuori','dall esterno','da fuori'],()=>({body:'Non si possono portare bevande né cibo dall\'esterno. L\'unica eccezione è la torta per le feste, con il servizio taglio torta (2,50 € a persona, offerto con il Menu Festa Premium).',q:'Stai organizzando una festa?',yes:'feste',chips:['Sì, una festa','No, solo una cena']}));
 topic('aperitivo',6,['aperitiv','happy hour','spritz prima di cena'],()=>({body:'In settimana apriamo alle 19:00, quindi niente aperitivo classico. Da gennaio però arriva l\'apericena della domenica, dalle 18:00: dettagli a breve sui nostri social.',q:'Intanto vuoi sapere cosa c\'è stasera?',yes:'stasera',chips:['Sì, cosa c\'è stasera?','Le serate della settimana']}));
 topic('fattura',7,['fattura','fatture','partita iva','intestata','ricevuta per l azienda'],()=>({body:'Sì, facciamo la fattura, ma solo in caso di conto unico per tutto il tavolo. Se ti serve, dillo quando prenoti o allo staff prima del conto.',q:'Stai organizzando una cena aziendale?',yes:'feste',chips:['Sì, una cena aziendale','No, grazie']}));
-topic('sconti',7,['sconto','sconti','studenti','promozion','offerte','codice sconto','convenzion'],()=>({body:'Non facciamo sconti fissi: la convenienza sono le promo della settimana (martedì arrosticini all you can eat a 29,90 €, mercoledì Cotoletta Day a 15 €, giovedì menù Cervellone a 20 €) e, per i gruppi da 10 persone, i menù festa da 35 e 45 €. E con la SottoSopra Card ogni cena ti fa guadagnare punti e premi.',q:'Quale ti interessa di più?',chips:['Martedì','Mercoledì','Giovedì','Organizzo una festa','SottoSopra Card']}));
+topic('sconti',7,['sconto','sconti','studenti','promozion','offerte','codice sconto','convenzion'],()=>({body:'Non facciamo sconti fissi: la convenienza sono le promo della settimana (martedì arrosticini all you can eat a 29,90 €, mercoledì Cotoletta Day a 15 €, giovedì menù Cervellone a 20 €) e, per i gruppi da 10 persone, i menù festa da 35 e 45 €. E con la Mappa dell’Avventuriero ogni cena ti fa guadagnare punti e premi.',q:'Quale ti interessa di più?',chips:['Martedì','Mercoledì','Giovedì','Organizzo una festa','Mappa dell’Avventuriero']}));
 topic('salaprivata',7,['sala privata','area riservata','saletta','privee','prive','zona riservata','tutto il locale','in esclusiva','affittare il locale'],()=>({body:'Non abbiamo una sala privata: la festa si fa in sala, nel pieno dell\'atmosfera della serata.',q:'Per quante persone è la festa?',chips:['Meno di 10','Da 10 a 20','Da 20 a 30','Più di 30'],setFlow:2,topic:'feste'}),{brk:1});
 topic('addobbi',7,['addobb','decoraz','palloncin','festoni','coriandol','centrotavola','striscione','allestiment'],()=>({body:'Certo, puoi portare le tue decorazioni! Le regole sono poche: gli addobbi vanno appoggiati sul tavolo o a terra con i pesi, niente scotch o altro sulle pareti, e i coriandoli sono vietati.',q:'Per quante persone è la festa?',chips:['Meno di 10','Da 10 a 20','Da 20 a 30','Più di 30'],setFlow:2,topic:'feste'}),{brk:1});
 topic('dedica',7,['dedica','canzone per la torta','canzone speciale','monitor','sorpresa per','musica per la festa','karaoke per la festa','microfono'],()=>({body:'Sì! Per la tua festa puoi chiederci una canzone speciale per il momento della torta e una dedica da far comparire sui nostri monitor. Scrivilo nelle note quando prenoti o allo staff su WhatsApp.',q:'Per quante persone è la festa?',chips:['Meno di 10','Da 10 a 20','Da 20 a 30','Più di 30'],setFlow:2,topic:'feste'}),{brk:1});
@@ -1098,7 +1098,7 @@ topic('prenota',3,['prenot','tavolo','posto','riserv','venire','veniamo','vorrei
   let body=`${e.cs?(i===today()?'Stasera':cap(e.n))+' si cena alla carta':(i===today()?'Stasera':cap(e.n))+' c\'è '+e.t}. Prenoti in pochi secondi e la conferma arriva su WhatsApp.`;
   if(e.caparra&&(ctx.people||0)>=5)body+=`\nVisto che siete in ${ctx.people}, ${INFO.caparraTesto}`;
   return{body,a:[A(b.label,b.link),A('Scegli un altro giorno','#prenota',1)],q:'Ti apro la prenotazione?',book:b,chips:['Sì, prenota','Un altro giorno','Organizzo una festa']}});
-topic('card',3,['card','fidelity','punti','tessera','fedelta','hellfire','vip','premi','maglietta','t shirt','braccialetto'],()=>({body:CARD,a:[A('Iscriviti gratis',L.cardIscrizione),A('Regolamento',L.card,1)],q:'Vuoi che intanto ti apra la prenotazione per la prossima serata?',yes:'prenota',chips:['Sì, prenota','Cosa c\'è stasera?']}));
+topic('card',3,['card','mappa dell','avventuriero','fidelity','punti','tessera','fedelta','hellfire','vip','premi','maglietta','t shirt','braccialetto'],()=>({body:CARD,a:[A('Iscriviti gratis',L.cardIscrizione),A('Regolamento',L.card,1)],q:'Vuoi che intanto ti apra la prenotazione per la prossima serata?',yes:'prenota',chips:['Sì, prenota','Cosa c\'è stasera?']}));
 topic('dove',3,['dove','indirizzo','come arrivo','arrivare','posizione','mappa'],()=>({body:`Siamo in ${L.indirizzo}, in Brianza. Per parcheggiare c\'è il parcheggio grande della piazza, proprio davanti al locale.`,a:[A('Apri in Maps',L.maps)],q:'Vuoi che ti tenga un tavolo?',yes:'prenota',chips:['Sì, prenota','Altri parcheggi?']}));
 topic('parcheggio',8,['parchegg','parcheggiare',' auto ','macchina','posteggi'],()=>({body:INFO.parcheggio,a:[A('Parcheggio Piazza della Repubblica',L.parkPiazza),A('Parcheggio Istituto Fumagalli',L.parkFumagalli,1)],q:'Vuoi che intanto ti tenga un tavolo?',yes:'prenota',chips:['Sì, prenota','Cosa c\'è stasera?']}));
 topic('animali',8,['cane','cani','animal','gatto'],()=>INFO.animali?{body:INFO.animali,q:'Per quale sera vorresti venire?',chips:['Stasera','Sabato','Domenica']}:unknown('sugli animali'));
@@ -1139,7 +1139,7 @@ topic('ss-party',9,['solo il big party','big party','solo dopo cena','solo per b
 topic('sabati',10,['eventi in programma','prossimi sabati','sabati in programma','programma del sabato','un altro sabato','quali sabati'],()=>/un altro sabato/.test(ctx.last||'')?{body:'Certo!',q:'Scrivimi la data (per esempio «sabato 26 dicembre») o tocca uno dei sabati qui sotto: quale ti interessa?',chips:['Eventi in programma',...satChips()]}:satList());
 topic('gamenight',6,['game night','giochi da tavolo','apericena','aperitivo della domenica'],()=>{ctx.day=0;return{body:DAYS[0].d,a:[A('Seguici su Instagram',L.ig,1)],q:'Vuoi intanto prenotare per un\'altra serata della settimana?',chips:['Le serate della settimana','Prenota un tavolo']}});
 topic('ciao',1,['ciao','buongiorno','buonasera','salve','hey','ehi'],()=>({body:'Ciao, benvenuto al SottoSopra!',q:'Posso dirti cosa c\'è stasera, aiutarti a prenotare o a organizzare una festa: come posso aiutarti?',chips:DEF}));
-topic('grazie',1,['grazie','gentilissim','perfetto grazie','ok grazie'],()=>({body:pick(['Figurati, è un piacere!','Di niente, è il mio lavoro (e mi diverto pure)!','Figurati! Qui al SottoSopra siamo fatti così.']),q:'Posso aiutarti in qualche altro modo?',chips:['Cosa c\'è stasera?','Organizzo una festa','SottoSopra Card','No, a posto così']}));
+topic('grazie',1,['grazie','gentilissim','perfetto grazie','ok grazie'],()=>({body:pick(['Figurati, è un piacere!','Di niente, è il mio lavoro (e mi diverto pure)!','Figurati! Qui al SottoSopra siamo fatti così.']),q:'Posso aiutarti in qualche altro modo?',chips:['Cosa c\'è stasera?','Organizzo una festa','Mappa dell’Avventuriero','No, a posto così']}));
 
 /* mappature semplici per le parole del giorno */
 const DAYKEY={arrosticin:2,ayce:2,'all you can eat':2,bruschett:2,giro:2,giri:2,cotolett:3,maxi:3,cervellone:4,quiz:4,karaoke:5,kanta:5,cantare:5,'game night':0,giochi:0,dj:6,'cena cantata':6};
@@ -1175,7 +1175,7 @@ function festeStep(txt,n){
 }
 
 /* ---------- motore ---------- */
-const DEF=['Cosa c\'è stasera?','Organizzo una festa','Prenota un tavolo','Le serate della settimana','SottoSopra Card','Orari'];
+const DEF=['Cosa c\'è stasera?','Organizzo una festa','Prenota un tavolo','Le serate della settimana','Mappa dell’Avventuriero','Orari'];
 let lastYes=null,lastBook=null;
 const YES=/^(si|ok|okay|certo|va bene|perfetto|dai|volentieri|yes|esatto|sicuro|si grazie|si dai|sì)\b/;
 const NO=/^(no|nessuno|niente|non ora|a posto|tutto ok|tutto a posto)\b/;
@@ -1186,7 +1186,7 @@ function route(q){
   // risposte sì / no
   if(YES.test(n)&&words<=5){
     if(lastBook&&!/festa|feste/.test(n)){const b=lastBook;lastBook=null;lastYes=null;
-      return{body:pick([`Perfetto! Tocca il bottone qui sotto per completare la prenotazione (${b.n}): pochi secondi e ti arriva la conferma su WhatsApp.`,`Grande! Il tavolo è a un tocco di distanza: premi qui sotto, completi in pochi secondi e la conferma ti arriva su WhatsApp (${b.n}).`]),a:[A(b.label,b.link)],q:'Con questa cena puoi accumulare punti sulla SottoSopra Card: ce l\'hai già?',chips:['Come funziona la Card?','Ce l\'ho già']}}
+      return{body:pick([`Perfetto! Tocca il bottone qui sotto per completare la prenotazione (${b.n}): pochi secondi e ti arriva la conferma su WhatsApp.`,`Grande! Il tavolo è a un tocco di distanza: premi qui sotto, completi in pochi secondi e la conferma ti arriva su WhatsApp (${b.n}).`]),a:[A(b.label,b.link)],q:'Con questa cena puoi accumulare punti sulla Mappa dell’Avventuriero: ce l\'hai già?',chips:['Come funziona la Mappa dell’Avventuriero?','Ce l\'ho già']}}
     if(lastYes){const y=lastYes;lastYes=null;
       if(y==='#lavora'){location.hash='lavora';document.querySelector('#cb').classList.remove('on');return{body:'Ti ho aperto il modulo.',q:'Posso aiutarti in qualche altro modo?',chips:DEF}}
       if(y.startsWith('day:')){ctx.day=+y.slice(4);return T.find(x=>x.id==='giorno').f()}
@@ -1214,7 +1214,7 @@ function route(q){
     if(ctx.people&&words<=4&&(ctx.date||ctx.day!=null))return T.find(x=>x.id==='giorno').f();
     if(ctx.people&&words<=4)return{body:`Perfetto, ${ctx.people} persone.`+((ctx.people>=10)?' Con un gruppo così vi consiglio uno dei nostri menù festa.':''),q:ctx.people>=10?'Vuoi vedere le due formule?':'Per quale sera?',yes:ctx.people>=10?'feste-formule':null,chips:ctx.people>=10?['Sì, fammi vedere','No, prenoto alla carta']:['Stasera','Venerdì','Sabato','Domenica']};
     if(d!==null)return T.find(x=>x.id==='giorno').f();
-    return{body:pick(['Mmh, questa mi è sfuggita e non voglio risponderti a caso.','Non sono sicuro di aver capito bene, e piuttosto che inventare preferisco chiederti.']),a:[A('Chiedi allo staff su WhatsApp',L.wa,1)],q:'Mi dici in altre parole cosa ti serve? Posso aiutarti con serate, prenotazioni, menù, feste o la Card.',chips:DEF}}
+    return{body:pick(['Mmh, questa mi è sfuggita e non voglio risponderti a caso.','Non sono sicuro di aver capito bene, e piuttosto che inventare preferisco chiederti.']),a:[A('Chiedi allo staff su WhatsApp',L.wa,1)],q:'Mi dici in altre parole cosa ti serve? Posso aiutarti con serate, prenotazioni, menù, feste o la Mappa dell’Avventuriero.',chips:DEF}}
   // fino a due argomenti nella stessa domanda
   const main=hits[0].tp;
   if(ctx.date&&closedOn(ctx.date)&&['orari','giorno','stasera','prenota','inizio','incluso'].includes(main.id)){const c=closedOn(ctx.date);return{body:`Quel giorno ${c[2]}.`,q:'Vuoi informazioni su un\'altra data?',chips:['Le serate della settimana','Eventi in programma']}}
@@ -1252,7 +1252,7 @@ const reply=r=>{
 const ask=q=>{if(!q.trim())return;add(q,'u');let r;try{r=route(q)}catch(e){flow=null;r={body:'Scusa, qui mi sono inceppato un attimo.',a:[A('Scrivi allo staff su WhatsApp',L.wa,1)],q:'Puoi riprovare con altre parole? Posso aiutarti con serate, prenotazioni, menù o feste.',chips:DEF}}reply(r);
   try{window.fbq&&fbq('trackCustom','DomandaAssistente')}catch(e){}try{window.gtag&&gtag('event','domanda_assistente')}catch(e){}};
 const greet=()=>{ctx.day=null;lastBook=null;lastYes=null;
-  return{body:'Ciao, benvenuto al SottoSopra! Sono l\'assistente virtuale del locale.',q:'In cosa posso aiutarti?',chips:['Cosa c\'è stasera?','Prenota un tavolo','Organizzo una festa','Il menù','SottoSopra Card','Orari e dove siamo']}};
+  return{body:'Ciao, benvenuto al SottoSopra! Sono l\'assistente virtuale del locale.',q:'In cosa posso aiutarti?',chips:['Cosa c\'è stasera?','Prenota un tavolo','Organizzo una festa','Il menù','Mappa dell’Avventuriero','Orari e dove siamo']}};
 let started=false;
 const open=()=>{$c('#cb').classList.add('on');$c('#cb-tip').classList.remove('on');if(!started){started=true;reply(greet())}};
 $c('#cb-open').onclick=open;$c('#cb-tip').onclick=ev=>{if(ev.target.closest('.tx')){$c('#cb-tip').classList.remove('on');try{sessionStorage.setItem('ss_tip_x','1')}catch(_){}return}open()};
