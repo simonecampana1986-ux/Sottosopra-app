@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261220194809">
+<meta name="app-ver" content="20261220201943">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -102,6 +102,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ev .t{padding:10px 12px 12px}
 .ev b{display:block;font-size:15px;line-height:1.25}
 .ev span{font-size:13px;color:var(--mut)}
+.ev .vd{display:block;margin-top:8px;font-style:normal;font-weight:700;font-size:14px;color:#ff8a7a;text-decoration:underline}
+#vmodal{z-index:80}
 .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .quick a{min-height:84px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:14px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
 .quick a span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
@@ -652,11 +654,13 @@ const DAYX={'2026-12-19':{t:'Si accende il ritmo latino',q:'Serata latina: regga
 const CLOSED=[['2026-12-24','2026-12-25'],['2027-01-01','2027-01-14']];
 const ev=d=>{const k=dk(d);if(CLOSED.some(c=>k>=c[0]&&k<=c[1]))return null;const so=SOLD[k]||DAYX[k];if(so)return Object.assign({},EV[d.getDay()],so);let b=EV[d.getDay()];const x=SPECIAL[dk(d)];if(d.getDay()===4&&dk(d)<'2027-02-01')b=Object.assign({},b,CARTA4);return x&&b?Object.assign({},b,x,{vid:x.vid||null}):b};
 const NCARD={2:{img:'arrosticini-card.jpg',title:'Martedì · Arrosticini',when:'dalle 19:30',short:'Arrosticini senza limiti, con bruschette e patatine: la serata che ha conquistato la Brianza. Coperto incluso, si prenota il tavolo.',name:'Arrosticini all you can eat',pills:['Ogni martedì','Promo dalle 19:30'],long:'Quelli che hanno conquistato la Brianza. Si parte con bruschette e patatine, poi arrosticini senza limiti finché ne avete voglia.'}};
-const openDet=(i,dd)=>{const n=NCARD[i],e=EV[i];if(!n||!e)return;const d=new Date(dd);
-  $('#detIn').innerHTML=`<div class="dh"><img src="${n.img}" alt="${n.name}"></div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>COSA COMPRENDE</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`:''}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}</div><div class="cta"><a class="btn" href="${e.link}">Prenota ${fmt(d).toLowerCase()}</a></div>`;
+const nextOpenD=i=>{let d=nextOf(i);for(let k=0;k<12&&(!ev(d)||SOLD[dk(d)]);k++)d.setDate(d.getDate()+7);return d};
+const openDet=(i,dd)=>{const d=new Date(dd),e0=ev(d)||EV[i];if(!e0)return;const n=NCARD[i]||{img:e0.img,name:e0.t,pills:[DN[i]+' · '+e0.h],long:e0.q};const e=Object.assign({},EV[i],e0);
+  const himg=e.fit==='contain'?`<div style="aspect-ratio:1.2;${pic(e)}"></div>`:`<img src="${n.img}" alt="${n.name}">`;
+  $('#detIn').innerHTML=`<div class="dh">${himg}</div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>${e.p?'COSA COMPRENDE':'DA SAPERE'}</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.blocks&&e.blocks.length?e.blocks.map(b=>`<h4>${b.t.toUpperCase()}</h4><ul>${b.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''):''}${vb(e,i,dk(d))}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}</div><div class="cta"><a class="btn" href="${e.link||BOOK}">Prenota ${fmt(d).toLowerCase()}</a></div>`;
   $('#det').classList.add('on');$('#det').scrollTop=0;document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{window.gtag&&gtag('event','dettagli_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
 const closeDet=()=>{$('#det').classList.remove('on');document.body.classList.remove('noscroll')};
-const db=(d)=>d&&d.getDay()===2&&NCARD[2]?`<button type="button" class="vbtn" data-det="2" data-dd="${+d}"><i>›</i>Vedi dettagli</button>`:'';
+const db=(d)=>d&&EV[d.getDay()]?`<button type="button" class="vbtn" data-det="2" data-dd="${+d}"><i>›</i>Vedi dettagli</button>`:'';
 const vb=(e,i,k)=>e&&e.vid&&k&&SPECIAL[k]&&SPECIAL[k].vid===e.vid?`<button type="button" class="vbtn" data-svid="${k}"><i>▶</i>${e.vt}</button>`:e&&e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`+(e.vid2?`<button type="button" class="vbtn" data-vid="${i}" data-v2="1"><i>▶</i>${e.vt2}</button>`:''):'';
 const fmt=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
 const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate()+1);return d};
@@ -666,7 +670,7 @@ const nx=(()=>{let d=new Date(today);while(!ev(d))d.setDate(d.getDate()+1);retur
 const ne0=ev(nx);const ne=(nx.getDay()===4&&new Date()<new Date(2027,1,1))?Object.assign({},ne0,{t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null}):ne0;
 $('#tonight').innerHTML=`<div class="pic" style="${pic(ne)}"></div><div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p>${vb(ne,nx.getDay(),dk(nx))}${db(nx)}</div>${ne.sold?`<a class="btn" href="https://maps.google.com/?q=SottoSopra+Casatenovo">Come arrivare</a><button type="button" class="lnk" data-book="${+nx+864e5}">Prenota la cena per un'altra sera</button>`:ne.link&&!ne.blocks?`<a class="btn" href="${ne.link}">${+nx===+today?'Prenota per stasera':'Prenota '+DN[nx.getDay()].toLowerCase()}</a><button type="button" class="lnk" data-book="${+nx}">Dettagli e altre date</button>`:`<button class="btn" data-book="${+nx}">Scegli e prenota</button>`}`;
 
-$('#rail').innerHTML=[2,3,4,5,6,0].map(i=>{const e=EV[i];return `<button class="ev" data-poster="${i}"><div class="art" style="${pic(e)}">${e.p?`<span class="pr">${e.p}</span>`:''}</div><div class="t"><b>${e.t}</b><span>${DN[i]}</span></div></button>`}).join('');
+$('#rail').innerHTML=[2,3,4,5,6,0].map(i=>{const e=EV[i];const dd=nextOpenD(i);return `<button class="ev" data-det="${i}" data-dd="${+dd}"><div class="art" style="${pic(e)}">${e.p?`<span class="pr">${e.p}</span>`:''}</div><div class="t"><b>${e.t}</b><span>${DN[i]}</span><em class="vd">Vedi dettagli →</em></div></button>`}).join('');
 
 const days=[];{let d=new Date(today);while(days.length<14){if(ev(d))days.push(new Date(d));d.setDate(d.getDate()+1)}}
 $('#week').innerHTML=[2,3,4,5,6,0,1].map(i=>{
