@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261219160913">
+<meta name="app-ver" content="20261220193556">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -327,6 +327,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ph{padding:24px 0 8px}
 .ph h1{font-size:clamp(32px,8vw,44px)}
 .ph p{color:var(--mut);margin:8px 0 0}
+.ncard{margin:16px 0;background:#1d1214;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.ncard img{display:block;width:100%;aspect-ratio:1.38;object-fit:cover}
+.ncard .cb{padding:14px 16px 16px}
+.ncard h3{margin:0;font-family:Fraunces,serif;font-weight:900;font-size:24px;line-height:1.1}
+.ncard .dt{margin-top:8px;font-size:15px;color:#ffc9bd;font-weight:600}
+.ncard .dt b{color:var(--gold)}
+.ncard p{margin:8px 0 0;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.ncard .ft .btn{margin:0;width:auto;padding:11px 20px}
+.ncard .more{background:none;border:0;color:#ff8a7a;font:700 15px/1 inherit;text-decoration:underline;cursor:pointer;padding:10px 0}
+#det{position:fixed;inset:0;z-index:70;background:#120a0b;overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+#det.on{display:block}
+#det .dh{position:relative}
+#det .dh img{display:block;width:100%;aspect-ratio:1.2;object-fit:cover}
+#det .dx{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:26px;line-height:44px;cursor:pointer;z-index:2}
+#det .db{padding:16px 18px 120px;max-width:560px;margin:0 auto}
+#det h2{margin:0;font-family:Fraunces,serif;font-weight:900;font-size:30px;line-height:1.05}
+#det .pill{display:inline-block;margin:10px 6px 0 0;background:#2a1517;border:1px solid #4a2426;border-radius:999px;padding:6px 12px;font-size:14px;color:#ffc9bd}
+#det .db>p{font-size:16px;line-height:1.45;margin:12px 0 0}
+#det h4{margin:18px 0 6px;font-size:13px;letter-spacing:3px;color:var(--glow)}
+#det ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+#det .lnk2{display:inline-block;margin-top:14px;color:#ff8a7a;font-weight:700}
+#det .cta{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#120a0b 35%)}
+#det .cta a{display:flex;align-items:center;justify-content:center;max-width:560px;margin:0 auto;text-align:center;min-height:54px;padding:0 16px}
 .day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
 .day .pic{border:0;padding:0;border-radius:12px;aspect-ratio:3/4;background:#2a0b0b center top/cover;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:22px;color:var(--glow)}
 .day small{color:var(--glow);font-weight:700}
@@ -355,6 +379,7 @@ body.noscroll{overflow:hidden}
 <main id="serate" class="view">
   <div class="ph"><h1>Le serate</h1><p>Ogni sera si apre un portale diverso. Tocca una locandina per vederla intera.</p></div>
   <div id="week"></div>
+  <div id="det" role="dialog" aria-modal="true" aria-label="Dettagli della serata"><button class="dx" id="dx" type="button" aria-label="Chiudi">×</button><div id="detIn"></div></div>
 </main>
 <div class="modal vmod" id="vmodal" role="dialog" aria-modal="true" aria-label="Video della serata"><button class="vx" id="vx" type="button" aria-label="Chiudi video">×</button><div class="wrap"><h2 id="vtit"></h2><video id="vplay" playsinline webkit-playsinline controls preload="metadata"></video><p class="alt">Non parte? <a id="valt" href="venerdi.mp4" target="_blank" rel="noopener">Aprilo a schermo intero</a></p><div class="row"><button class="btn ghost" id="vclose">Chiudi</button><a class="btn" id="vbook" href="#prenota">Prenota il venerdì</a></div></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Locandina"><button class="mx" id="mx" type="button" aria-label="Chiudi">×</button><div class="wrap"><img id="mimg" alt=""><div class="row"><button class="btn ghost" id="mclose">Chiudi</button><a class="btn" id="mbook" href="#prenota">Prenota</a></div></div></div>
@@ -637,10 +662,17 @@ $('#tonight').innerHTML=`<div class="pic" style="${pic(ne)}"></div><div><small>$
 
 $('#rail').innerHTML=[2,3,4,5,6,0].map(i=>{const e=EV[i];return `<button class="ev" data-poster="${i}"><div class="art" style="${pic(e)}">${e.p?`<span class="pr">${e.p}</span>`:''}</div><div class="t"><b>${e.t}</b><span>${DN[i]}</span></div></button>`}).join('');
 
+const NCARD={2:{img:'arrosticini-card.jpg',title:'Martedì · Arrosticini',when:'dalle 19:30',short:'Arrosticini senza limiti, con bruschette e patatine: la serata che ha conquistato la Brianza. Coperto incluso, si prenota il tavolo.',name:'Arrosticini all you can eat',pills:['Ogni martedì','Promo dalle 19:30'],long:'Quelli che hanno conquistato la Brianza. Si parte con bruschette e patatine, poi arrosticini senza limiti finché ne avete voglia.'}};
+const openDet=(i,dd)=>{const n=NCARD[i],e=EV[i];if(!n||!e)return;const d=new Date(dd);
+  $('#detIn').innerHTML=`<div class="dh"><img src="${n.img}" alt="${n.name}"></div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>COSA COMPRENDE</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`:''}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}</div><div class="cta"><a class="btn" href="${e.link}">Prenota ${fmt(d).toLowerCase()}</a></div>`;
+  $('#det').classList.add('on');$('#det').scrollTop=0;document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{window.gtag&&gtag('event','dettagli_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
+const closeDet=()=>{$('#det').classList.remove('on');document.body.classList.remove('noscroll')};
 $('#week').innerHTML=[2,3,4,5,6,0,1].map(i=>{
   const e=EV[i];
   if(!e)return `<div class="day closed"><div class="pic">Lun</div><div><small>Lunedì</small><h3>Chiuso</h3><p>Ci vediamo martedì.</p></div></div>`;
   const d=nextOf(i);
+  if(i===2&&NCARD[2]){const n=NCARD[2];let dd=new Date(d);for(let k=0;k<10&&!ev(dd);k++)dd.setDate(dd.getDate()+7);
+    return `<div class="ncard"><img src="${n.img}" alt="${e.t}" loading="lazy"><div class="cb"><h3>${n.title}</h3><div class="dt">📅 ${fmt(dd)} · ${n.when}${e.p?` · <b>${e.p}</b>`:''}</div><p>${n.short}</p><div class="ft"><a class="btn" href="${e.link}">Prenota</a><button type="button" class="more" data-det="2" data-dd="${+dd}">Vedi dettagli →</button></div></div></div>`}
   return `<div class="day"><button class="pic" style="${pic(e)}" data-poster="${i}" aria-label="Locandina ${e.t}">${e.img?'':DN[i].slice(0,3)}</button><div><small>${DN[i]} · ${e.h}</small><h3>${e.t}${e.p?` <span style="color:var(--gold);font-size:18px">${e.p}</span>`:''}</h3><p>${e.q}</p>${vb(e,i)}<button class="mini" data-book="${+d}">Prenota ${d.getDate()} ${MN[d.getMonth()]}</button>${e.land?` <a class="mini" style="border-color:var(--line);text-decoration:none" href="${e.land}">Dettagli</a>`:''}</div></div>`;
 }).join('');
 
@@ -671,6 +703,7 @@ const openFeste=k=>{vmode='feste';const info=k==='info';$('#vtit').textContent=i
 const openVid=(i,two)=>{const e0=EV[i];if(!e0||!e0.vid)return;const e=two&&e0.vid2?{vid:e0.vid2,vpo:e0.vpo2,vt:e0.vt2}:e0;const v=$('#vplay');vmode=null;$('#vbook').setAttribute('href','#prenota');mday=i;$('#vtit').textContent=e.vt;$('#vbook').textContent='Prenota il '+DN[i].toLowerCase();v.poster=e.vpo||'';$('#valt').href=e.vid;if(v.getAttribute('src')!==e.vid){v.src=e.vid;v.load()}$('#vmodal').classList.add('on');document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{v.muted=false;const p=v.play();p&&p.catch(()=>{v.muted=true;const q=v.play();q&&q.catch(()=>{})})}catch(_){}try{window.gtag&&gtag('event','video_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
 const closeVid=()=>{$('#vplay').pause();$('#vmodal').classList.remove('on');document.body.classList.remove('noscroll')};
 $('#vclose').onclick=closeVid;$('#vx').onclick=closeVid;$('#vmodal').addEventListener('click',x=>{if(x.target.id==='vmodal')closeVid()});$('#vplay').addEventListener('webkitendfullscreen',()=>{try{$('#vplay').pause()}catch(_){}});window.addEventListener('hashchange',()=>{if($('#vmodal').classList.contains('on'))closeVid()});document.addEventListener('keydown',x=>{if(x.key==='Escape'&&$('#vmodal').classList.contains('on'))closeVid()});
+$('#dx').onclick=closeDet;window.addEventListener('hashchange',()=>{if($('#det').classList.contains('on'))closeDet()});document.addEventListener('keydown',x=>{if(x.key==='Escape'&&$('#det').classList.contains('on'))closeDet()});
 $('#fvid').onclick=()=>openFeste('festa');$('#fvid2').onclick=()=>openFeste('info');
 const openSp=k=>{const x=SPECIAL[k];if(!x||!x.vid)return;vmode='sp';$('#vtit').textContent=x.vt;$('#vbook').textContent='Prenota la serata';$('#vbook').setAttribute('href',x.link||BOOK);playIn(x.vid,x.vpo);try{window.gtag&&gtag('event','video_serata',{serata:k})}catch(_){}};
 $('#vbook').onclick=x=>{if(vmode){closeVid();return}x.preventDefault();closeVid();sel=+nextOf(mday);drawBk();location.hash='prenota'};
@@ -731,9 +764,10 @@ const route=()=>{
 window.addEventListener('hashchange',route);route();
 
 document.addEventListener('click',x=>{
-  const t=x.target.closest('[data-pst],[data-svid],[data-vid],[data-book],[data-d],[data-poster]');if(!t)return;
+  const t=x.target.closest('[data-det],[data-pst],[data-svid],[data-vid],[data-book],[data-d],[data-poster]');if(!t)return;
   if(t.dataset.pst){openPst(t.dataset.pst);return}
   if(t.dataset.svid){openSp(t.dataset.svid);return}
+  if(t.dataset.det){openDet(+t.dataset.det,+t.dataset.dd);return}
   if(t.dataset.vid){openVid(+t.dataset.vid,!!t.dataset.v2);return}
   if(t.dataset.book){sel=+t.dataset.book;drawBk();location.hash='prenota'}
   else if(t.dataset.d){sel=+t.dataset.d;drawBk()}
