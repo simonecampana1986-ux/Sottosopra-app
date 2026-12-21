@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261221000127">
+<meta name="app-ver" content="20261221002614">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -140,6 +140,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chef .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 
 .push[hidden],.push [hidden]{display:none!important}
+.dapp{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 6px;padding:14px;border-radius:16px;border:1px solid #8a1a14;background:linear-gradient(160deg,#3a0d0d,#1a0d0e);color:#fff;font:inherit;text-align:left;font-size:22px;box-shadow:0 0 24px -8px rgba(224,20,20,.6)}.dapp span{flex:1;font-size:13px;line-height:1.35;color:#f3d6d0}.dapp b{display:block;font-size:15px;color:#fff;margin-bottom:2px}
 .push{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:14;max-width:520px;max-height:calc(100dvh - 120px - env(safe-area-inset-bottom));overflow-y:auto;margin:0 auto;border-radius:20px;border:1px solid #8a1a14;background:linear-gradient(160deg,#2f0c0c,#160d0e);padding:18px 16px 14px;box-shadow:0 24px 60px -10px rgba(0,0,0,.85),0 0 40px -8px rgba(224,20,20,.55);animation:pushIn .35s ease-out}
 @keyframes pushIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.push{animation:none}}
@@ -252,10 +253,10 @@ button{font:inherit;color:inherit;cursor:pointer}
     if(!installed&&android)body.appendChild(steps(['Tocca i tre puntini ⋮ in alto a destra e scegli "Installa app" o "Aggiungi a schermata Home"','Poi attiva le notifiche qui sotto']));
     if(ok)body.appendChild(btn('Attiva le notifiche',function(){askPush(this)}));
   }
-  function free(){return !document.getElementById('ss-ck')&&!document.querySelector('.modal.on,#vmodal.on,#cb.on')}
+  function free(){return !document.getElementById('ss-ck')&&!document.querySelector('.modal.on,#vmodal.on,#cb.on,#det.on')}
   function show(){var n=0;(function wait(){if(free()){var tip=document.getElementById('cb-tip');if(tip)tip.classList.remove('on');render();box.hidden=false;ev('popup_braccialetto')}else if(++n<120)setTimeout(wait,1000)})()}
   document.getElementById('pushX').onclick=close;
-  window.ssShowPush=function(){if(Notification&&window.Notification&&Notification.permission==='granted'&&!inapp){window.ssRenderPromo&&ssRenderPromo();return}render();box.hidden=false};
+  window.ssShowPush=function(){var tp=document.getElementById('cb-tip');if(tp)tp.classList.remove('on');if(Notification&&window.Notification&&Notification.permission==='granted'&&!inapp){window.ssRenderPromo&&ssRenderPromo();return}render();box.hidden=false};
   if(perm==='granted'){load();return}      /* notifiche già attive: niente popup */
   if(perm==='denied'&&!inapp)return;
   if(closed)return;
@@ -675,9 +676,11 @@ const NCARD={2:{img:'arrosticini-card.jpg',title:'Martedì · Arrosticini',when:
 const nextOpenD=i=>{let d=nextOf(i);for(let k=0;k<12&&(!ev(d)||SOLD[dk(d)]);k++)d.setDate(d.getDate()+7);return d};
 const openDet=(i,dd)=>{const d=new Date(dd),e0=ev(d)||EV[i];if(!e0)return;const n=NCARD[i]||{img:e0.img,name:e0.t,pills:[DN[i]+' · '+e0.h],long:e0.q};const e=Object.assign({},EV[i],e0);
   const himg=e.fit==='contain'?`<div style="aspect-ratio:1.2;${pic(e)}"></div>`:`<img src="${n.img}" alt="${n.name}">`;
-  $('#detIn').innerHTML=`<div class="dh">${himg}</div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>${e.p?'COSA COMPRENDE':'DA SAPERE'}</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.blocks&&e.blocks.length?e.blocks.map(b=>`<h4>${b.t.toUpperCase()}</h4><ul>${b.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''):''}${vb(e,i,dk(d))}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}</div><div class="cta"><a class="btn" href="${e.link||BOOK}">Prenota ${fmt(d).toLowerCase()}</a></div>`;
+  $('#detIn').innerHTML=`<div class="dh">${himg}</div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>${e.p?'COSA COMPRENDE':'DA SAPERE'}</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.blocks&&e.blocks.length?e.blocks.map(b=>`<h4>${b.t.toUpperCase()}</h4><ul>${b.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''):''}${vb(e,i,dk(d))}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}${appOk()?'':`<button type="button" class="dapp" id="dapp">🎁 <span><b>Salva l'app sul telefono</b>Ti regaliamo il Braccialetto Esclusivo: ti spieghiamo come in 10 secondi</span>→</button>`}</div><div class="cta"><a class="btn" href="${e.link||BOOK}">Prenota ${fmt(d).toLowerCase()}</a></div>`;
   $('#det').classList.add('on');$('#det').scrollTop=0;document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{window.gtag&&gtag('event','dettagli_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
 const closeDet=()=>{$('#det').classList.remove('on');document.body.classList.remove('noscroll')};
+const appOk=()=>{try{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ia=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok/i.test(navigator.userAgent),nt=('Notification' in window)&&Notification.permission==='granted';return sa&&nt&&!ia}catch(e){return false}};
+document.addEventListener('click',x=>{if(x.target.closest&&x.target.closest('#dapp')){closeDet();window.ssShowPush&&ssShowPush()}});
 const db=(d)=>d&&EV[d.getDay()]?`<button type="button" class="vbtn" data-det="${d.getDay()}" data-dd="${+d}"><i>›</i>Vedi dettagli</button>`:'';
 const vb=(e,i,k)=>e&&e.vid&&k&&SPECIAL[k]&&SPECIAL[k].vid===e.vid?`<button type="button" class="vbtn" data-svid="${k}"><i>▶</i>${e.vt}</button>`:e&&e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`+(e.vid2?`<button type="button" class="vbtn" data-vid="${i}" data-v2="1"><i>▶</i>${e.vt2}</button>`:''):'';
 const fmt=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
