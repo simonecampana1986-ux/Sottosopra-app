@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261221021012">
+<meta name="app-ver" content="20261221095007">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -296,8 +296,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <section class="chef" id="chef">
     <small>Questa settimana</small>
     <h2>Lo chef consiglia</h2>
-    <div class="it"><img src="chef-diaframma.jpg" alt="Linea di Frattura, diaframma alla griglia" loading="lazy" width="84" height="84"><div><b>Linea di Frattura</b><span>Diaframma dalla Germania, 300 g, con patate Twister</span></div><em>23 €</em></div>
-    <div class="it"><img src="chef-tagliata.jpg" alt="Soglia di Controllo, tagliata di scamone" loading="lazy" width="84" height="84"><div><b>Soglia di Controllo</b><span>Tagliata di scamone dalla Francia, 300 g, con patate Twister</span></div><em>25,50 €</em></div>
+    <div class="it"><img src="chef-eroe.jpg" alt="L'Eroe di Hawkins, doppio burger" loading="lazy" width="84" height="84"><div><b>L'Eroe di Hawkins</b><span>Doppia scottona, uovo, cheddar, bacon, anelli di cipolla e BBQ, con patatine Twister</span></div><em>21,50 €</em></div>
+    <div class="it"><img src="chef-ribs.jpg" alt="Ribs del vuoto, costine glassate BBQ" loading="lazy" width="84" height="84"><div><b>Ribs del vuoto</b><span>Costine a bassa temperatura glassate BBQ, con patate a ricciolo speziate</span></div><em>22 €</em></div>
+    <div class="it"><img src="chef-custode.jpg" alt="Il Custode del SottoSopra, burger con bacon" loading="lazy" width="84" height="84"><div><b>Il Custode del SottoSopra</b><span>Scottona, cheddar, bacon, cipolla caramellata e salsa segreta, con patatine Twister</span></div><em>16,50 €</em></div>
     <div class="row"><a class="btn" href="#prenota">Prenota un tavolo</a><a class="btn ghost" href="#menu">Apri il menù</a></div>
   </section>
   <div class="sec"><h2>Esplora il Sottosopra</h2></div>
@@ -1062,7 +1063,7 @@ topic('menu',3,['menu','mangi','piatt','cucin','cosa avete','fame','specialita',
   'Qui si viene per due cose: burger e carne. I burger sono i nostri "Mostri da Mordere", dal doppio Scottona de L\'Eroe di Hawkins all\'Hawkins Inferno per chi ama il piccante. Poi c\'è la "Zona Rossa": diaframma da 300 g, costine glassate BBQ e spiedini di agnello.\nPer chi non mangia carne ci sono gli "Equilibri Instabili", per i più piccoli il menù kids e, per chiudere in bellezza, i dolci del laboratorio.',
   'Al SottoSopra si mangia soprattutto burger e carne alla griglia, fatti come si deve: Scottona, bacon croccante, salse della casa e patatine Really Crunch. Dalla griglia arrivano diaframma, ribs glassate BBQ e spiedini di agnello.\nE il martedì gli arrosticini all you can eat, il mercoledì la Maxi Cotoletta.'
  ]),q:'Vuoi che ti mandi il link del menù completo, con prezzi e allergeni?',yes:'menu-link',chips:['Sì, mandamelo','Raccontami i burger','La carne','Opzioni vegetariane']}));
-const CHEF='Questa settimana lo chef consiglia la Linea di Frattura, diaframma dalla Germania da 300 g con patate Twister (23 €), e la Soglia di Controllo, tagliata di scamone dalla Francia da 300 g con patate Twister (25,50 €).';
+const CHEF='Questa settimana lo chef consiglia L\'Eroe di Hawkins, doppia scottona con uovo, cheddar, bacon, anelli di cipolla e BBQ con patatine Twister (21,50 €), le Ribs del vuoto, costine a bassa temperatura glassate BBQ con patate a ricciolo (22 €), e Il Custode del SottoSopra, scottona con cheddar, bacon, cipolla caramellata e salsa segreta con patatine Twister (16,50 €).';
 topic('consigli',7,['chef','piatto della settimana','piatti della settimana','piu richiest','cosa mi consigli','cosa consigli','consigliate','consiglio','il migliore','i migliori','specialita','prima volta','cosa prendo','cosa devo provare','da provare','piatto forte','cavallo di battaglia'],()=>({body:CHEF+'\n\n'+pick(['Se è la prima volta, tra i panini il D&D e il Fumo del Varco sono strepitosi, e il burger più amato è Il Custode del Sottosopra.','Se hai voglia di un panino, il D&D e il Fumo del Varco sono strepitosi; il burger più amato è Il Custode del Sottosopra.']),a:[A('Prenota un tavolo','#prenota'),A('Apri il menù',L.menu,1)],q:'Vuoi che ti mandi il menù completo per dare un\'occhiata?',yes:'menu-link',chips:['Sì, mandamelo','Prenota un tavolo']}));
 topic('antipasti',5,['antipast','tartare','tagliere','salumi','formaggi','per iniziare','primi','pasta'],()=>({body:INFO.antipasti+(/primi|pasta/.test(ctx.last||'')?'\nI primi per ora non sono in menù: arriveranno con il nuovo menù.':''),q:'Vuoi che ti mandi il menù completo?',yes:'menu-link',chips:['Sì, mandamelo','La carne','Prenota un tavolo']}));
 topic('pescepizza',6,['pesce','pizza','sushi','frutti di mare','salmone','tonno'],()=>({body:(/pizza/.test(ctx.last||'')?'No, la pizza non la facciamo. ':'')+(/pesce|sushi|frutti di mare|salmone|tonno/.test(ctx.last||'')?'No, non serviamo pesce. ':'')+'La nostra cucina è dedicata a burger, carne alla griglia, tartare e taglieri, con piatti vegetariani e menù kids.',q:'Vuoi che ti consigli i piatti più amati?',yes:'consigli',chips:['Sì, consigliami','Il menù']}));
