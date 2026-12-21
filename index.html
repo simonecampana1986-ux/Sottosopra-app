@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261220220708">
+<meta name="app-ver" content="20261221000127">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -788,6 +788,8 @@ const route=()=>{
   try{const c=document.getElementById('cb');c&&c.classList.remove('on')}catch(_){}
 };
 window.addEventListener('hashchange',route);route();
+// Dettagli diretti di una serata: ?info=martedi (storie e annunci)
+{const g=new URLSearchParams(location.search).get('info'),m={domenica:0,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6};if(g&&g in m&&!location.hash)setTimeout(()=>{try{openDet(m[g],+nextOpenD(m[g]))}catch(e){}},300)}
 {const c=document.getElementById('mcar'),d=document.querySelectorAll('#mdots i');if(c&&d.length){const up=()=>{const k=Math.round(c.scrollLeft/c.clientWidth);d.forEach((x,j)=>x.classList.toggle('on',j===k))};c.addEventListener('scroll',up,{passive:true});up()}}
 
 
