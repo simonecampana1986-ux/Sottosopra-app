@@ -53,7 +53,7 @@ var SS_PRIVACY  = 'https://sottosopracasatenovo.com/privacy/';
     if (document.getElementById('ss-ck')) return;
     var st = document.createElement('style');
     st.textContent =
-      '#ss-ck{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:16px 16px calc(16px + env(safe-area-inset-bottom));' +
+      '#ss-ck{position:fixed;left:0;right:0;bottom:0;z-index:76;padding:16px 16px calc(16px + env(safe-area-inset-bottom));' +
       'background:#1a1113;border-top:1px solid #33201f;box-shadow:0 -10px 40px rgba(0,0,0,.6);color:#f6eeec;' +
       'font:15px/1.45 "Work Sans",system-ui,sans-serif}' +
       '#ss-ck .in{max-width:560px;margin:0 auto}' +
