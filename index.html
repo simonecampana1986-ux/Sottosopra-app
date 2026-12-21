@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261221095007">
+<meta name="app-ver" content="20261221103145">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -233,10 +233,10 @@ button{font:inherit;color:inherit;cursor:pointer}
     body.innerHTML='';
     if(inapp){state='inapp';
       body.appendChild(p('Sei dentro '+(/Instagram/i.test(ua)?'Instagram':/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger/i.test(ua)?'Facebook':'un\'altra app')+': da qui non si può salvare l\'app. Apri in '+(ios?'Safari':'Chrome')+' per salvarla:','sub'));
-      if(ios){body.appendChild(btn('Apri in Safari',function(){ev('apri_safari');location.href='x-safari-https://'+location.host+location.pathname+location.search}));body.appendChild(p('Se non si apre, fai così:','sub'))}
+      if(ios){var cb=btn('Copia il link dell\'app',function(){ev('copia_link');var u='https://'+location.host+'/'+location.search,ok=function(){cb.textContent='Link copiato ✓ Ora incollalo in Safari'};try{navigator.clipboard.writeText(u).then(ok,function(){window.prompt('Copia questo link e incollalo in Safari:',u)})}catch(e){window.prompt('Copia questo link e incollalo in Safari:',u)}});body.appendChild(cb);body.appendChild(p('Poi apri Safari, incolla il link nella barra in alto e da lì salva l\'app. Oppure:','sub'))}
       body.appendChild(steps(ios?['Tocca i tre puntini ··· in alto a destra','Scegli "Apri nel browser" (o "Apri in Safari")','Da Safari salva l\'app e attiva le notifiche']:['Tocca i tre puntini ⋮ in alto a destra','Scegli "Apri in Chrome" (o "Apri nel browser")','Da Chrome installa l\'app e attiva le notifiche']));
       if(android)body.appendChild(btn('Apri in Chrome',function(){location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end'}));
-      body.appendChild(btn('Copia il link',function(){var b=this,u='https://'+location.host+'/';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copiato ✓'},function(){b.textContent=u})},android?'ghost':''));
+      if(!ios)body.appendChild(btn('Copia il link',function(){var b=this,u='https://'+location.host+'/'+location.search;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copiato ✓'},function(){b.textContent=u})},android?'ghost':''));
       return}
     if(ios&&!standalone){state='ios';
       var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.poster='tutorial-iphone.jpg';v.src='tutorial-iphone.mp4';v.setAttribute('aria-label','Video: come salvare l\'app sulla schermata Home');
