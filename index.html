@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261221003721">
+<meta name="app-ver" content="20261221004122">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -677,7 +677,7 @@ const NCARD={2:{img:'arrosticini-card.jpg',title:'Martedì · Arrosticini',when:
 const nextOpenD=i=>{let d=nextOf(i);for(let k=0;k<12&&(!ev(d)||SOLD[dk(d)]);k++)d.setDate(d.getDate()+7);return d};
 const openDet=(i,dd)=>{const d=new Date(dd),e0=ev(d)||EV[i];if(!e0)return;const n=NCARD[i]||{img:e0.img,name:e0.t,pills:[DN[i]+' · '+e0.h],long:e0.q};const e=Object.assign({},EV[i],e0);
   const himg=e.fit==='contain'?`<div style="aspect-ratio:1.2;${pic(e)}"></div>`:`<img src="${n.img}" alt="${n.name}">`;
-  $('#detIn').innerHTML=`<div class="dh">${himg}</div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>${e.p?'COSA COMPRENDE':'DA SAPERE'}</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.blocks&&e.blocks.length?e.blocks.map(b=>`<h4>${b.t.toUpperCase()}</h4><ul>${b.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''):''}${vb(e,i,dk(d))}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}${appOk()?'':`<button type="button" class="dapp" id="dapp">🎁 <span><b>Salva l'app sul telefono</b>Ti regaliamo il Braccialetto Esclusivo: ti spieghiamo come in 10 secondi</span>→</button>`}</div><div class="cta"><a class="btn" href="${e.link||BOOK}">Prenota ${fmt(d).toLowerCase()}</a></div>`;
+  $('#detIn').innerHTML=`<div class="dh">${himg}</div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>${e.p?'COSA COMPRENDE':'DA SAPERE'}</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.blocks&&e.blocks.length?e.blocks.map(b=>`<h4>${b.t.toUpperCase()}</h4><ul>${b.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''):''}${vb(e,i,dk(d))}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}${appOk()?'':`<button type="button" class="dapp" id="dapp">🎁 <span><b>Salva l'app sul telefono</b>Ti regaliamo il Braccialetto Esclusivo: ti spieghiamo come in 10 secondi</span>→</button>`}</div><div class="cta">${e.sold?`<a class="btn" href="https://maps.google.com/?q=SottoSopra+Casatenovo">Ci vediamo qui ${fmt(d).toLowerCase()}!</a>`:`<a class="btn" href="${e.link||BOOK}">Prenota ${fmt(d).toLowerCase()}</a>`}</div>`;
   $('#det').classList.add('on');$('#det').scrollTop=0;document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{window.gtag&&gtag('event','dettagli_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
 const closeDet=()=>{$('#det').classList.remove('on');document.body.classList.remove('noscroll')};
 const appOk=()=>{try{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ia=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok/i.test(navigator.userAgent),nt=('Notification' in window)&&Notification.permission==='granted';return sa&&nt&&!ia}catch(e){return false}};
