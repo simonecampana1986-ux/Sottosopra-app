@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261222211522">
+<meta name="app-ver" content="20261222214322">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -681,11 +681,11 @@ const DAYX={'2026-12-19':{t:'Si accende il ritmo latino',q:'Serata latina: regga
 /* ARTISTI DEL SABATO: per aggiungere una serata basta mettere la data. L'app mostra da sola la prossima. */
 const ART={
  dania:{t:'Dania – Dinner Show & DJ Set',q:'Cena alla carta con lo show dal vivo della cantante Dania, poi DJ set: si canta tutti insieme e ci si scatena fino a tardi.',img:'artista-dania.jpg',link:'https://pnssm.pro/dftg62l',d:['2027-01-16','2027-02-06','2027-05-01']},
- afrodisastro:{t:'Gli Afro Disastro – Boomer Party Show',q:'Uno show esplosivo di musica, risate e paillettes: si cena alla carta e poi il palco è tutto loro.',img:'artista-afro.jpg',link:'https://pnssm.pro/1js5kv2',d:['2027-01-23','2027-03-20']},
+ afrodisastro:{t:'Gli Afro Disastro – Boomer Party Show',q:'Uno show esplosivo di musica, risate e paillettes: si cena alla carta e poi il palco è tutto loro.',img:'artista-afro.jpg',vid:'afro.mp4',vpo:'afro-poster.jpg',vt:'Guarda cosa succede dopocena',link:'https://pnssm.pro/1js5kv2',d:['2027-01-23','2027-03-20']},
  campisi:{t:'Stefano Campisi – Dinner Show & DJ Set',q:'Cena alla carta con Stefano Campisi che canta e coinvolge tutta la sala, poi DJ set fino a notte fonda.',img:'artista-campisi.jpg',link:'https://pnssm.pro/fwkhu76',d:['2027-01-30','2027-02-20','2027-03-27','2027-04-24','2027-05-08','2027-07-17','2027-10-30']},
  lino:{t:'Lino – Dinner Show & DJ Set',q:'Cena alla carta con lo show dal vivo di Lino che coinvolge tutta la sala, poi DJ set fino a notte fonda.',link:'https://pnssm.pro/zpzixyq',d:['2027-03-06']},
  lorena:{t:'Lorena – Cena Cantata',q:'Cena, musica e voce: Lorena canta dal vivo mentre sei a tavola.',img:'artista-lorena.jpg',link:'https://pnssm.pro/wd68rz0',d:['2027-03-13','2027-04-10']},
- lecchi:{t:'Le Lecchi – Drag Queens',q:'Due regine, un’unica passione: cena alla carta e lo show delle Lecchi Drag Queens.',img:'artista-lecchi.jpg',link:'https://pnssm.pro/2fwim1c',d:['2027-04-17','2027-06-19']}
+ lecchi:{t:'Le Lecchi – Drag Queens',q:'Due regine, un’unica passione: cena alla carta e lo show delle Lecchi Drag Queens.',img:'artista-lecchi.jpg',vid:'lecchi.mp4',vpo:'lecchi-poster.jpg',vt:'Guarda cosa succede dopocena',link:'https://pnssm.pro/2fwim1c',d:['2027-04-17','2027-06-19']}
 };
 for(const a in ART)ART[a].d.forEach(k=>{const {d,...x}=ART[a];DAYX[k]=Object.assign({art:a},x)});
 const artUps=a=>Object.keys(DAYX).filter(k=>DAYX[k].art&&(!a||DAYX[k].art===a)&&k>=dk(today)).sort();
@@ -702,7 +702,7 @@ const closeDet=()=>{$('#det').classList.remove('on');document.body.classList.rem
 const appOk=()=>{try{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ia=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok/i.test(navigator.userAgent),nt=('Notification' in window)&&Notification.permission==='granted';return sa&&nt&&!ia}catch(e){return false}};
 document.addEventListener('click',x=>{if(x.target.closest&&x.target.closest('#dapp')){closeDet();window.ssShowPush&&ssShowPush()}});
 const db=(d)=>d&&EV[d.getDay()]?`<button type="button" class="vbtn" data-det="${d.getDay()}" data-dd="${+d}"><i>›</i>Vedi dettagli</button>`:'';
-const vb=(e,i,k)=>e&&e.vid&&k&&SPECIAL[k]&&SPECIAL[k].vid===e.vid?`<button type="button" class="vbtn" data-svid="${k}"><i>▶</i>${e.vt}</button>`:e&&e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`+(e.vid2?`<button type="button" class="vbtn" data-vid="${i}" data-v2="1"><i>▶</i>${e.vt2}</button>`:''):'';
+const vb=(e,i,k)=>e&&e.vid&&e.art?`<button type="button" class="vbtn" data-avid="${e.art}"><i>▶</i>${e.vt}</button>`:e&&e.vid&&k&&SPECIAL[k]&&SPECIAL[k].vid===e.vid?`<button type="button" class="vbtn" data-svid="${k}"><i>▶</i>${e.vt}</button>`:e&&e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`+(e.vid2?`<button type="button" class="vbtn" data-vid="${i}" data-v2="1"><i>▶</i>${e.vt2}</button>`:''):'';
 const fmt=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
 const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate()+1);return d};
 
@@ -755,6 +755,7 @@ const closeVid=()=>{$('#vplay').pause();$('#vmodal').classList.remove('on');docu
 $('#vclose').onclick=closeVid;$('#vx').onclick=closeVid;$('#vmodal').addEventListener('click',x=>{if(x.target.id==='vmodal')closeVid()});$('#vplay').addEventListener('webkitendfullscreen',()=>{try{$('#vplay').pause()}catch(_){}});window.addEventListener('hashchange',()=>{if($('#vmodal').classList.contains('on'))closeVid()});document.addEventListener('keydown',x=>{if(x.key==='Escape'&&$('#vmodal').classList.contains('on'))closeVid()});
 $('#dx').onclick=closeDet;window.addEventListener('hashchange',()=>{if($('#det').classList.contains('on'))closeDet()});document.addEventListener('keydown',x=>{if(x.key==='Escape'&&$('#det').classList.contains('on'))closeDet()});
 $('#fvid').onclick=()=>openFeste('festa');$('#fvid2').onclick=()=>openFeste('info');
+const openArt=a=>{const x=ART[a];if(!x||!x.vid)return;vmode='sp';$('#vtit').textContent=x.vt;$('#vbook').textContent='Prenota la serata';$('#vbook').setAttribute('href',x.link||BOOK);playIn(x.vid,x.vpo);try{window.gtag&&gtag('event','video_serata',{serata:a})}catch(_){}};
 const openSp=k=>{const x=SPECIAL[k];if(!x||!x.vid)return;vmode='sp';$('#vtit').textContent=x.vt;$('#vbook').textContent='Prenota la serata';$('#vbook').setAttribute('href',x.link||BOOK);playIn(x.vid,x.vpo);try{window.gtag&&gtag('event','video_serata',{serata:k})}catch(_){}};
 $('#vbook').onclick=x=>{if(vmode){closeVid();return}x.preventDefault();closeVid();sel=+nextOf(mday);drawBk();location.hash='prenota'};
 const openPoster=i=>{if(i===2&&NCARD[2]){let dd=nextOf(2);for(let k=0;k<10&&!ev(dd);k++)dd.setDate(dd.getDate()+7);openDet(2,+dd);return}pstMode=false;$('#mbook').textContent='Prenota';$('#mbook').setAttribute('href','#prenota');const e=EV[i];if(e&&e.vid)return openVid(i);if(!e||!e.img||e.fit){location.hash='serate';return}$('#mimg').src=e.img;$('#mimg').alt='Locandina '+e.t;mday=i;$('#modal').classList.add('on')};
@@ -819,8 +820,9 @@ if(g&&ART[g]&&!location.hash){const k=artUps(g)[0];if(k)setTimeout(()=>{try{cons
 
 
 document.addEventListener('click',x=>{
-  const t=x.target.closest('[data-det],[data-pst],[data-svid],[data-vid],[data-book],[data-d],[data-poster]');if(!t)return;
+  const t=x.target.closest('[data-avid],[data-det],[data-pst],[data-svid],[data-vid],[data-book],[data-d],[data-poster]');if(!t)return;
   if(t.dataset.pst){openPst(t.dataset.pst);return}
+  if(t.dataset.avid){openArt(t.dataset.avid);return}
   if(t.dataset.svid){openSp(t.dataset.svid);return}
   if(t.dataset.det){openDet(+t.dataset.det,+t.dataset.dd);return}
   if(t.dataset.vid){openVid(+t.dataset.vid,!!t.dataset.v2);return}
