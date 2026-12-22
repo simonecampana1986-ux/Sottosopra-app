@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261222220722">
+<meta name="app-ver" content="20261222221102">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -266,9 +266,10 @@ button{font:inherit;color:inherit;cursor:pointer}
     if(installed&&gr)body.appendChild(p('Fatto! App salvata e notifiche attive: la trovi tra le app del telefono, con l\'icona del SottoSopra.','ok'));
   }
   function free(){return !document.getElementById('ss-ck')&&!document.querySelector('.modal.on,#vmodal.on,#cb.on,#det.on')}
-  function show(){var n=0;(function wait(){if(free()){var tip=document.getElementById('cb-tip');if(tip)tip.classList.remove('on');render();box.hidden=false;ev('popup_braccialetto')}else if(++n<120)setTimeout(wait,1000)})()}
+  var aperto=false;
+  function show(){var n=0;(function wait(){if(aperto||!box.hidden||(ok&&Notification.permission==='granted'))return;if(free()){var tip=document.getElementById('cb-tip');if(tip)tip.classList.remove('on');render();box.hidden=false;ev('popup_braccialetto')}else if(++n<120)setTimeout(wait,1000)})()}
   document.getElementById('pushX').onclick=close;
-  window.ssShowPush=function(){var tp=document.getElementById('cb-tip');if(tp)tp.classList.remove('on');if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&standalone&&!inapp){window.ssRenderPromo&&ssRenderPromo();return}render();box.hidden=false};
+  window.ssShowPush=function(){aperto=true;var tp=document.getElementById('cb-tip');if(tp)tp.classList.remove('on');if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&standalone&&!inapp){window.ssRenderPromo&&ssRenderPromo();return}render();box.hidden=false};
   if(perm==='granted'){load(function(OS){subs(OS)});return}      /* notifiche già attive: niente popup */
   if(perm==='denied'&&!inapp)return;
   if(closed)return;
