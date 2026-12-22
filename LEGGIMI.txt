@@ -39,7 +39,7 @@ home con video, serate della settimana, prenotazione, SottoSopra Card, menù, se
         modulo pnssm.pro/5cb3wyw (app, martedì)        -> grazie.html?serata=martedi&fonte=app
         modulo pnssm.pro/1znpb1a (app, mercoledì)      -> grazie.html?serata=mercoledi&fonte=app
         modulo pnssm.pro/oxpktdv (landing, mercoledì)  -> grazie.html?serata=mercoledi&fonte=landing
-        modulo pnssm.pro/1ipqw6i (generico)            -> grazie.html?serata=generica&fonte=app
+        modulo pnssm.pro/3hk2evb (generico)            -> grazie.html?serata=generica&fonte=app
         modulo pnssm.pro/0gl2x72 (feste ed eventi)     -> grazie.html?serata=evento&fonte=landing
       grazie.html invia:
         Meta: evento standard "Schedule" + evento personalizzato "PrenotazioneSottoSopra"
@@ -63,7 +63,7 @@ home con video, serate della settimana, prenotazione, SottoSopra Card, menù, se
    Valori: martedi, mercoledi, giovedi, venerdi, sabato, domenica.
 
 5. LINK GIÀ INSERITI (si cambiano in index.html, cercando l'indirizzo)
-   Prenotazione generica      https://pnssm.pro/1ipqw6i
+   Prenotazione generica      https://pnssm.pro/3hk2evb
    Martedì arrosticini        https://pnssm.pro/5cb3wyw   (landing martedì usa lo stesso)
    Mercoledì Cotoletta Day    https://pnssm.pro/1znpb1a   (landing mercoledì usa pnssm.pro/oxpktdv)
    Giovedì Cervellone         https://pnssm.pro/vzi6r0g

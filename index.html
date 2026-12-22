@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261222060751">
+<meta name="app-ver" content="20261222194333">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -459,10 +459,10 @@ body.noscroll{overflow:hidden}
   <div class="clz" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 14l6 5M15 14l-6 5"/></svg><div><b>Giorni di chiusura</b><span class="clzt"></span></div></div>
   <div class="dates" id="dates"></div>
   <div class="chosen" id="chosen"></div>
-  <a class="btn" id="go" href="https://pnssm.pro/1ipqw6i">Prenota la serata</a>
+  <a class="btn" id="go" href="https://pnssm.pro/3hk2evb">Prenota la serata</a>
   <a class="btn ghost" id="go2" href="#" style="display:none;margin-top:10px"></a>
   <p class="note">La prenotazione si conclude sul nostro sistema di prenotazione, con conferma su WhatsApp.</p>
-  <a class="btn ghost" href="https://pnssm.pro/1ipqw6i" style="margin-top:12px">Prenota un altro giorno</a>
+  <a class="btn ghost" href="https://pnssm.pro/3hk2evb" style="margin-top:12px">Prenota un altro giorno</a>
   <a class="btn ghost" href="#feste" style="margin-top:12px">Feste, compleanni e gruppi</a>
 </main>
 
@@ -655,12 +655,12 @@ nav.tb a.mid svg{stroke:#fff}
 
 <script>
 {
-const BOOK='https://pnssm.pro/1ipqw6i';
+const BOOK='https://pnssm.pro/3hk2evb';
 const JOBMAIL='reclutingsottosopra@gmail.com';
 const DN=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
 const MN=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
 const EV={
- 0:{t:'Domenica · menù alla carta',img:'domenica-carta.jpg',q:'La domenica sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. A breve arriva anche l\'apericena della domenica, dalle 18:00!',link:'https://pnssm.pro/1ipqw6i',h:'19:00 – 00:00'},
+ 0:{t:'Domenica · menù alla carta',img:'domenica-carta.jpg',q:'La domenica sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. A breve arriva anche l\'apericena della domenica, dalle 18:00!',link:'https://pnssm.pro/3hk2evb',h:'19:00 – 00:00'},
  1:null,
  2:{t:'Arrosticini all you can eat',q:'Quelli che hanno conquistato la Brianza. Solo il martedì.',inc:['Si parte con bruschette miste e patatine fritte','Poi arrosticini senza limiti: 2° e 3° giro solo arrosticini, dal 4° giro arrosticini e patatine','29,90 € a persona, coperto incluso; bevande e salse escluse','Promo dalle 19:30; l\'ultimo giro si ordina entro le 21:45, al massimo alle 22:00','Tutto il tavolo aderisce (bambini fino a 10 anni: menù kids)','Non valido per menù senza glutine','Prenotazione obbligatoria'],land:'https://arrosticini.sottosopra-ristorante.com/optin-page',vid:'arrosticini-clienti.mp4',vpo:'arrosticini-clienti-poster.jpg',vt:'Cosa ne dicono i clienti',img:'arrosticini.jpg',p:'29,90 €',link:'https://pnssm.pro/2kzkg90',h:'19:00 – 00:00'},
  3:{t:'Cotoletta Day',q:'La Maxi Cotoletta: classica, rucola o provola e speck. Solo 40 coperti, prenotazione obbligatoria.',inc:['Promo dalle 19:30','Maxi Cotoletta a scelta tra tre versioni','Porzione abbondante di patatine','Una bibita, birra media o acqua a testa','Coperto incluso; pane a parte 0,50 € l\'uno, salse 0,20 € l\'una','Minimo 2 persone'],land:'https://cotoletta.sottosopra-ristorante.com',p:'15 € a persona',vid:'cotoletta.mp4',vpo:'cotoletta-poster.jpg',vt:'Guarda come funziona la promo',vid2:'cotoletta-clienti.mp4',vpo2:'cotoletta-clienti-poster.jpg',vt2:'Cosa ne dicono i clienti',img:'cotoletta.jpg',link:'https://pnssm.pro/1znpb1a',h:'19:00 – 00:00'},
@@ -672,11 +672,11 @@ const $=s=>document.querySelector(s);
 const pic=e=>!e.img?'':e.bg?`background:url(${e.img}) center/88% no-repeat,${e.bg}`:`background-image:url(${e.img});background-position:center top;background-size:cover`;
 const today=new Date();today.setHours(0,0,0,0);
 const dk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-if(new Date()<new Date(2027,1,1))EV[4]=Object.assign({},EV[4],{t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null,inc:null,link:'https://pnssm.pro/1ipqw6i'});
+if(new Date()<new Date(2027,1,1))EV[4]=Object.assign({},EV[4],{t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null,inc:null,link:'https://pnssm.pro/3hk2evb'});
 const SPECIAL={'2026-12-26':{t:'Santo Stefano con Stefano Campisi',vid:'santostefano.mp4',vpo:'santostefano-poster.jpg',vt:'Guarda cosa succede dopocena',q:'Dinner Show durante la cena, poi dalle 23 il Big Party con il DJ set di Stefano Campisi.',img:'ss-dinner.jpg',bg:null,fit:null,posters:[['ss-dinner.jpg','Locandina Dinner Show','https://pnssm.pro/4e4faaq','Prenota Dinner Show + Big Party'],['ss-party.jpg','Locandina Big Party','https://pnssm.pro/hp36aff','Prenota solo il Big Party']],inc:null,blocks:[{t:'Dinner Show + Big Party',sub:'Cena con lo show, poi il party: il tavolo è vostro per tutta la sera',items:['Cena alla carta con Stefano Campisi: musica, risate e canzoni da cantare a squarciagola','Dalle 23 la serata continua con il Big Party, senza alzarvi dal vostro tavolo','Siete almeno in 7? Bottiglia di bollicine in omaggio per la tavolata, prenotando online (con almeno 7 presenti)','Da 5 persone in su: caparra a conferma della prenotazione, come nelle altre serate','Tavoli limitati, solo su prenotazione'],lab:'Prenota Dinner Show + Big Party',link:'https://pnssm.pro/4e4faaq'},{t:'Solo Big Party · dalle 23',sub:'Musica e DJ set con Stefano Campisi fino a tarda notte',items:['Ingresso 10 € con la prima consumazione inclusa','Siete almeno in 6 e prenotate online? Secondo drink a 5 € a persona (cocktail selezionati, primi 10 gruppi)','Nessuna caparra','Disponibilità limitata, nel rispetto della capienza del locale'],lab:'Prenota solo il Big Party',link:'https://pnssm.pro/hp36aff'}],link:'https://pnssm.pro/4e4faaq',lab:'Prenota Dinner Show + Big Party',link2:'https://pnssm.pro/hp36aff',lab2:'Solo Big Party dalle 23 · ingresso 10 €',h:'19:00 – 03:00'}};
-const CARTA4={t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null,inc:null,link:'https://pnssm.pro/1ipqw6i'};
+const CARTA4={t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null,inc:null,link:'https://pnssm.pro/3hk2evb'};
 const SOLD={'2026-12-31':{t:'Capodanno Sottosopra',q:'Cenone sold out, ma dopo mezzanotte porte aperte per brindare insieme: DJ set e canzoni da cantare, in una notte che finisce tardi. Ingresso libero senza prenotazione, consumazione obbligatoria, solo posti in piedi.',img:'capodanno.jpg',bg:null,fit:null,vid:null,inc:null,blocks:[],posters:[['capodanno.jpg','Locandina Capodanno Sottosopra','https://maps.google.com/?q=SottoSopra+Casatenovo','Come arrivare']],h:'Dopo mezzanotte · fino a tardi',sold:1,spc:1},'2026-12-19':{t:'Stasera dopocena: ritmo latino',q:'Dalle 22 musica reggaeton e latino americana: vieni a bere qualcosa e a ballare in piedi, senza prenotare. La cena di stasera è già al completo.',inc:null,blocks:[],sold:1},'2026-12-18':{t:'Stasera dopocena: karaoke in piedi',q:'Dalle 22 karaoke di gruppo: vieni a bere qualcosa e a cantare tutti insieme, senza prenotare. La cena di stasera è già al completo.',inc:null,blocks:[],sold:1}};
-const DAYX={'2026-12-19':{t:'Si accende il ritmo latino',q:'Serata latina: reggaeton e atmosfera caliente, con un ballerino e insegnante di ballo latino che coinvolge tutta la sala.',link:'https://pnssm.pro/uzw1t3w'},'2027-01-16':{t:'Dania – Dinner Show & DJ Set',q:'Cena alla carta con lo show dal vivo della cantante Dania, poi DJ set: si canta, si balla e ci si sente protagonisti della serata.',link:'https://pnssm.pro/1ipqw6i'}};
+const DAYX={'2026-12-19':{t:'Si accende il ritmo latino',q:'Serata latina: reggaeton e atmosfera caliente, con un ballerino e insegnante di ballo latino che coinvolge tutta la sala.',link:'https://pnssm.pro/uzw1t3w'},'2027-01-16':{t:'Dania – Dinner Show & DJ Set',q:'Cena alla carta con lo show dal vivo della cantante Dania, poi DJ set: si canta, si balla e ci si sente protagonisti della serata.',link:'https://pnssm.pro/3hk2evb'}};
 const CLOSED=[['2026-12-24','2026-12-25'],['2027-01-01','2027-01-14']];
 const ev=d=>{const k=dk(d);if(CLOSED.some(c=>k>=c[0]&&k<=c[1]))return null;const so=SOLD[k]||DAYX[k];if(so)return Object.assign({},EV[d.getDay()],so);let b=EV[d.getDay()];const x=SPECIAL[dk(d)];if(d.getDay()===4&&dk(d)<'2027-02-01')b=Object.assign({},b,CARTA4);return x&&b?Object.assign({},b,x,{vid:x.vid||null}):b};
 const NCARD={2:{img:'arrosticini-card.jpg',title:'Martedì · Arrosticini',when:'dalle 19:30',short:'Arrosticini senza limiti, con bruschette e patatine: la serata che ha conquistato la Brianza. Coperto incluso, prenotazione obbligatoria.',name:'Arrosticini all you can eat',pills:['Ogni martedì','Promo dalle 19:30','Prenotazione obbligatoria'],long:'Quelli che hanno conquistato la Brianza. Si parte con bruschette e patatine, poi arrosticini senza limiti finché ne avete voglia.'}};
@@ -877,14 +877,14 @@ const L={
   menu:'https://forketqr.com/sottosopracasatenovo/menu-nuovo-cena',
   menuCervellone:'https://forketqr.com/sottosopracasatenovo/menu-cervellone',
   cardIscrizione:'https://pnssm.pro/z33t1ac', card:'https://sottosopracasatenovo.com/fidelity',
-  pren:'https://pnssm.pro/1ipqw6i',
+  pren:'https://pnssm.pro/3hk2evb',
   feste:'#feste', festeRich:'https://pnssm.pro/0gl2x72',
   ig:'https://www.instagram.com/sottosopra_casatenovo/',
   parkPiazza:'https://www.google.com/maps/search/?api=1&query=Piazza+della+Repubblica+Casatenovo',
   parkFumagalli:'https://www.google.com/maps/search/?api=1&query=Istituto+Graziella+Fumagalli+Via+della+Misericordia+4+Casatenovo'
 };
 const DAYS={ // 0 = domenica
- 0:{n:'domenica',t:'Coming soon',cs:1,h:'19:00–00:00',link:'https://pnssm.pro/1ipqw6i',
+ 0:{n:'domenica',t:'Coming soon',cs:1,h:'19:00–00:00',link:'https://pnssm.pro/3hk2evb',
     d:'La domenica sta per cambiare: da gennaio arriva l\'apericena, dalle 18:00. Prezzo e dettagli in arrivo a breve sui nostri social. Intanto la domenica ti aspettiamo per cena con il menù alla carta.',start:null},
  1:null,
  2:{n:'martedì',t:'Arrosticini all you can eat',h:'19:00–00:00',link:'https://pnssm.pro/2kzkg90',land:'https://arrosticini.sottosopra-ristorante.com/optin-page',
@@ -909,7 +909,7 @@ if(CERV_PAUSA){DAYS[4]={n:'giovedì',t:'una serata alla carta (il Cervellone tor
 const SABATI=[
  {d:'2026-12-19',t:'Si accende il ritmo latino',desc:'Serata latina: reggaeton e atmosfera caliente, con un ballerino e insegnante di ballo latino che coinvolge tutta la sala.',link:'https://pnssm.pro/uzw1t3w'},
  {d:'2026-12-26',t:'Santo Stefano con Stefano Campisi: Dinner Show e Big Party',desc:'La serata è in due parti.\n• Dinner Show: cena alla carta con Stefano Campisi che canta e coinvolge la sala; il tavolo è vostro per tutta la sera. Ai tavoli da almeno 7 persone prenotati online regaliamo una bottiglia di bollicine (con almeno 7 presenti).\n• Big Party dalle 23 con il DJ set di Stefano Campisi: ingresso 10 € con la prima consumazione inclusa. Per i gruppi da almeno 6 persone che prenotano online, il secondo drink costa 5 € (cocktail selezionati, primi 10 gruppi).\nPer il Dinner Show, da 5 persone in su, c\'è la caparra a conferma della prenotazione come nelle altre serate; per il Big Party nessuna caparra.\nTavoli limitati, solo su prenotazione.',link:'https://pnssm.pro/4e4faaq',l1:'Prenota Dinner Show + Big Party',link2:'https://pnssm.pro/hp36aff',l2:'Prenota solo il Big Party'},
- {d:'2027-01-16',t:'Dania – Dinner Show & DJ Set',desc:'Cena alla carta con lo show dal vivo della cantante Dania, poi DJ set: si canta, si balla e ci si sente protagonisti della serata.',link:'https://pnssm.pro/1ipqw6i'}
+ {d:'2027-01-16',t:'Dania – Dinner Show & DJ Set',desc:'Cena alla carta con lo show dal vivo della cantante Dania, poi DJ set: si canta, si balla e ci si sente protagonisti della serata.',link:'https://pnssm.pro/3hk2evb'}
 ];
 const SAB_INFO='Il sabato si cena (menù alla carta) e poi il locale diventa un palco: musica, show e DJ set. Prenotazione obbligatoria, posti limitati. Se vieni solo per il dopocena e vuoi un tavolo, c\'è una consumazione obbligatoria da 10 € a persona; in piedi paghi solo quello che ordini, a prezzo di listino.';
 const CHIUSO=[['2026-12-24','2026-12-25','siamo chiusi (24 e 25 dicembre)'],['2027-01-01','2027-01-14','siamo chiusi per ferie dal 1° al 14 gennaio: si riparte venerdì 15 gennaio']];
