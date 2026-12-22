@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261222215726">
+<meta name="app-ver" content="20261222220722">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -234,7 +234,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   function askPush(b){b.disabled=true;b.textContent='Un attimo…';
     load(async function(OS){try{await OS.Notifications.requestPermission()}catch(e){}
       if(Notification.permission==='granted')await subs(OS);
-      if(Notification.permission==='granted'){ev('notifiche_attivate');try{window.ssRenderPromo&&ssRenderPromo()}catch(e){}body.innerHTML='';body.appendChild(p('Fatto! Tra pochi secondi ti arriva una notifica: toccala per ritirare il coupon del braccialetto.','ok'));setTimeout(function(){box.hidden=true},6000)}
+      if(Notification.permission==='granted'){ev('notifiche_attivate');try{window.ssRenderPromo&&ssRenderPromo()}catch(e){}body.innerHTML='';body.appendChild(p('Fatto! Notifiche attive: il Braccialetto Esclusivo è tuo. Ritira subito il coupon:','ok'));body.appendChild(btn('Ritira il coupon',function(){ev('coupon_braccialetto');location.href=WELCOME.url}));body.appendChild(p('Lo ritrovi quando vuoi nella Home, tra le Promo riservate.','sub'))}
       else{b.disabled=false;b.textContent='Attiva le notifiche';if(Notification.permission==='denied'){body.innerHTML='';body.appendChild(p('Hai bloccato le notifiche. Puoi riattivarle dalle impostazioni del telefono, alla voce del browser o dell\'app SottoSopra.','reg'))}}});}
   function render(){
     body.innerHTML='';
