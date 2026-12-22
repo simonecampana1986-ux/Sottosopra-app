@@ -49,7 +49,7 @@ p{color:var(--mut);margin:0 0 8px}
 <script>
 {
   const q=new URLSearchParams(location.search);
-  const NOMI={martedi:'Martedì · Arrosticini',mercoledi:'Mercoledì · Cotoletta Day',giovedi:'Giovedì · Cervellone',venerdi:'Venerdì · Kanta che ti passa',sabato:'Sabato',domenica:'Domenica',dania:'Sabato con Dania',campisi:'Serata con Stefano Campisi',afrodisastro:'Serata con gli Afro Disastro',lorena:'Serata con Lorena',lino:'Serata con Lino',evento:'Richiesta per la tua festa',generica:'Prenotazione'};
+  const NOMI={martedi:'Martedì · Arrosticini',mercoledi:'Mercoledì · Cotoletta Day',giovedi:'Giovedì · Cervellone',venerdi:'Venerdì · Kanta che ti passa',sabato:'Sabato',domenica:'Domenica',dania:'Sabato con Dania',campisi:'Serata con Stefano Campisi',afrodisastro:'Serata con gli Afro Disastro',lorena:'Serata con Lorena',lino:'Serata con Lino',lecchi:'Serata con Le Lecchi Drag Queens',evento:'Richiesta per la tua festa',generica:'Prenotazione'};
   const serata=(q.get('serata')||'generica').toLowerCase();
   const fonte=(q.get('fonte')||'non_indicata').toLowerCase();
   if(serata==='evento'){document.querySelector('h1').textContent='Richiesta ricevuta!';document.getElementById('serata').textContent='Ti ricontattiamo per confermare data e formula della tua festa.'}
