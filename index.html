@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261222223537">
+<meta name="app-ver" content="20261222223853">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -1094,12 +1094,12 @@ topic('feste-formule',4,['premium','menu festa','formula','formule','pacchett','
 topic('visita',8,['vedere il locale','vedere la sala','vedere gli spazi','vedere la location','visitare il locale','visitare la sala','visita al locale','venire a vedere','passare a vedere','sopralluogo','dare un occhiata','vederlo prima','vedere prima'],()=>({body:pick(['Certo, il locale si può vedere prima della festa! Fissiamo un appuntamento: chiamaci o scrivici su WhatsApp e ti diciamo quando passare.','Volentieri! Per vedere il locale prima della festa basta fissare un appuntamento: chiamaci o scrivici su WhatsApp e troviamo insieme il momento giusto.'])+`\nTelefono: ${L.tel} (${L.telOrari}).`,a:[A('Scrivici su WhatsApp',L.wa),A('Chiamaci','tel:'+L.tel.replace(/ /g,''),1)],q:'Intanto vuoi dare un\'occhiata ai menù delle feste?',yes:'feste-formule',chips:['Sì, fammi vedere','Cene aziendali','No, grazie']}));
 topic('promo-app',6,['promo riservat','birra omaggio','birra gratis','litro di birra','promo birra','promo dell app','promozioni dell app','offerte dell app','promo app','offerte riservate','sbloccare le promo','sblocca le promo'],()=>({body:'Le promo riservate sono offerte che trovi solo nell\'app: le vedi in home, nella sezione "Promo riservate". Per sbloccarle basta salvare l\'app sulla schermata Home e attivare le notifiche, senza registrarti. Ora c\'è il Braccialetto Esclusivo in regalo, e chi tiene l\'app riceverà presto nuove promo.',a:[A('Vai alle promo','#promo')],q:'Vuoi che ti spieghi come salvare l\'app sul telefono?',yes:'notifiche',chips:['Sì, spiegami','No, grazie']}));
 const artAns=a=>()=>{const t=iso(new Date());const up=SABATI.filter(x=>x.art===a&&x.d>=t);if(!up.length)return satList();const e=up[0],h=human(fromIso(e.d));return{body:`${e.t}\n${e.desc}\n\n${up.length>1?'Le prossime date':'La prossima data'}:\n${up.slice(0,4).map(x=>'• '+human(fromIso(x.d))).join('\n')}`,a:[A('Prenota '+h,e.link)],q:`Ti apro la prenotazione per ${h}?`,book:{label:'Prenota '+h,link:e.link,n:h},chips:['Sì, prenota','Eventi in programma']}};
-topic('art-dania',8,['dania'],artAns('dania'));
-topic('art-afro',8,['afro disastro','afrodisastro','aro disastro','boomer party'],artAns('afro'));
-topic('art-lorena',8,['lorena'],artAns('lorena'));
-topic('art-lino',8,['dj lino'],artAns('lino'));
-topic('art-lecchi',8,['lecchi','drag queen','drag'],artAns('lecchi'));
-topic('art-campisi',4,['campisi'],()=>iso(new Date())<='2026-12-26'?satAnswer('2026-12-26'):artAns('campisi')());
+topic('art-dania',30,['dania'],artAns('dania'));
+topic('art-afro',30,['afro disastro','afrodisastro','aro disastro','boomer party'],artAns('afro'));
+topic('art-lorena',30,['lorena'],artAns('lorena'));
+topic('art-lino',30,['dj lino'],artAns('lino'));
+topic('art-lecchi',30,['lecchi','drag queen','drag'],artAns('lecchi'));
+topic('art-campisi',iso(new Date())<='2026-12-26'?4:16,['campisi'],()=>iso(new Date())<='2026-12-26'?satAnswer('2026-12-26'):artAns('campisi')());
 topic('scarica-app',9,['scaricare l app','scaricare la app','scaricare l\'app','scarico l app','scarico la app','scaricare app','scarica l app','scarica la app','installare l app','installare la app','installo','installa l app','installa la app','installare app','salvare l app','salvare la app','salvo l app','salvo la app','salva l app','app sul telefono','app sul cellulare','schermata home','download','come si scarica','dove scarico','mettere l app','avere l app'],()=>({body:'L\'app non si scarica dallo store: si salva sul telefono in 10 secondi, senza registrarti. Su iPhone apri questa pagina in Safari, tocca Condividi (il quadrato con la freccia), scegli "Aggiungi alla schermata Home" e poi apri l\'app dall\'icona per attivare le notifiche. Su Android tocca "Installa app" e poi attiva le notifiche. Se sei dentro Instagram o Facebook, prima tocca i tre puntini in alto a destra e scegli "Apri in browser esterno". Chi salva l\'app e attiva le notifiche riceve in regalo il Braccialetto Esclusivo del SottoSopra.',a:[A('Mostrami come','#salva')],q:'Vuoi che intanto ti dica cosa c\'è questa settimana?',yes:'settimana',chips:['Sì, dimmi','No, grazie']}));
 topic('notifiche',7,['notifiche','notifica','avvisami','avvisi','push','aggiornamenti sulle serate','essere avvisato'],()=>({body:'Salva l\'app e attiva le notifiche: ti regaliamo il Braccialetto Esclusivo del SottoSopra (valido con una prenotazione per cena, uno a persona, da ritirare entro 30 giorni). Niente registrazione e niente spam. Su Android tocchi "Attiva le notifiche" in home. Su iPhone prima metti l\'app sulla schermata Home (Condividi, poi "Aggiungi alla schermata Home"), la apri dall\'icona e tocchi "Attiva le notifiche".',a:[A('Vai alla home','#home')],q:'Vuoi che intanto ti dica cosa c\'è questa settimana?',yes:'settimana',chips:['Sì, dimmi','No, grazie']}));
 topic('aziendale',5,['cena aziendale','cene aziendali','aziendale','aziendali','team building','cena di lavoro','cena tra colleghi','cena con i colleghi','cena di natale aziendale','evento aziendale'],()=>aziendale());
