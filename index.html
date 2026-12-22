@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261222214322">
+<meta name="app-ver" content="20261222215726">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -225,12 +225,15 @@ button{font:inherit;color:inherit;cursor:pointer}
     if(cb)OneSignalDeferred.push(cb);
   }
   function close(){box.hidden=true;var v=box.querySelector('video');if(v)v.pause();try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}}
-  function bigVid(){if(document.getElementById('tvBig'))return;var o=document.createElement('div');o.id='tvBig';o.setAttribute('style','position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:60px 16px 24px');var bv=document.createElement('video');bv.muted=true;bv.loop=true;bv.autoplay=true;bv.playsInline=true;bv.setAttribute('playsinline','');bv.setAttribute('muted','');bv.poster='tutorial-iphone.jpg';bv.src='tutorial-iphone.mp4';bv.setAttribute('style','max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 0 40px rgba(224,20,20,.5)');var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Chiudi');x.textContent='✕';x.setAttribute('style','position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer');var cl=function(){o.remove()};x.onclick=cl;o.onclick=function(e){if(e.target===o)cl()};o.appendChild(bv);o.appendChild(x);document.body.appendChild(o);setTimeout(function(){try{bv.play()}catch(e){}},50);try{ev('video_tutorial_grande')}catch(e){}}
+  function bigVid(n){n=n||'tutorial-iphone';if(document.getElementById('tvBig'))return;var o=document.createElement('div');o.id='tvBig';o.setAttribute('style','position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:60px 16px 24px');var bv=document.createElement('video');bv.muted=true;bv.loop=true;bv.autoplay=true;bv.playsInline=true;bv.setAttribute('playsinline','');bv.setAttribute('muted','');bv.poster=n+'.jpg';bv.src=n+'.mp4';bv.setAttribute('style','max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 0 40px rgba(224,20,20,.5)');var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Chiudi');x.textContent='✕';x.setAttribute('style','position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer');var cl=function(){o.remove()};x.onclick=cl;o.onclick=function(e){if(e.target===o)cl()};o.appendChild(bv);o.appendChild(x);document.body.appendChild(o);setTimeout(function(){try{bv.play()}catch(e){}},50);try{ev('video_tutorial_grande')}catch(e){}}
   function btn(label,fn,cls){var b=document.createElement('button');b.type='button';b.className='btn'+(cls?' '+cls:'');b.textContent=label;b.onclick=fn;return b}
   function steps(list){var o=document.createElement('ol');o.className='st';list.forEach(function(t){var li=document.createElement('li');li.textContent=t;o.appendChild(li)});return o}
   function p(t,c){var e=document.createElement('p');e.className=c||'sub';e.textContent=t;return e}
+  /* Iscrizione vera: dopo il consenso controlla che il telefono sia registrato e, se manca, riprova */
+  async function subs(OS){try{var S=OS.User.PushSubscription;for(var i=0;i<16;i++){if(S.optedIn&&S.id)return true;if(i===2||i===9){try{await S.optIn()}catch(e){}}await new Promise(function(r){setTimeout(r,500)})}ev('notifiche_non_registrate')}catch(e){}return false}
   function askPush(b){b.disabled=true;b.textContent='Un attimo…';
     load(async function(OS){try{await OS.Notifications.requestPermission()}catch(e){}
+      if(Notification.permission==='granted')await subs(OS);
       if(Notification.permission==='granted'){ev('notifiche_attivate');try{window.ssRenderPromo&&ssRenderPromo()}catch(e){}body.innerHTML='';body.appendChild(p('Fatto! Tra pochi secondi ti arriva una notifica: toccala per ritirare il coupon del braccialetto.','ok'));setTimeout(function(){box.hidden=true},6000)}
       else{b.disabled=false;b.textContent='Attiva le notifiche';if(Notification.permission==='denied'){body.innerHTML='';body.appendChild(p('Hai bloccato le notifiche. Puoi riattivarle dalle impostazioni del telefono, alla voce del browser o dell\'app SottoSopra.','reg'))}}});}
   function render(){
@@ -250,20 +253,23 @@ button{font:inherit;color:inherit;cursor:pointer}
     if(ios&&standalone){state='iosapp';
       if(!ok){body.appendChild(p('Per le notifiche serve iPhone aggiornato (iOS 16.4 o successivo).','reg'));return}
       body.appendChild(btn('Attiva le notifiche',function(){askPush(this)}));return}
-    state='android';
+    state='android';var gr=ok&&Notification.permission==='granted';
     if(!installed&&deferred){
-      body.appendChild(steps(['Tocca "Installa l\'app"','Poi tocca "Attiva le notifiche"']));
-      body.appendChild(btn('Installa l\'app',async function(){var b=this;try{deferred.prompt();var r=await deferred.userChoice;if(r&&r.outcome==='accepted'){installed=true;ev('app_installata')}}catch(e){}deferred=null;render()}));
-      if(ok)body.appendChild(btn('Attiva le notifiche',function(){askPush(this)},'ghost'));
+      body.appendChild(steps(gr?['Tocca "Installa l\'app" e conferma']:['Tocca "Installa l\'app" e conferma','Poi tocca "Attiva le notifiche" e "Consenti"']));
+      body.appendChild(btn('Installa l\'app',async function(){try{deferred.prompt();var r=await deferred.userChoice;if(r&&r.outcome==='accepted'){installed=true;ev('app_installata')}}catch(e){}deferred=null;render()}));
+      if(ok&&!gr)body.appendChild(btn('Attiva le notifiche',function(){askPush(this)},'ghost'));
+      if(android){var va=document.createElement('video');va.muted=true;va.loop=true;va.autoplay=true;va.playsInline=true;va.setAttribute('playsinline','');va.setAttribute('muted','');va.preload='auto';va.poster='tutorial-android.jpg';va.src='tutorial-android.mp4';va.setAttribute('aria-label','Video: come installare l\'app su Android');va.style.cursor='zoom-in';va.onclick=function(){bigVid('tutorial-android')};
+        body.appendChild(p('Guarda come si fa: tocca il video per vederlo più grande','sub'));body.appendChild(va);setTimeout(function(){try{va.play()}catch(e){}},50)}
       return}
-    if(!installed&&android)body.appendChild(steps(['Tocca i tre puntini ⋮ in alto a destra e scegli "Installa app" o "Aggiungi a schermata Home"','Poi attiva le notifiche qui sotto']));
-    if(ok)body.appendChild(btn('Attiva le notifiche',function(){askPush(this)}));
+    if(!installed&&android)body.appendChild(steps(['Tocca i tre puntini ⋮ in alto a destra e scegli "Installa app" o "Aggiungi a schermata Home"'].concat(gr?[]:['Poi attiva le notifiche qui sotto'])));
+    if(ok&&!gr)body.appendChild(btn('Attiva le notifiche',function(){askPush(this)}));
+    if(installed&&gr)body.appendChild(p('Fatto! App salvata e notifiche attive: la trovi tra le app del telefono, con l\'icona del SottoSopra.','ok'));
   }
   function free(){return !document.getElementById('ss-ck')&&!document.querySelector('.modal.on,#vmodal.on,#cb.on,#det.on')}
   function show(){var n=0;(function wait(){if(free()){var tip=document.getElementById('cb-tip');if(tip)tip.classList.remove('on');render();box.hidden=false;ev('popup_braccialetto')}else if(++n<120)setTimeout(wait,1000)})()}
   document.getElementById('pushX').onclick=close;
   window.ssShowPush=function(){var tp=document.getElementById('cb-tip');if(tp)tp.classList.remove('on');if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&standalone&&!inapp){window.ssRenderPromo&&ssRenderPromo();return}render();box.hidden=false};
-  if(perm==='granted'){load();return}      /* notifiche già attive: niente popup */
+  if(perm==='granted'){load(function(OS){subs(OS)});return}      /* notifiche già attive: niente popup */
   if(perm==='denied'&&!inapp)return;
   if(closed)return;
   if(!ok&&!ios&&!inapp)return;             /* browser senza notifiche (es. desktop vecchi) */
