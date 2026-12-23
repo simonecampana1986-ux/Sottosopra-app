@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261223030254">
+<meta name="app-ver" content="20261223120934">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -235,7 +235,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   function askPush(b){b.disabled=true;b.textContent='Un attimo…';
     load(async function(OS){try{await OS.Notifications.requestPermission()}catch(e){}
       if(Notification.permission==='granted')await subs(OS);
-      if(Notification.permission==='granted'){ev('notifiche_attivate');try{window.ssRenderPromo&&ssRenderPromo()}catch(e){}body.innerHTML='';body.appendChild(p('Fatto! Notifiche attive: il Braccialetto Esclusivo è tuo. Ritira subito il coupon:','ok'));body.appendChild(btn('Ritira il coupon',function(){ev('coupon_braccialetto');location.href=WELCOME.url}));body.appendChild(p('Lo ritrovi quando vuoi nella Home, tra le Promo riservate.','sub'))}
+      if(Notification.permission==='granted'){ev('notifiche_attivate');try{window.ssRenderPromo&&ssRenderPromo()}catch(e){}body.innerHTML='';body.appendChild(p('Fatto! Notifiche attive: il Braccialetto Esclusivo è tuo. Ritira subito il coupon:','ok'));body.appendChild(btn('Ritira il coupon',function(){try{localStorage.setItem('ss_coupon_braccialetto','1')}catch(e){}ev('coupon_braccialetto');location.href=WELCOME.url}));body.appendChild(p('Lo ritrovi quando vuoi nella Home, tra le Promo riservate.','sub'))}
       else{b.disabled=false;b.textContent='Attiva le notifiche';if(Notification.permission==='denied'){body.innerHTML='';body.appendChild(p('Hai bloccato le notifiche. Puoi riattivarle dalle impostazioni del telefono, alla voce del browser o dell\'app SottoSopra.','reg'))}}});}
   function render(){
     body.innerHTML='';
@@ -300,7 +300,10 @@ button{font:inherit;color:inherit;cursor:pointer}
    window.ssRenderPromo=function(){box.innerHTML='';var open=unlocked();
     var _t=new Date(),_k=_t.getFullYear()+'-'+String(_t.getMonth()+1).padStart(2,'0')+'-'+String(_t.getDate()).padStart(2,'0');
     PROMO.filter(function(p){return (!p.from||_k>=p.from)&&(!p.to||_k<p.to)}).forEach(function(p){var c=el('div','pc'+(open?'':' blur'));if(p.img){var im=document.createElement('img');im.src=p.img;im.alt=p.alt||'';im.loading='lazy';im.className='pim';c.appendChild(im)}c.appendChild(el('b','',p.t));c.appendChild(el('span','',p.d));
-     if(open){var a=el('a','btn',p.cta);a.href=p.link;a.onclick=function(){try{if(p.tag){window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(OS){OS.User.addTag('promo_'+p.tag,'cliccata')})}}catch(e){}try{window.gtag&&gtag('event','promo_click',{promo:p.t})}catch(e){}try{window.fbq&&fbq('trackCustom','PromoApp',{promo:p.t})}catch(e){}};c.appendChild(a);var r=el('span','',p.reg);r.style.fontSize='12px';r.style.marginTop='8px';c.appendChild(r)}
+     if(open){var gia=false;try{gia=!!localStorage.getItem('ss_coupon_'+p.tag)}catch(e){}
+      var a=el('a',gia?'':'btn',gia?'Non ti è arrivato? Richiedilo di nuovo':p.cta);
+      if(gia){a.style.cssText='display:inline-block;padding:10px 0 2px;color:#ffd2c4;font-size:13px;font-weight:600;text-decoration:underline';var g=el('div');g.style.cssText='margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid #2f7d46;background:rgba(47,125,70,.18)';var gb=el('b','','Coupon già richiesto ✓');gb.style.cssText='display:block;color:#8ff0a8;margin:0 0 4px';g.appendChild(gb);var gs=el('span','','Lo trovi su WhatsApp: mostralo allo staff quando vieni a cena.');gs.style.color='#fff';g.appendChild(gs);c.appendChild(g)}
+      a.href=p.link;a.onclick=function(){try{localStorage.setItem('ss_coupon_'+p.tag,'1')}catch(e){}try{if(p.tag){window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(OS){OS.User.addTag('promo_'+p.tag,'cliccata')})}}catch(e){}try{window.gtag&&gtag('event','promo_click',{promo:p.t})}catch(e){}try{window.fbq&&fbq('trackCustom','PromoApp',{promo:p.t})}catch(e){}};c.appendChild(a);var r=el('span','',p.reg);r.style.fontSize='12px';r.style.marginTop='8px';c.appendChild(r)}
      box.appendChild(c)});
     if(!open){var l=el('div','lk');l.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';var w=el('div');
      if(window.ssHa&&ssHa()){
@@ -312,6 +315,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       w.appendChild(n);l.appendChild(w);box.appendChild(l);return}
      w.appendChild(el('b','','Sblocca le promo in 10 secondi'));w.appendChild(el('span','','Salva l\'app sulla schermata Home e attiva le notifiche: le promo si aprono qui, senza registrarti.'));var b=el('button','btn','Come si sblocca');b.type='button';b.style.marginTop='10px';b.onclick=function(){if(window.ssShowPush)ssShowPush();try{window.gtag&&gtag('event','promo_lucchetto')}catch(e){}};w.appendChild(b);l.appendChild(w);box.appendChild(l)}};
    ssRenderPromo();
+   /* al ritorno dal modulo del coupon la promo si aggiorna */
+   window.addEventListener('pageshow',function(){ssRenderPromo()});document.addEventListener('visibilitychange',function(){if(!document.hidden)ssRenderPromo()});
   })();
   </script>
   <section class="chef" id="chef">
