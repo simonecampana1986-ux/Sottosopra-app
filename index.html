@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261223025104">
+<meta name="app-ver" content="20261223030254">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -183,7 +183,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <main id="home" class="view on">
   <button type="button" class="savebar" id="savebar" hidden onclick="window.ssShowPush&&ssShowPush()"><i>📲</i><span><b>Salva l'app sul telefono</b><em id="savebarT">Braccialetto Esclusivo in regalo · 10 secondi</em></span><u>Come fare →</u></button>
-  <script>(function(){try{var ua=navigator.userAgent,ia=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok/i.test(ua),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(sa&&!ia)return;var K='ss_ha_app';window.ssHa=function(){try{return !sa&&!!localStorage.getItem(K)}catch(e){return false}};window.ssHaSi=function(v){try{localStorage.setItem(K,v)}catch(e){}var x=document.getElementById('savebar');if(x)x.hidden=true;document.documentElement.classList.remove('hassave');var d=document.getElementById('dapp');if(d)d.remove()};/* Android: Chrome sa dire se l'app è già installata */if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(r){if(r&&r.length)ssHaSi('auto');else try{if(localStorage.getItem(K)==='auto')localStorage.removeItem(K)}catch(e){}}).catch(function(){});if(ssHa())return;var b=document.getElementById('savebar');b.hidden=false;document.documentElement.classList.add('hassave');if(ia)document.getElementById('savebarT').textContent='Sei su Instagram: ti spieghiamo come in 10 secondi'}catch(e){}})()</script>
+  <script>(function(){try{var ua=navigator.userAgent,ia=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok/i.test(ua),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(sa&&!ia)return;var K='ss_ha_app';window.ssHa=function(){try{return !sa&&!!localStorage.getItem(K)}catch(e){return false}};window.ssHaSi=function(v){try{localStorage.setItem(K,v)}catch(e){}var x=document.getElementById('savebar');if(x)x.hidden=true;document.documentElement.classList.remove('hassave');var d=document.getElementById('dapp');if(d)d.remove();window.ssRenderPromo&&ssRenderPromo()};/* Android: Chrome sa dire se l'app è già installata */if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(r){if(r&&r.length)ssHaSi('auto');else try{if(localStorage.getItem(K)==='auto')localStorage.removeItem(K)}catch(e){}}).catch(function(){});if(ssHa())return;var b=document.getElementById('savebar');b.hidden=false;document.documentElement.classList.add('hassave');if(ia)document.getElementById('savebarT').textContent='Sei su Instagram: ti spieghiamo come in 10 secondi'}catch(e){}})()</script>
   <div class="hero">
     <video src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="shade"></div>
@@ -302,7 +302,15 @@ button{font:inherit;color:inherit;cursor:pointer}
     PROMO.filter(function(p){return (!p.from||_k>=p.from)&&(!p.to||_k<p.to)}).forEach(function(p){var c=el('div','pc'+(open?'':' blur'));if(p.img){var im=document.createElement('img');im.src=p.img;im.alt=p.alt||'';im.loading='lazy';im.className='pim';c.appendChild(im)}c.appendChild(el('b','',p.t));c.appendChild(el('span','',p.d));
      if(open){var a=el('a','btn',p.cta);a.href=p.link;a.onclick=function(){try{if(p.tag){window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(OS){OS.User.addTag('promo_'+p.tag,'cliccata')})}}catch(e){}try{window.gtag&&gtag('event','promo_click',{promo:p.t})}catch(e){}try{window.fbq&&fbq('trackCustom','PromoApp',{promo:p.t})}catch(e){}};c.appendChild(a);var r=el('span','',p.reg);r.style.fontSize='12px';r.style.marginTop='8px';c.appendChild(r)}
      box.appendChild(c)});
-    if(!open){var l=el('div','lk');l.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';var w=el('div');w.appendChild(el('b','','Sblocca le promo in 10 secondi'));w.appendChild(el('span','','Salva l\'app sulla schermata Home e attiva le notifiche: le promo si aprono qui, senza registrarti.'));var b=el('button','btn','Come si sblocca');b.type='button';b.style.marginTop='10px';b.onclick=function(){if(window.ssShowPush)ssShowPush();try{window.gtag&&gtag('event','promo_lucchetto')}catch(e){}};w.appendChild(b);l.appendChild(w);box.appendChild(l)}};
+    if(!open){var l=el('div','lk');l.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';var w=el('div');
+     if(window.ssHa&&ssHa()){
+      l.querySelector('svg').remove();
+      w.appendChild(el('b','','Hai già l\'app? Il Braccialetto ti aspetta lì 🎁'));
+      w.appendChild(el('span','','Apri il SottoSopra dall\'icona sul telefono: le promo riservate sono già sbloccate.'));
+      var s2=el('span','','Se vedi ancora il lucchetto, attiva le notifiche dall\'app.');s2.style.cssText='display:block;margin-top:6px';w.appendChild(s2);
+      var n=el('button','','Non trovi l\'app? Ti mostriamo come salvarla');n.type='button';n.style.cssText='border:0;background:none;padding:12px 0 4px;color:#ffd2c4;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-align:left;cursor:pointer';n.onclick=function(){window.ssShowPush&&ssShowPush()};
+      w.appendChild(n);l.appendChild(w);box.appendChild(l);return}
+     w.appendChild(el('b','','Sblocca le promo in 10 secondi'));w.appendChild(el('span','','Salva l\'app sulla schermata Home e attiva le notifiche: le promo si aprono qui, senza registrarti.'));var b=el('button','btn','Come si sblocca');b.type='button';b.style.marginTop='10px';b.onclick=function(){if(window.ssShowPush)ssShowPush();try{window.gtag&&gtag('event','promo_lucchetto')}catch(e){}};w.appendChild(b);l.appendChild(w);box.appendChild(l)}};
    ssRenderPromo();
   })();
   </script>
