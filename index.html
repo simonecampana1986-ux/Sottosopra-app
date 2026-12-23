@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261222233713">
+<meta name="app-ver" content="20261223025104">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -183,7 +183,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <main id="home" class="view on">
   <button type="button" class="savebar" id="savebar" hidden onclick="window.ssShowPush&&ssShowPush()"><i>📲</i><span><b>Salva l'app sul telefono</b><em id="savebarT">Braccialetto Esclusivo in regalo · 10 secondi</em></span><u>Come fare →</u></button>
-  <script>(function(){try{var ua=navigator.userAgent,ia=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok/i.test(ua),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(sa&&!ia)return;var b=document.getElementById('savebar');b.hidden=false;document.documentElement.classList.add('hassave');if(ia)document.getElementById('savebarT').textContent='Sei su Instagram: ti spieghiamo come in 10 secondi'}catch(e){}})()</script>
+  <script>(function(){try{var ua=navigator.userAgent,ia=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok/i.test(ua),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(sa&&!ia)return;var K='ss_ha_app';window.ssHa=function(){try{return !sa&&!!localStorage.getItem(K)}catch(e){return false}};window.ssHaSi=function(v){try{localStorage.setItem(K,v)}catch(e){}var x=document.getElementById('savebar');if(x)x.hidden=true;document.documentElement.classList.remove('hassave');var d=document.getElementById('dapp');if(d)d.remove()};/* Android: Chrome sa dire se l'app è già installata */if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(r){if(r&&r.length)ssHaSi('auto');else try{if(localStorage.getItem(K)==='auto')localStorage.removeItem(K)}catch(e){}}).catch(function(){});if(ssHa())return;var b=document.getElementById('savebar');b.hidden=false;document.documentElement.classList.add('hassave');if(ia)document.getElementById('savebarT').textContent='Sei su Instagram: ti spieghiamo come in 10 secondi'}catch(e){}})()</script>
   <div class="hero">
     <video src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="shade"></div>
@@ -197,6 +197,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <b id="pushT">Salva l'app e attiva le notifiche: ti regaliamo il Braccialetto Esclusivo del SottoSopra.</b>
     <p class="sub">Ci vogliono 10 secondi, senza registrarti.</p>
     <div id="pushBody"></div>
+    <button type="button" id="pushHa" style="display:block;width:100%;margin:12px 0 0;padding:12px;border:0;background:none;color:#ffd2c4;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer">Ho già l'app sul telefono</button>
     <p class="reg">Regalo valido con una prenotazione per cena, uno a persona, da ritirare entro 30 giorni. Non cumulabile con altre promozioni.</p>
   </div>
 <script>
@@ -267,8 +268,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   }
   function free(){return !document.getElementById('ss-ck')&&!document.querySelector('.modal.on,#vmodal.on,#cb.on,#det.on')}
   var aperto=false;
-  function show(){var n=0;(function wait(){if(aperto||!box.hidden||(ok&&Notification.permission==='granted'))return;if(free()){var tip=document.getElementById('cb-tip');if(tip)tip.classList.remove('on');render();box.hidden=false;ev('popup_braccialetto')}else if(++n<120)setTimeout(wait,1000)})()}
+  function show(){var n=0;(function wait(){if(aperto||!box.hidden||(window.ssHa&&ssHa())||(ok&&Notification.permission==='granted'))return;if(free()){var tip=document.getElementById('cb-tip');if(tip)tip.classList.remove('on');render();box.hidden=false;ev('popup_braccialetto')}else if(++n<120)setTimeout(wait,1000)})()}
   document.getElementById('pushX').onclick=close;
+  var ha=document.getElementById('pushHa');if(standalone)ha.style.display='none';else ha.onclick=function(){ev('ha_gia_app');window.ssHaSi&&ssHaSi('si');close()};
   window.ssShowPush=function(){aperto=true;var tp=document.getElementById('cb-tip');if(tp)tp.classList.remove('on');if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&standalone&&!inapp){window.ssRenderPromo&&ssRenderPromo();return}render();box.hidden=false};
   if(perm==='granted'){load(function(OS){subs(OS)});return}      /* notifiche già attive: niente popup */
   if(perm==='denied'&&!inapp)return;
@@ -707,7 +709,7 @@ const openDet=(i,dd)=>{const d=new Date(dd),e0=ev(d)||EV[i];if(!e0)return;const 
   $('#detIn').innerHTML=`<div class="dh">${himg}</div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>${e.p?'COSA COMPRENDE':'DA SAPERE'}</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.blocks&&e.blocks.length?e.blocks.map(b=>`<h4>${b.t.toUpperCase()}</h4><ul>${b.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''):''}${vb(e,i,dk(d))}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}${appOk()?'':`<button type="button" class="dapp" id="dapp">🎁 <span><b>Salva l'app sul telefono</b>Ti regaliamo il Braccialetto Esclusivo: ti spieghiamo come in 10 secondi</span>→</button>`}</div><div class="cta">${e.sold?`<a class="btn" href="https://maps.google.com/?q=SottoSopra+Casatenovo">Ci vediamo qui ${fmt(d).toLowerCase()}!</a>`:`<a class="btn" href="${e.link||BOOK}">Prenota ${fmt(d).toLowerCase()}</a>`}</div>`;
   $('#det').classList.add('on');$('#det').scrollTop=0;document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{window.gtag&&gtag('event','dettagli_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
 const closeDet=()=>{$('#det').classList.remove('on');document.body.classList.remove('noscroll')};
-const appOk=()=>{try{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ia=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok/i.test(navigator.userAgent),nt=('Notification' in window)&&Notification.permission==='granted';return sa&&nt&&!ia}catch(e){return false}};
+const appOk=()=>{try{if(window.ssHa&&ssHa())return true;const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ia=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|TikTok/i.test(navigator.userAgent),nt=('Notification' in window)&&Notification.permission==='granted';return sa&&nt&&!ia}catch(e){return false}};
 document.addEventListener('click',x=>{if(x.target.closest&&x.target.closest('#dapp')){closeDet();window.ssShowPush&&ssShowPush()}});
 const db=(d)=>d&&EV[d.getDay()]?`<button type="button" class="vbtn" data-det="${d.getDay()}" data-dd="${+d}"><i>›</i>Vedi dettagli</button>`:'';
 const vb=(e,i,k)=>e&&e.vid&&e.art?`<button type="button" class="vbtn" data-avid="${e.art}"><i>▶</i>${e.vt}</button>`:e&&e.vid&&k&&SPECIAL[k]&&SPECIAL[k].vid===e.vid?`<button type="button" class="vbtn" data-svid="${k}"><i>▶</i>${e.vt}</button>`:e&&e.vid?`<button type="button" class="vbtn" data-vid="${i}"><i>▶</i>${e.vt}</button>`+(e.vid2?`<button type="button" class="vbtn" data-vid="${i}" data-v2="1"><i>▶</i>${e.vt2}</button>`:''):'';
