@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261226103957">
+<meta name="app-ver" content="20261227115149">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -719,7 +719,7 @@ const ev=d=>{const k=dk(d);if(CLOSED.some(c=>k>=c[0]&&k<=c[1]))return null;const
 const NCARD={2:{img:'arrosticini-card.jpg',title:'Martedì · Arrosticini',when:'dalle 19:30',short:'Arrosticini senza limiti, con bruschette e patatine: la serata che ha conquistato la Brianza. Coperto incluso, prenotazione obbligatoria.',name:'Arrosticini all you can eat',pills:['Ogni martedì','Promo dalle 19:30','Prenotazione obbligatoria'],long:'Quelli che hanno conquistato la Brianza. Si parte con bruschette e patatine, poi arrosticini senza limiti finché ne avete voglia.'}};
 const nextOpenD=i=>{let d=nextOf(i);for(let k=0;k<12&&(!ev(d)||SOLD[dk(d)]);k++)d.setDate(d.getDate()+7);return d};
 const openDet=(i,dd)=>{const d=new Date(dd),e0=ev(d)||EV[i];if(!e0)return;const n=NCARD[i]||{img:e0.img,name:e0.t,pills:[(e0.art?fmt(d):DN[i])+' · '+e0.h],long:e0.q};const e=Object.assign({},EV[i],e0);
-  const himg=e.fit==='contain'?`<div style="aspect-ratio:1.2;${pic(e)}"></div>`:`<img src="${n.img}" alt="${n.name}"${e0.art&&e0.img.indexOf('artista-')===0?' style="aspect-ratio:auto"':''}>`;
+  const himg=e.fit==='contain'?`<div style="aspect-ratio:1.2;${pic(e)}"></div>`:`<img src="${n.img}" alt="${n.name}"${(e0.art&&e0.img.indexOf('artista-')===0)||e0.img==='capodanno.jpg'?' style="aspect-ratio:auto"':''}>`;
   $('#detIn').innerHTML=`<div class="dh">${himg}</div><div class="db"><h2>${n.name}</h2>${n.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${e.p?`<span class="pill">${e.p}</span>`:''}<p>${n.long}</p>${e.inc?`<h4>${e.p?'COSA COMPRENDE':'DA SAPERE'}</h4><ul>${e.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${e.blocks&&e.blocks.length?e.blocks.map(b=>`<h4>${b.t.toUpperCase()}</h4><ul>${b.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''):''}${vb(e,i,dk(d))}${e.land?`<a class="lnk2" href="${e.land}">Tutti i dettagli dell'offerta →</a>`:''}${appOk()?'':`<button type="button" class="dapp" id="dapp">🎁 <span><b>Salva l'app sul telefono</b>Ti regaliamo il Braccialetto Esclusivo: ti spieghiamo come in 10 secondi</span>→</button>`}</div><div class="cta">${e.sold?`<a class="btn" href="https://maps.google.com/?q=SottoSopra+Casatenovo">Ci vediamo qui ${fmt(d).toLowerCase()}!</a>`:e.blocks&&e.blocks.length>1?`<a class="btn" href="${e.blocks[0].link}">Siete almeno in 6? Prendete la promo</a><a class="btn ghost" style="min-height:46px;margin-top:8px;background:#120a0b" href="${e.blocks[1].link}">Ultimi posti: prenota la cena</a>`:`<a class="btn" href="${e.link||BOOK}">Prenota ${fmt(d).toLowerCase()}</a>`}</div>`;
   $('#det').classList.add('on');$('#det').scrollTop=0;document.body.classList.add('noscroll');try{const tp=document.getElementById('cb-tip');tp&&tp.classList.remove('on')}catch(_){}try{window.gtag&&gtag('event','dettagli_serata',{serata:DN[i].toLowerCase()})}catch(_){}};
 const closeDet=()=>{$('#det').classList.remove('on');document.body.classList.remove('noscroll')};
@@ -839,6 +839,7 @@ const route=()=>{
 window.addEventListener('hashchange',()=>{if(location.hash==='#salva'){history.replaceState(null,'','#home');route();setTimeout(()=>{window.ssShowPush&&ssShowPush()},150);return}route()});if(location.hash==='#salva'){history.replaceState(null,'','#home');setTimeout(()=>{window.ssShowPush&&ssShowPush()},800)}route();
 // Dettagli diretti di una serata: ?info=martedi (storie e annunci)
 {const g=new URLSearchParams(location.search).get('info'),m={domenica:0,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6};if(g&&g in m&&!location.hash)setTimeout(()=>{try{openDet(m[g],+nextOpenD(m[g]))}catch(e){}},300);
+if(g==='capodanno'&&!location.hash&&dk(today)<='2026-12-31')setTimeout(()=>{try{openDet(4,+k2d('2026-12-31'))}catch(e){}},300);
 if(g&&ART[g]&&!location.hash){const k=artUps(g)[0];if(k)setTimeout(()=>{try{const d=k2d(k);openDet(d.getDay(),+d)}catch(e){}},300)}}
 {const c=document.getElementById('mcar'),d=document.querySelectorAll('#mdots i');if(c&&d.length){const up=()=>{const k=Math.round(c.scrollLeft/c.clientWidth);d.forEach((x,j)=>x.classList.toggle('on',j===k))};c.addEventListener('scroll',up,{passive:true});up()}}
 
