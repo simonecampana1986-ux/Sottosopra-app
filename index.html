@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20261231125744">
+<meta name="app-ver" content="20261231130555">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -734,8 +734,8 @@ const nextOf=i=>{let d=new Date(today);while(d.getDay()!==i)d.setDate(d.getDate(
 
 $('#open').textContent=ev(today)?'Stasera aperto':'Oggi chiuso';
 const nx=(()=>{let d=new Date(today);while(!ev(d))d.setDate(d.getDate()+1);return d})();
-const ne0=ev(nx);const cap=dk(nx)==='2026-12-31';const ne=(!cap&&nx.getDay()===4&&new Date()<new Date(2027,1,1))?Object.assign({},ne0,{t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null}):ne0;
-if(cap)$('#tonight').classList.add('cap');$('#tonight').innerHTML=`${cap?`<button type="button" class="capimg" data-det="4" data-dd="${+nx}"><img src="${ne.img}" alt="Il programma di Capodanno al Sottosopra"></button>`:`<div class="pic" style="${pic(ne)}"></div>`}<div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p>${vb(ne,nx.getDay(),dk(nx))}${db(nx)}</div>${ne.sold?`<a class="btn" href="https://maps.google.com/?q=SottoSopra+Casatenovo">Come arrivare</a><button type="button" class="lnk" data-book="${+nx+864e5}">Prenota la cena per un'altra sera</button>`:ne.link&&!ne.blocks?`<a class="btn" href="${ne.link}">${+nx===+today?'Prenota per stasera':'Prenota '+DN[nx.getDay()].toLowerCase()}</a><button type="button" class="lnk" data-book="${+nx}">Dettagli e altre date</button>`:`<button class="btn" data-book="${+nx}">Scegli e prenota</button>`}`;
+const ne0=ev(nx);const nxF=(()=>{let d=new Date(nx);do d.setDate(d.getDate()+1);while(!ev(d)||SOLD[dk(d)]);return d})();const cap=dk(nx)==='2026-12-31';const ne=(!cap&&nx.getDay()===4&&new Date()<new Date(2027,1,1))?Object.assign({},ne0,{t:'Giovedì · menù alla carta',q:'Il giovedì sera si cena con il nostro menù alla carta: burger, griglia e tutti i piatti del SottoSopra. Da febbraio torna il Cervellone!',img:'giovedi-carta.jpg',bg:null,fit:null}):ne0;
+if(cap)$('#tonight').classList.add('cap');$('#tonight').innerHTML=`${cap?`<button type="button" class="capimg" data-det="4" data-dd="${+nx}"><img src="${ne.img}" alt="Il programma di Capodanno al Sottosopra"></button>`:`<div class="pic" style="${pic(ne)}"></div>`}<div><small>${+nx===+today?'Stasera':DN[nx.getDay()]} · ${ne.h}</small><h2>${ne.t}</h2><p>${ne.q}</p>${vb(ne,nx.getDay(),dk(nx))}${db(nx)}</div>${ne.sold?`<a class="btn" href="https://maps.google.com/?q=SottoSopra+Casatenovo">Come arrivare</a><button type="button" class="lnk" data-book="${+nxF}">Prenota la cena per un'altra sera</button>`:ne.link&&!ne.blocks?`<a class="btn" href="${ne.link}">${+nx===+today?'Prenota per stasera':'Prenota '+DN[nx.getDay()].toLowerCase()}</a><button type="button" class="lnk" data-book="${+nx}">Dettagli e altre date</button>`:`<button class="btn" data-book="${+nx}">Scegli e prenota</button>`}`;
 
 $('#rail').innerHTML=[2,3,4,5,6,0].map(i=>{const dd=nextOpenD(i);const e1=ev(dd),e=e1&&e1.art?e1:EV[i];return `<button class="ev" data-det="${i}" data-dd="${+dd}"><div class="art" style="${pic(e)}">${e.p?`<span class="pr">${e.p}</span>`:''}</div><div class="t"><b>${e.t}</b><span>${e.art?fmt(dd):DN[i]}</span><em class="vd">Vedi dettagli →</em></div></button>`}).join('');
 
@@ -853,7 +853,7 @@ document.addEventListener('click',x=>{
   if(t.dataset.svid){openSp(t.dataset.svid);return}
   if(t.dataset.det){openDet(+t.dataset.det,+t.dataset.dd);return}
   if(t.dataset.vid){openVid(+t.dataset.vid,!!t.dataset.v2);return}
-  if(t.dataset.book){sel=+t.dataset.book;drawBk();location.hash='prenota'}
+  if(t.dataset.book){sel=+t.dataset.book;if(!ev(new Date(sel)))sel=+(days.find(d=>+d>sel)||days[0]);drawBk();location.hash='prenota'}
   else if(t.dataset.d){sel=+t.dataset.d;drawBk()}
   else if(t.dataset.poster){openPoster(+t.dataset.poster)}
 });
