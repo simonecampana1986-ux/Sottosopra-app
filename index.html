@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20270101230414">
+<meta name="app-ver" content="20270101230829">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -1013,7 +1013,7 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const today=()=>new Date().getDay();
-const nextOpen=from=>{let i=from??today(),k=0;while(!DAYS[i]&&k<7){i=(i+1)%7;k++}return i};
+const nextOpen=from=>{if(from==null&&FERIA())return 5;let i=from??today(),k=0;while(!DAYS[i]&&k<7){i=(i+1)%7;k++}return i};
 const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const fromIso=s=>{const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
@@ -1109,8 +1109,8 @@ topic('inizio',4,['a che ora inizia','a che ora parte','a che ora comincia','ini
 topic('cervellone-menu',6,['menu cervellone','menu del cervellone','menu del giovedi','gustoso incrocio'],()=>{ctx.day=4;if(DAYS[4].pausa)return{body:'Il Cervellone, e con lui il suo menù da 20 €, è in pausa: ci vediamo a febbraio! Il giovedì sera siamo aperti con il menù alla carta.',a:[A('Apri il menù',L.menu,1),A('Prenota un giovedì',L.pren)],q:'Vuoi che ti tenga un tavolo per giovedì?',chips:['Sì, prenota','Le serate della settimana']};return{body:'Il menù Cervellone costa 20 € a persona, tutto compreso: Gustoso Incrocio ogni 2 persone (alette di pollo speziate, anelli di cipolla, mozzarelline panate, nuggets, olive ascolane, crocchette e patatine), un hamburger a scelta tra Il Custode del SottoSopra, Il Ricordo di Hawkins e Will Burger, e una bibita o una birra. Salse 0,20 € l\'una. Se preferisci, il giovedì puoi anche mangiare alla carta.',a:[A('Menù Cervellone',L.menuCervellone,1)],q:'Vi tengo un posto per giovedì?',book:bookOf(4),chips:['Sì, prenota','Come funziona il quiz?']}});
 topic('dopocena',5,['dopocena','dopo cena','senza cenare','solo per il quiz','solo il quiz','solo per bere','solo a bere','bere qualcosa','solo da bere','senza mangiare','solo per giocare','dopo le 21','dopo le 22'],()=>{const i=ctx.day;const e=i!=null?DAYS[i]:null;
   if(e&&e.dopo)return{body:e.dopo,q:bookQ(i),book:bookOf(i),a:[A(bookOf(i).label,e.link)],chips:['Sì, prenota','E se ceniamo?']};
-  if(ctx.day===null||i===4)return{body:DAYS[4].dopo,q:'Vi tengo un posto per giovedì?',book:bookOf(4),a:[A('Prenota giovedì',DAYS[4].link)],chips:['Sì, prenota','Le altre serate']};
-  return{body:`Certo, il SottoSopra è perfetto anche per il dopocena: al bar trovi cocktail, gin premium e birre. La consumazione minima è di 5 € a persona; nelle serate di intrattenimento (giovedì Cervellone, venerdì karaoke, sabato) è di 10 € a persona se vuoi un tavolo.`,a:[A('Apri il menù',L.menu,1)],q:e?bookQ(i):'Per quale sera?',book:e?bookOf(i):null,chips:['Sì, prenota','Giovedì Cervellone']}});
+  if((ctx.day===null&&!DAYS[4].pausa)||i===4)return{body:DAYS[4].dopo,q:'Vi tengo un posto per giovedì?',book:bookOf(4),a:[A('Prenota giovedì',DAYS[4].link)],chips:['Sì, prenota','Le altre serate']};
+  return{body:`Certo, il SottoSopra è perfetto anche per il dopocena: al bar trovi cocktail, gin premium e birre. La consumazione minima è di 5 € a persona; nelle serate di intrattenimento (${DAYS[4].pausa?'':'giovedì Cervellone, '}venerdì karaoke, sabato) è di 10 € a persona se vuoi un tavolo.`,a:[A('Apri il menù',L.menu,1)],q:e?bookQ(i):'Per quale sera?',book:e?bookOf(i):null,chips:['Venerdì','Sabato','Le serate in programma']}});
 topic('carta',7,['alla carta','dal menu','menu normale','ordinare dal menu','scegliere dal menu','senza menu festa','senza formula','ognuno sceglie','ognuno ordina','ognuno prende','carta'],()=>{const festa=ctx.topic==='feste'||flow||(ctx.people||0)>=6;
   if(!festa&&ctx.topic!=='feste')return{body:`Certo! Tutte le sere si può mangiare alla carta, scegliendo dal menù. Il coperto è di ${INFO.copertoCarta} (incluso il martedì, il mercoledì e il giovedì).`,q:'Vuoi che ti mandi il link del menù?',yes:'menu-link',chips:['Sì, mandamelo','Prenota un tavolo']};
   ctx.topic='feste';
