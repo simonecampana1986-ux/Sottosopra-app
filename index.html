@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-ver" content="20270101125135">
+<meta name="app-ver" content="20270101125921">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>SottoSopra Casatenovo · Serate, menù e prenotazioni</title>
 <link rel="manifest" href="manifest.json">
@@ -1019,6 +1019,10 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const fromIso=s=>{const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
 const human=d=>`sabato ${d.getDate()} ${MESI[d.getMonth()]}`;
 const closedOn=s=>CHIUSO.find(c=>s>=c[0]&&s<=c[1]);
+const FERIA=()=>{const n=new Date(),t=iso(n);return t>='2027-01-01'&&t<='2027-01-14'&&!(t==='2027-01-01'&&n.getHours()<5)};
+const primoAp=i=>{const x=new Date();x.setHours(12,0,0,0);for(let k=0;k<40&&(x.getDay()!==i||closedOn(iso(x)));k++)x.setDate(x.getDate()+1);return x};
+const ferPre=(i,x)=>`Siamo in ferie fino al 14 gennaio: il primo ${DAYS[i].n} aperto è il ${x.getDate()} ${MESI[x.getMonth()]}.\n\n`;
+const FERTXT='In questi giorni siamo chiusi per ferie, dal 1° al 14 gennaio. Riapriamo venerdì 15 gennaio.';
 const nextSats=n=>{const out=[];let d=new Date();d.setHours(0,0,0,0);while(d.getDay()!==6)d.setDate(d.getDate()+1);while(out.length<n){out.push(new Date(d));d.setDate(d.getDate()+7)}return out};
 const satChips=()=>nextSats(8).filter(d=>!closedOn(iso(d))).slice(0,4).map(d=>'Sabato '+d.getDate()+' '+MESI[d.getMonth()]);
 const satAnswer=s=>{const d=fromIso(s);const c=closedOn(s);
@@ -1066,8 +1070,8 @@ const dayBlock=(i,full)=>{const e=DAYS[i];if(!e)return'Il lunedì siamo chiusi: 
   else if(e.caparra)t+=`\nSe siete 5 o più ${INFO.caparraTesto}`;
   if((ctx.people||0)>=10)t+=`\nCon ${ctx.people} persone potete anche scegliere uno dei nostri menù festa.`;
   return t};
-const bookQ=i=>{const e=DAYS[i];return e?`Vuoi che ti apra la prenotazione per ${i===today()?'stasera':e.n}?`:'Vuoi prenotare per martedì?'};
-const bookOf=i=>{const e=DAYS[i]||DAYS[2];const lbl=i===today()&&DAYS[i]?'stasera':e.n;return{label:'Prenota '+lbl,link:e.link,n:lbl}};
+const bookQ=i=>{const e=DAYS[i];return e?`Vuoi che ti apra la prenotazione per ${(i===today()&&!FERIA())?'stasera':e.n}?`:'Vuoi prenotare per martedì?'};
+const bookOf=i=>{const e=DAYS[i]||DAYS[2];const lbl=(i===today()&&!FERIA())&&DAYS[i]?'stasera':e.n;return{label:'Prenota '+lbl,link:e.link,n:lbl}};
 const unknown=what=>({body:`${cap(what)} preferisco non tirare a indovinare: ti risponde lo staff su WhatsApp, di solito in pochi minuti.`,a:[A('Chiedi su WhatsApp',L.wa)],q:'Intanto posso aiutarti a scegliere la serata o a prenotare?',chips:['Cosa c\'è stasera?','Prenota un tavolo','Organizzo una festa']});
 
 /* ---------- argomenti ---------- */
@@ -1172,7 +1176,7 @@ topic('permanenza',7,['tempo massimo','quanto possiamo stare','doppio turno','tu
 topic('pranzo',7,['pranzo','mezzogiorno','a pranzo','aperti a pranzo'],()=>({body:'No, siamo aperti solo la sera, dal martedì alla domenica dalle 19:00.',q:'Vuoi sapere cosa c\'è stasera?',yes:'stasera',chips:['Sì, cosa c\'è stasera?','Le serate della settimana']}));
 topic('cucina-chiude',8,['chiude la cucina','cucina chiude','fino a che ora si mangia','ultima ordinazione','orario cucina','cucina aperta'],()=>({body:'Martedì, mercoledì, giovedì e domenica la cucina chiude tra le 22:30 e le 23:00 (il martedì alle 22:30). Venerdì e sabato chiude a mezzanotte.',q:'Ti apro la prenotazione?',book:bookOf(ctx.day??nextOpen()),chips:['Sì, prenota','Orari']}));
 topic('estate',7,['estate','estiv','d estate','bella stagione','orari estivi','musica live','musica dal vivo','live'],()=>({body:'D\'estate usiamo il dehors in piazza e gli orari cambiano: le date le comunichiamo appena sono definite. Il Cervellone si ferma, mentre il karaoke del venerdì e le serate del sabato continuano, e ogni tanto c\'è anche musica dal vivo, annunciata sui nostri social.',a:[A('Seguici su Instagram',L.ig,1)],q:'Intanto vuoi sapere cosa c\'è questa settimana?',yes:'settimana',chips:['Sì','Eventi in programma']}));
-topic('menu-link',0,[],()=>({body:pick(['Eccolo, fresco di cucina!','Ecco qui, buona lettura (e buon appetito)!','Tieni, ma attenzione: mette fame.']),a:[A('Apri il menù completo',L.menu)],q:(()=>{const i=nextOpen();return i===today()?'Ti ho fatto venire voglia? Ti tengo un tavolo per stasera?':`Ti ho fatto venire voglia? Ti tengo un tavolo per ${DAYS[i].n}?`})(),book:bookOf(nextOpen()),chips:['Sì, prenota','Cosa c\'è stasera?','Organizzo una festa']}));
+topic('menu-link',0,[],()=>({body:pick(['Eccolo, fresco di cucina!','Ecco qui, buona lettura (e buon appetito)!','Tieni, ma attenzione: mette fame.']),a:[A('Apri il menù completo',L.menu)],q:(()=>{const i=nextOpen();return (i===today()&&!FERIA())?'Ti ho fatto venire voglia? Ti tengo un tavolo per stasera?':`Ti ho fatto venire voglia? Ti tengo un tavolo per ${DAYS[i].n}?`})(),book:bookOf(nextOpen()),chips:['Sì, prenota','Cosa c\'è stasera?','Organizzo una festa']}));
 topic('spesamedia',7,['quanto si spende','spesa media','in media','a testa','quanto spendo','quanto costa una cena','budget'],()=>({body:'Alla carta, una cena da noi costa in media tra 25 e 35 € a persona. Se vuoi spendere meno, ci sono le promo: martedì arrosticini all you can eat a 29,90 €, mercoledì Cotoletta Day a 15 €, giovedì menù Cervellone a 20 €.',q:'Vuoi che ti dica cosa c\'è stasera?',yes:'stasera',chips:['Sì, cosa c\'è stasera?','Il menù']}));
 topic('prezzi',3,['prezz','costo','quanto costa','euro','economico','caro'],()=>ctx.fresh&&DAYS[ctx.day]&&[2,3].includes(ctx.day)?({body:DAYS[ctx.day].d,q:bookQ(ctx.day),book:bookOf(ctx.day),a:[A(bookOf(ctx.day).label,DAYS[ctx.day].link)],chips:['Sì, prenota','Il coperto è compreso?']}):({body:'I prezzi fissi:\n• martedì arrosticini all you can eat: 29,90 € a persona, coperto incluso\n• mercoledì Cotoletta Day: 15 € a persona (min. 2), bevanda e coperto inclusi\n• feste da 10 persone: Menu Festa 35 €, Premium 45 €\nAlla carta (coperto 2,50 € a persona): burger da 12 a 21,50 €, carne alla griglia da 17 a 23 €, dolci da 5,50 €.',a:[A('Apri il menù',L.menu,1)],q:'Stai pensando a una cena normale o a una festa?',chips:['Una cena','Organizzo una festa']}));
 topic('settimana',3,['settimana','serate','programma','calendario','eventi','cosa organizzate','che serate'],()=>({body:'La settimana al SottoSopra:\n• martedì: arrosticini all you can eat\n• mercoledì: Cotoletta Day\n• giovedì: '+(DAYS[4].pausa?'menù alla carta (il Cervellone torna a febbraio)':'Il Cervellone, quiz a squadre')+'\n• venerdì: '+(VEN27?'Dai che è venerdì, karaoke, sfide tra tavoli e DJ set':'Kanta che ti passa, karaoke e gare di canto')+'\n• sabato: il sabato sera, cena e palco\n• domenica: novità in arrivo, da gennaio apericena dalle 18:00\n• lunedì: chiuso'+(()=>{const n=new Date(),t=iso(n),e=new Date(n.getTime()+13*864e5),te=iso(e);const c=CHIUSO.filter(x=>x[1]>=t&&x[0]<=te);return c.length?'\n\nAttenzione: '+c.map(x=>x[2]).join('; ')+'.':''})(),q:'Quale ti incuriosisce di più?',chips:['Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica']}));
@@ -1183,7 +1187,7 @@ topic('prenota',3,['prenot','tavolo','posto','riserv','venire','veniamo','vorrei
   if((ctx.people||0)>=10&&ctx.topic!=='serata')return{body:`Con ${ctx.people} persone conviene uno dei nostri menù festa: tutto organizzato e intrattenimento compreso.`,q:'Vuoi vedere le due formule?',yes:'feste-formule',chips:['Sì, fammi vedere','No, prenoto alla carta']};
   {const s0=ctx.date||((ctx.day==null||ctx.day===today())&&/stasera|oggi|questa sera/.test(ctx.last||'')?iso(new Date(Date.now()-(iso(new Date())==='2027-01-01'&&new Date().getHours()<5?5*36e5:0))):null);if(s0&&typeof SOLDOUT!=='undefined'&&SOLDOUT[s0])return soldAns(s0)}
   const i=ctx.day??nextOpen();const e=DAYS[i]||DAYS[nextOpen(i)];const b=bookOf(DAYS[i]?i:nextOpen(i));
-  let body=`${e.cs?(i===today()?'Stasera':cap(e.n))+' si cena alla carta':(i===today()?'Stasera':cap(e.n))+' c\'è '+e.t}. Prenoti in pochi secondi e la conferma arriva su WhatsApp.`;
+  let body=`${e.cs?((i===today()&&!FERIA())?'Stasera':cap(e.n))+' si cena alla carta':((i===today()&&!FERIA())?'Stasera':cap(e.n))+' c\'è '+e.t}. Prenoti in pochi secondi e la conferma arriva su WhatsApp.`;
   if(e.caparra&&(ctx.people||0)>=5)body+=`\nVisto che siete in ${ctx.people}, ${INFO.caparraTesto}`;
   return{body,a:[A(b.label,b.link),A('Scegli un altro giorno','#prenota',1)],q:'Ti apro la prenotazione?',book:b,chips:['Sì, prenota','Un altro giorno','Organizzo una festa']}});
 topic('card',3,['card','mappa dell','avventuriero','fidelity','punti','tessera','fedelta','hellfire','vip','premi','maglietta','t shirt','braccialetto'],()=>({body:CARD,a:[A('Iscriviti gratis',L.cardIscrizione),A('Regolamento',L.card,1)],q:'Vuoi che intanto ti apra la prenotazione per la prossima serata?',yes:'prenota',chips:['Sì, prenota','Cosa c\'è stasera?']}));
@@ -1213,10 +1217,12 @@ topic('stasera',2,['stasera','oggi','questa sera','cosa c e','cosa fate','che se
   if(!e)return{body:dayBlock(i),q:'Ti apro la prenotazione per martedì?',book:bookOf(2),a:[A('Prenota martedì',DAYS[2].link)],chips:['Sì, prenota','Le serate della settimana']};
   return{body:dayBlock(i,1),q:bookQ(i),book:bookOf(i),a:[A(bookOf(i).label,e.link)],chips:['Sì, prenota','Cosa comprende?','Siamo un gruppo']}});
 if(VEN27)topic('venkar',9,['come funziona il karaoke','karaoke','mirko','kanta','dai che e venerdi','sfide tra tavoli','sfide musicali'],()=>({body:'Il venerdì c\'è «Dai che è venerdì» (prima si chiamava Kanta che ti passa), dalle 21:30 con Mirko Vee:\n• inquadri il QR sui TV del locale e scegli la canzone\n• canti con il microfono vero: in piedi, al tavolo o tutti insieme\n• sfide musicali tra tavoli: lì il microfono è il tuo telefono e si vincono gadget, shot (solo maggiorenni) e altri premi\n• si chiude con il DJ set',q:'Vuoi sapere quali sono le altre serate della settimana?',yes:'settimana',chips:['Sì','Prenota per venerdì']}));
+if(new Date()<new Date(2027,0,15))topic('ferie',11,['riapri','riapre','riaper','riapert','ferie','vacanz','siete chiusi','quando tornate'],()=>({body:FERIA()?FERTXT:'Siamo chiusi per ferie dal 1° al 14 gennaio. Riapriamo venerdì 15 gennaio.',a:[A('Prenota dal 15 gennaio','#prenota')],q:'Vuoi che ti dica le serate con cui ripartiamo?',yes:'settimana',chips:['Sì','Prenota un tavolo']}));
 topic('giorno',2,['lunedi','martedi','mercoledi','giovedi','venerdi','sabato','domenica','arrosticin','ayce','all you can eat','bruschett','giro','giri','cotolett','maxi','cervellone','quiz','karaoke','kanta','cantare','mirko','game night','giochi','dj','cena cantata'],()=>{
   const i=ctx.day;const e=DAYS[i];
-  {const s0=ctx.date||(i===today()&&!/prossim|altro|dopo/.test(ctx.last||'')?iso(new Date(Date.now()-(iso(new Date())==='2027-01-01'&&new Date().getHours()<5?5*36e5:0))):null);if(s0&&SOLDOUT[s0])return soldAns(s0)}
+  {const s0=ctx.date||((i===today()&&!FERIA())&&!/prossim|altro|dopo/.test(ctx.last||'')?iso(new Date(Date.now()-(iso(new Date())==='2027-01-01'&&new Date().getHours()<5?5*36e5:0))):null);if(s0&&SOLDOUT[s0])return soldAns(s0)}
   if(!ctx.date&&i!=null&&DAYS[i]){let d=new Date();const mm=(ctx.last||'').match(/\b(3[01]|[12]?\d)\b/);if(mm){const n=+mm[1];let f=null;for(let k=0;k<70&&!f;k++){const x=new Date();x.setDate(x.getDate()+k);if(x.getDay()===i&&x.getDate()===n)f=x}if(f)d=f}else d.setDate(d.getDate()+((i-d.getDay()+7)%7||(/prossim/.test(ctx.last||'')?7:0)));const nd=iso(d);if(SOLDOUT[nd])return soldAns(nd);const c=closedOn(nd);
+    if(c&&FERIA()&&nd<='2027-01-14'&&!mm){const x=primoAp(i);ctx.date=iso(x);const r=T.find(y=>y.id==='giorno').f();if(r&&r.body)r.body=ferPre(i,x)+r.body;return r}
     if(c)return{body:`${cap(DAYS[i].n)} ${d.getDate()} ${MESI[d.getMonth()]} ${c[2]}. Di solito il ${DAYS[i].n} c'è ${DAYS[i].t}.`,q:'Vuoi che ti dica le prossime serate aperte?',yes:'settimana',chips:['Sì','Prenota un tavolo']}}
   if(ctx.date&&closedOn(ctx.date)){const c=closedOn(ctx.date);return{body:`Quel giorno ${c[2]}.`,q:'Vuoi informazioni su un\'altra data?',chips:['Le serate della settimana','Prenota un tavolo']}}
   if(i===6){if(ctx.date)return satAnswer(ctx.date);const nx=nextSats(8).find(x=>!closedOn(iso(x)));if(nx){ctx.date=iso(nx);const r=satAnswer(ctx.date);r.body='Il sabato la serata cambia ogni settimana. Ti dico il prossimo:\n\n'+r.body+'\n\nSe ti interessa un altro sabato, scrivimi la data (per esempio «sabato 26 dicembre») o toccalo qui sotto.';r.chips=[...(r.chips||[]).filter(c=>c!=='Un altro sabato'),...satChips().filter(c=>c!=='Sabato '+nx.getDate()+' '+MESI[nx.getMonth()]).slice(0,2)];return r}return{body:'Il sabato la serata cambia ogni settimana: musica, show e DJ set dopo cena.',q:'Scrivimi la data (per esempio «sabato 26 dicembre») o tocca un sabato qui sotto: per quale sabato vuoi sapere cosa c\'è?',chips:['Eventi in programma',...satChips()]}}
@@ -1306,6 +1312,10 @@ function route(q){
     return{body:pick(['Mmh, questa mi è sfuggita e non voglio risponderti a caso.','Non sono sicuro di aver capito bene, e piuttosto che inventare preferisco chiederti.']),a:[A('Chiedi allo staff su WhatsApp',L.wa,1)],q:'Mi dici in altre parole cosa ti serve? Posso aiutarti con serate, prenotazioni, menù, feste o la Mappa dell’Avventuriero.',chips:DEF}}
   // fino a due argomenti nella stessa domanda
   const main=hits[0].tp;
+  if(FERIA()&&!ctx.date){const ora=/stasera|oggi|questa sera|domani|adesso|\bora\b/.test(ctx.last||'');const fr=FERTXT;
+    if(['orari','stasera','prenota','inizio'].includes(main.id)&&(d===null||ora)||main.id==='giorno'&&ora){ctx.day=null;return{body:fr+(main.id==='prenota'?'\n\nPuoi già prenotare il tuo tavolo dal 15 in poi: scegli la sera e confermi in pochi secondi.':''),a:[A('Prenota dal 15 gennaio','#prenota')],q:'Vuoi che ti dica le serate con cui ripartiamo?',yes:'settimana',chips:['Sì','Prenota un tavolo','Dai che è venerdì']}}
+    if(main.id==='stasera'&&d!==null)return T.find(x=>x.id==='giorno').f();
+    if(['orari','prenota','inizio'].includes(main.id)&&d!==null&&DAYS[d]){const x=primoAp(d);ctx.date=iso(x);ctx.day=d;const r=T.find(y=>y.id===main.id).f();if(r&&r.body)r.body=ferPre(d,x)+r.body;return r}}
   if(ctx.date&&closedOn(ctx.date)&&['orari','giorno','stasera','prenota','inizio','incluso'].includes(main.id)){const c=closedOn(ctx.date);return{body:`Quel giorno ${c[2]}.`,q:'Vuoi informazioni su un\'altra data?',chips:['Le serate della settimana','Eventi in programma']}}
   const SUP={'art-dania':['inizio','orari','giorno','sabati','eventi','cena-show'],
 'art-afro':['inizio','orari','giorno','sabati','eventi','cena-show'],
